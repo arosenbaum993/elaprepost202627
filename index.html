@@ -1072,7 +1072,7 @@ body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(
 
     <div class="register-info" style="margin-bottom:22px;border-left:4px solid #b3261e;">
       <strong>This is a secure test.</strong>
-      Copying and pasting are turned off. If you click away from this page for more than five seconds, the test locks and your teacher must re-admit you with a code. Your work is saved automatically, so a lockout never costs you your writing.
+      Copying and pasting are turned off. If you click away from this page for more than <span id="graceSeconds">25</span> seconds, the test locks and your teacher must re-admit you with a code. Taking your time to think is fine and never locks anything. Your work is saved automatically, so a lockout never costs you your writing.
     </div>
 
     <div class="form-group">
@@ -1228,8 +1228,10 @@ const SAVE_KEY = 'lc2_kettle_save_';
 // per class period if you want the codes to differ.
 const TEACHER_UNLOCK_CODE = 'OSPREY25';
 // Seconds a student may be off the page before the test locks. Brief
-// alt-tabs inside this window only produce a warning.
-const AWAY_GRACE_SECONDS = 5;
+// alt-tabs inside this window only produce a warning. This is a tolerance
+// for slips, not an idle timer: sitting and thinking never locks anyone,
+// because only losing page focus starts the clock.
+const AWAY_GRACE_SECONDS = 25;
 
 // ═══════════════════════════════════════
 // STATE
@@ -1814,6 +1816,13 @@ function startSim() {
   startTimer();
   enableSecureMode();
 }
+
+// Keep the student-facing notice in step with the constant above, so the
+// number they read can never drift from the number enforced.
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('graceSeconds');
+  if (el) el.textContent = AWAY_GRACE_SECONDS;
+});
 
 // ═══════════════════════════════════════
 // SECURE TESTING MODE

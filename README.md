@@ -97,11 +97,11 @@ Periods & Movements (10.T.PM) is intentionally absent. The blueprint marks it N/
 The writing-room protections from `arosenbaum993/redline` are active across the whole test, not just the essay:
 
 - **Copy, cut, paste, and dragging text in from elsewhere are blocked**, including Ctrl/Cmd+V, Ctrl/Cmd+C, and right-click. Each attempt shows a red banner and is counted. Moving chips inside a drag-and-drop item is *not* blocked and is not counted.
-- **Leaving the page locks the test.** If the tab loses focus for more than 5 seconds, a full-screen LOCKED overlay appears and the student cannot continue.
+- **Leaving the page locks the test.** If the tab loses focus for more than 25 seconds, a full-screen LOCKED overlay appears and the student cannot continue. This is not an idle timer: a student who sits and thinks, or stares at a passage for twenty minutes, is never locked out. Only losing page focus starts the clock. There is also no time limit and no auto-submit; the on-screen timer counts up for your information only.
 - **You re-admit them with a code.** Default is `OSPREY25`, set at the top of `index.html`:
   ```js
   const TEACHER_UNLOCK_CODE = 'OSPREY25';
-  const AWAY_GRACE_SECONDS  = 5;
+  const AWAY_GRACE_SECONDS  = 25;
   ```
   The code is case-insensitive. Change it per period if you want different codes.
 - **Nothing is lost in a lockout.** Progress and the essay draft are saved to the browser before the lock appears, and restored on re-admit.
