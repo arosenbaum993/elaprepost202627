@@ -2893,8 +2893,15 @@ Return this exact JSON:
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1000,
+      // claude-sonnet-4-20250514 was retired and now 404s. Sonnet 5 is the
+      // current replacement in that tier.
+      model: 'claude-sonnet-5',
+      // Sonnet 5 runs adaptive thinking whenever `thinking` is omitted, and
+      // max_tokens caps thinking plus the response together. The old 1000 was
+      // sized for the JSON alone and would truncate it mid-object, which the
+      // parser would report as invalid JSON. Reasoning through a rubric is
+      // exactly where thinking earns its cost, so keep it and give it room.
+      max_tokens: 4000,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }]
     })

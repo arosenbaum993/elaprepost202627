@@ -142,6 +142,12 @@ const SHEETS_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
 
 `WORKER_URL` is already pointed at the existing Cloudflare proxy and needs no change.
 
+### A note on the model
+
+The simulation asks the Worker for `claude-sonnet-5`. It originally asked for `claude-sonnet-4-20250514`, which has since been retired and now returns a 404 — that is worth knowing because **any other simulation still pointed at that model ID is broken too, and will fail the same way.** The fix is the same one-line model swap.
+
+Sonnet 5 runs adaptive thinking whenever the request omits a `thinking` field, and `max_tokens` caps thinking and response text together, so `max_tokens` is 4000 rather than the 1000 that sized the JSON alone. The response parser reads only text blocks, so the thinking blocks Sonnet 5 returns alongside them are ignored safely.
+
 ### Step 3 — publish
 
 1. Upload `index.html` to a repo (or `arosenbaum993.github.io`). The filename must be exactly `index.html`, lowercase.
