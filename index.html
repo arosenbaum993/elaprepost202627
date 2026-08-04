@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lit &amp; Comp II EOC · Georgia Milestones Practice Simulation · Barrow Falls Dam</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2a4a;
+  --navy-mid: #1a3a60;
+  --navy-light: #2a4a6a;
+  --blue: #1a4e8a;
+  --blue-soft: #dce8f5;
+  --blue-bright: #7ab0e8;
+  --cream: #f7f3ee;
+  --cream-dark: #ede7de;
+  --cream-border: #d8cfc5;
+  --ink: #1a1410;
+  --ink-soft: #4a403a;
+  --ink-faint: #8a7e78;
+  --gold: #c4960a;
+  --gold-soft: #fdf3d0;
+  --green: #1a6b3a;
+  --green-soft: #d4ecde;
+  --red: #8a1a1a;
+  --red-soft: #f5dcdc;
+  --teal: #1a6b6b;
+  --teal-soft: #d4ecea;
+  --orange: #c45a0a;
+  --orange-soft: #fde8d0;
+  --vocab-flag: #7b2fa0;
+  --vocab-soft: #f0e4f8;
+  --white: #ffffff;
+  --shadow: 0 2px 12px rgba(15,42,74,0.12);
+  --shadow-lg: 0 8px 32px rgba(15,42,74,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--ink); min-height: 100vh; }
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ── REGISTRATION SCREEN ── */
+#screen-register {
+  background: var(--navy);
+  padding: 40px 20px;
+}
+#screen-register.active { display: flex; align-items: center; justify-content: center; }
+
+.register-card {
+  background: white;
+  border-radius: 16px;
+  padding: 48px 52px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.register-logo {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+}
+.register-logo-badge {
+  width: 48px; height: 48px;
+  background: var(--navy);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.register-logo-text {
+  display: flex; flex-direction: column;
+}
+.register-logo-text .eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-family: 'DM Mono', monospace; font-weight: 600;
+}
+.register-logo-text .brand {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  line-height: 1.2;
+}
+.register-card h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem; color: var(--navy);
+  margin-bottom: 6px;
+}
+.register-card .subtitle {
+  font-size: 13.5px; color: var(--ink-soft);
+  margin-bottom: 32px; line-height: 1.5;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--ink-soft);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--blue);
+  background: white;
+}
+.btn-start {
+  width: 100%;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+}
+.btn-start:hover { background: var(--blue); }
+.btn-start:active { transform: scale(0.99); }
+
+.register-info {
+  margin-top: 24px;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 12.5px;
+  color: var(--blue);
+  line-height: 1.6;
+}
+.register-info strong { display: block; margin-bottom: 4px; }
+
+/* ── SIMULATION SCREEN ── */
+#screen-sim { background: var(--cream); }
+
+.sim-header {
+  background: var(--navy);
+  color: white;
+  padding: 0 32px;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 3px solid var(--blue);
+}
+.sim-header-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+.sim-header-left { display: flex; align-items: center; gap: 16px; }
+.sim-brand {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem; font-weight: 700; color: var(--cream);
+}
+.sim-sub { font-size: 11px; color: #7ab0e8; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+.sim-student-pill {
+  background: rgba(122,176,232,0.15);
+  border: 1px solid rgba(122,176,232,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px; color: #a0c4e8;
+  font-weight: 500;
+}
+.sim-progress-bar-wrap {
+  padding: 10px 0 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.sim-progress-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sim-progress-fill {
+  height: 100%;
+  background: var(--blue-bright);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.sim-progress-label {
+  font-size: 11px; color: #7ab0e8;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap; min-width: 80px; text-align: right;
+}
+.sim-timer-save {
+  display: flex; align-items: center; gap: 10px;
+}
+.timer-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px; color: #7ab0e8;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(122,176,232,0.2);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+.btn-save-later {
+  background: transparent;
+  border: 1px solid rgba(122,176,232,0.4);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 11.5px; color: #7ab0e8;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.btn-save-later:hover { background: rgba(122,176,232,0.12); color: #c8dff5; }
+
+/* ── MAIN SIM CONTENT ── */
+.sim-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(100vh - 110px);
+  overflow: hidden;
+}
+.passage-panel {
+  background: white;
+  border-right: 2px solid var(--cream-border);
+  overflow-y: auto;
+  padding: 28px 32px 40px;
+  height: 100%;
+}
+.passage-panel-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-weight: 600; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.passage-panel-label::after { content: ''; flex: 1; height: 1px; background: var(--cream-border); }
+.question-panel {
+  background: var(--cream);
+  overflow-y: auto;
+  padding: 28px 32px 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.question-panel-inner { flex: 1; }
+.qnav-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--cream-border);
+  margin-top: 24px;
+  flex-shrink: 0;
+}
+.qnav-btn {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.qnav-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.qnav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qnav-btn.primary { background: var(--navy); border-color: var(--navy); color: white; }
+.qnav-btn.primary:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+.qnav-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 320px; }
+.qnav-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cream-border); cursor: pointer;
+  transition: all 0.15s; border: 1.5px solid transparent;
+}
+.qnav-dot.answered { background: var(--blue); }
+.qnav-dot.flagged { background: var(--vocab-flag); }
+.qnav-dot.current { border-color: var(--navy); transform: scale(1.3); }
+.qnav-dot.writing-dot { background: var(--gold); border-radius: 3px; }
+.writing-full-panel { max-width: 1100px; margin: 0 auto; padding: 28px 32px 60px; width: 100%; }
+.sim-main.writing-mode { display: block; height: auto; overflow: visible; }
+@media (max-width: 760px) {
+  .sim-main { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .passage-panel { height: auto; border-right: none; border-bottom: 2px solid var(--cream-border); max-height: 45vh; overflow-y: auto; }
+  .question-panel { height: auto; }
+}
+
+/* Passage block */
+.passage-block {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.passage-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--ink-faint); font-family: 'DM Mono', monospace;
+  margin-bottom: 10px; font-weight: 600;
+}
+.passage-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 6px;
+}
+.passage-meta {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 16px;
+}
+.passage-body {
+  font-size: 14.5px; line-height: 1.75;
+  color: var(--ink);
+}
+.passage-body p { margin-bottom: 12px; }
+.passage-body p:last-child { margin-bottom: 0; }
+.passage-body .para-num {
+  display: inline-block; width: 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  vertical-align: top; margin-top: 3px;
+  margin-right: 4px; flex-shrink: 0;
+}
+.para-wrap { display: flex; margin-bottom: 12px; }
+.para-wrap:last-child { margin-bottom: 0; }
+.para-text { flex: 1; font-size: 14.5px; line-height: 1.75; }
+
+/* Question cards */
+.question-card {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.question-card.answered { border-color: #b0d4b0; }
+.question-card.vocab-flagged { border-color: var(--vocab-flag); }
+.question-card.answered.vocab-flagged { border-color: var(--vocab-flag); }
+
+.question-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--cream-border);
+  gap: 12px;
+}
+.question-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.q-badge {
+  font-size: 10px; font-weight: 600;
+  border-radius: 4px; padding: 2px 7px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+.q-badge-type { background: #ede8f5; color: #5a3a8a; }
+.q-badge-dok { background: var(--cream-dark); color: var(--ink-soft); }
+.q-badge-standard { background: var(--blue-soft); color: var(--blue); }
+.q-badge-answered { background: var(--green-soft); color: var(--green); }
+.q-badge-vocab { background: var(--vocab-soft); color: var(--vocab-flag); }
+
+.vocab-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: transparent;
+  border: 1px solid var(--cream-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px; color: var(--ink-faint);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vocab-btn:hover { border-color: var(--vocab-flag); color: var(--vocab-flag); }
+.vocab-btn.active {
+  background: var(--vocab-soft);
+  border-color: var(--vocab-flag);
+  color: var(--vocab-flag);
+  font-weight: 600;
+}
+.vocab-btn .flag-icon { font-size: 13px; }
+
+.question-body { padding: 16px 20px 20px; }
+.question-stem {
+  font-size: 15px; line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.question-stem strong { font-weight: 700; }
+
+/* Selected Response */
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+.option-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+}
+.option-item:hover { border-color: var(--blue); background: #f0f5ff; }
+.option-item.selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.option-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 4px;
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.option-item.selected .option-letter {
+  background: var(--blue);
+  color: white;
+}
+.option-text { font-size: 14px; line-height: 1.55; color: var(--ink); padding-top: 2px; }
+
+/* Multi-select */
+.multi-select-hint {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 12px;
+}
+.multi-option { cursor: pointer; }
+.multi-option .option-letter {
+  background: var(--cream-dark); color: var(--ink-soft);
+  border-radius: 4px; font-size: 11px;
+}
+.multi-option.selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.multi-option.selected .option-letter { background: var(--teal); color: white; }
+.multi-option:hover { border-color: var(--teal); background: #f0f9f8; }
+
+/* Drag and Drop */
+.drag-instructions {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 14px;
+}
+.drag-zone-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) { .drag-zone-wrap { grid-template-columns: 1fr; } }
+
+.drag-zone {
+  border: 2px dashed var(--cream-border);
+  border-radius: 8px;
+  min-height: 100px;
+  padding: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drag-zone.drag-over { border-color: var(--blue); background: #f0f5ff; }
+.drag-zone-label {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--ink-faint); margin-bottom: 10px;
+}
+.drag-bank {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px;
+  background: var(--cream);
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  min-height: 56px;
+}
+.drag-chip {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: grab;
+  transition: all 0.15s;
+  user-select: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.drag-chip:hover { border-color: var(--blue); box-shadow: 0 2px 8px rgba(26,78,138,0.15); }
+.drag-chip.dragging { opacity: 0.4; cursor: grabbing; }
+.drag-chip.placed {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.drag-empty-hint {
+  font-size: 11.5px; color: var(--ink-faint); font-style: italic;
+  align-self: center; width: 100%; text-align: center; padding: 8px 0;
+}
+
+/* ── EXTENDED WRITING SECTION ── */
+.writing-section-intro {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  color: white;
+}
+.writing-section-intro h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; margin-bottom: 8px;
+}
+.writing-section-intro p {
+  font-size: 13.5px; line-height: 1.65; color: #a0c4e8;
+}
+.writing-checklist {
+  background: var(--gold-soft);
+  border: 1px solid #e8c840;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.writing-checklist h4 {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--gold); margin-bottom: 10px;
+}
+.checklist-items { display: flex; flex-direction: column; gap: 6px; }
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; line-height: 1.5; color: var(--ink-soft);
+  cursor: pointer;
+}
+.checklist-item input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+.checklist-item.checked { color: var(--ink-faint); text-decoration: line-through; }
+
+.writing-scenario-block {
+  background: var(--blue-soft);
+  border: 1.5px solid var(--blue-bright);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.writing-scenario-block .scenario-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-weight: 600; margin-bottom: 8px;
+}
+.writing-scenario-block p { font-size: 14px; line-height: 1.65; color: var(--ink); }
+.writing-scenario-block p + p { margin-top: 10px; }
+.writing-scenario-block .research-q {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-weight: 700;
+  font-size: 1.05rem; color: var(--navy);
+  margin: 14px 0 10px;
+}
+.writing-task-box {
+  background: white;
+  border: 1.5px solid #1a6b6b;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.writing-task-box .task-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); font-weight: 600; margin-bottom: 8px;
+}
+.writing-task-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem; color: var(--navy); margin-bottom: 10px;
+}
+.writing-task-box p { font-size: 14px; line-height: 1.7; color: var(--ink); }
+.writing-task-box .task-purpose { margin-top: 12px; }
+.writing-task-box .task-purpose strong { color: var(--navy); }
+
+.writing-editor {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.editor-toolbar {
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-border);
+  padding: 8px 16px;
+  display: flex; align-items: center; gap: 6px;
+}
+.editor-toolbar-btn {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; color: var(--ink-soft);
+  transition: all 0.1s;
+  font-family: 'DM Sans', sans-serif;
+}
+.editor-toolbar-btn:hover { background: var(--cream-dark); color: var(--ink); }
+.editor-toolbar-sep {
+  width: 1px; height: 20px;
+  background: var(--cream-border);
+  margin: 0 4px;
+}
+.writing-textarea {
+  width: 100%;
+  min-height: 340px;
+  border: none; outline: none; resize: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px; line-height: 1.8;
+  color: var(--ink);
+  padding: 20px 24px;
+  background: white;
+}
+.writing-textarea::placeholder { color: var(--ink-faint); }
+.word-count-bar {
+  background: var(--cream);
+  border-top: 1px solid var(--cream-border);
+  padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.word-count-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--ink-faint);
+}
+.word-count-hint { font-size: 11px; color: var(--ink-faint); font-style: italic; }
+
+/* ── SUBMIT ZONE ── */
+.submit-zone {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.submit-zone h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.2rem; color: var(--navy); margin-bottom: 8px;
+}
+.submit-zone p {
+  font-size: 13.5px; color: var(--ink-soft); margin-bottom: 20px; line-height: 1.6;
+}
+.submit-btn-row {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.btn-submit-final {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+.btn-submit-final:hover { background: var(--blue); }
+.btn-submit-final:disabled { background: #a0a8b0; cursor: not-allowed; }
+.btn-save-draft {
+  background: transparent;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: 10px;
+  padding: 15px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-save-draft:hover { background: var(--blue-soft); }
+
+.submit-status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  min-height: 20px;
+}
+.submit-status.error { color: var(--red); }
+.submit-status.success { color: var(--green); }
+
+/* ── RESULTS SCREEN ── */
+#screen-results {
+  background: var(--cream);
+  min-height: 100vh;
+  padding: 0;
+}
+
+.results-header {
+  background: var(--navy);
+  color: white;
+  padding: 32px 40px;
+  border-bottom: 3px solid var(--blue);
+}
+.results-header .eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: #7ab0e8; font-family: 'DM Mono', monospace; font-weight: 600;
+  margin-bottom: 8px;
+}
+.results-header h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--cream);
+  margin-bottom: 4px;
+}
+.results-header .student-line {
+  font-size: 13px; color: #a0c4e8;
+}
+
+.results-main { max-width: 900px; margin: 0 auto; padding: 36px 24px 60px; }
+
+.score-hero {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 14px;
+  padding: 36px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.score-hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue-bright) 100%);
+}
+.score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 20px rgba(15,42,74,0.3);
+}
+.score-circle .score-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.2rem; font-weight: 700; color: white;
+  line-height: 1;
+}
+.score-circle .score-denom {
+  font-size: 12px; color: #7ab0e8;
+  font-family: 'DM Mono', monospace;
+}
+.achievement-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 10px;
+}
+.ach-beginning { background: var(--red-soft); color: var(--red); }
+.ach-developing { background: var(--orange-soft); color: var(--orange); }
+.ach-proficient { background: var(--green-soft); color: var(--green); }
+.ach-distinguished { background: var(--gold-soft); color: var(--gold); }
+.score-hero p { font-size: 14px; color: var(--ink-soft); }
+
+.results-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-bottom: 24px;
+}
+@media (max-width: 660px) { .results-grid { grid-template-columns: 1fr; } }
+
+.results-card {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.results-card.full-width { grid-column: 1 / -1; }
+.results-card-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--blue); margin-bottom: 14px;
+}
+
+/* Domain breakdown */
+.domain-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.domain-row:last-child { margin-bottom: 0; }
+.domain-name { font-size: 13px; font-weight: 500; color: var(--ink); min-width: 120px; }
+.domain-bar-wrap { flex: 1; height: 8px; background: var(--cream-dark); border-radius: 10px; overflow: hidden; }
+.domain-bar-fill { height: 100%; background: var(--blue); border-radius: 10px; transition: width 1s ease; }
+.domain-score-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-soft); min-width: 40px; text-align: right; }
+
+/* AI Feedback */
+.ai-feedback-loading {
+  text-align: center;
+  padding: 32px;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+.ai-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--cream-border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.feedback-section { margin-bottom: 20px; }
+.feedback-section:last-child { margin-bottom: 0; }
+.feedback-section-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  margin-bottom: 8px;
+}
+.feedback-section-label.strengths { color: var(--green); }
+.feedback-section-label.next-steps { color: var(--orange); }
+.feedback-section-label.overall { color: var(--blue); }
+.feedback-section-label.teacher { color: var(--vocab-flag); }
+.feedback-text {
+  font-size: 14px; line-height: 1.7; color: var(--ink);
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.trait-scores-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 16px;
+}
+.trait-score-box {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.trait-score-box .trait-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--navy);
+}
+.trait-score-box .trait-denom {
+  font-size: 11px; color: var(--ink-faint);
+  font-family: 'DM Mono', monospace;
+}
+.trait-score-box .trait-label {
+  font-size: 11px; color: var(--ink-soft);
+  margin-top: 4px; line-height: 1.3;
+}
+
+/* Vocab flags summary */
+.vocab-flags-list { display: flex; flex-direction: column; gap: 8px; }
+.vocab-flag-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ink);
+  background: var(--vocab-soft);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.vocab-flag-row .flag-icon { color: var(--vocab-flag); }
+
+.no-flags {
+  font-size: 13.5px; color: var(--ink-faint); font-style: italic;
+  text-align: center; padding: 16px;
+}
+
+/* Submission confirmation */
+.submission-confirm {
+  background: var(--green-soft);
+  border: 1px solid #80c880;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px; color: var(--green);
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Loading overlay */
+.loading-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,42,74,0.7);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.loading-overlay.active { display: flex; }
+.loading-box {
+  background: white;
+  border-radius: 14px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+}
+.loading-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; color: var(--navy);
+  margin-bottom: 8px;
+}
+.loading-box p { font-size: 13px; color: var(--ink-soft); }
+.loading-dots {
+  font-size: 24px; color: var(--blue);
+  letter-spacing: 6px;
+  animation: dotPulse 1.4s ease-in-out infinite;
+  display: block; margin: 16px 0;
+}
+@keyframes dotPulse { 0%,80%,100%{opacity:0.3} 40%{opacity:1} }
+
+/* ── Secure testing: lock overlay + toast ── */
+.lock-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,42,74,0.94);
+  z-index: 2000;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lock-overlay.active { display: flex; }
+.lock-box {
+  background: white;
+  border-radius: 14px;
+  padding: 40px 44px;
+  text-align: center;
+  max-width: 460px; width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.lock-stamp {
+  display: inline-block;
+  border: 3px solid #b3261e;
+  color: #b3261e;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  margin-bottom: 22px;
+}
+.lock-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.15rem; color: var(--navy);
+  margin-bottom: 10px;
+}
+.lock-box p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 8px; }
+.lock-box .lock-reassure { font-weight: 600; color: var(--navy); }
+.lock-form { margin-top: 24px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.lock-form input {
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  width: 190px;
+}
+.lock-form input:focus { outline: none; border-color: var(--blue); }
+.lock-form button {
+  background: var(--navy); color: white; border: none;
+  border-radius: 8px; padding: 11px 20px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.lock-err { color: #b3261e; font-size: 12.5px; margin-top: 12px; min-height: 16px; }
+
+.secure-toast {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #b3261e; color: white;
+  border-radius: 8px; padding: 11px 20px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 1500;
+}
+.secure-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.secure-note {
+  font-size: 12px; color: var(--ink-soft);
+  text-align: center; padding: 10px 16px;
+  border-top: 1px solid var(--cream-border);
+}
+
+/* Save banner */
+.save-banner {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--navy);
+  color: white;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 500;
+}
+.save-banner.show { opacity: 1; transform: translateY(0); }
+.save-banner .banner-icon { font-size: 16px; }
+
+/* Scrollback nav */
+.question-nav {
+  position: fixed;
+  bottom: 24px; left: 24px;
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px; color: var(--ink-soft);
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+/* Utility */
+.mt-24 { margin-top: 24px; }
+.text-center { text-align: center; }
+
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <span class="loading-dots">• • •</span>
+    <h3 id="loadingTitle">Submitting your work...</h3>
+    <p id="loadingMsg">Please wait while we save your responses and generate AI writing feedback.</p>
+  </div>
+</div>
+
+<!-- SAVE BANNER -->
+<div class="save-banner" id="saveBanner">
+  <span class="banner-icon">💾</span>
+  <span id="saveBannerMsg">Progress saved. Resume anytime.</span>
+</div>
+
+<!-- Secure testing: toast + teacher re-admit lock -->
+<div class="secure-toast" id="secureToast">Paste is off during this test</div>
+
+<div class="lock-overlay" id="lockOverlay">
+  <div class="lock-box">
+    <span class="lock-stamp">Locked</span>
+    <h3 id="lockTitle">You left the test</h3>
+    <p id="lockMsg">Your session is paused. Ask your teacher to re-admit you.</p>
+    <p class="lock-reassure">Your work is saved. Nothing has been lost.</p>
+    <div class="lock-form">
+      <input type="text" id="unlockCode" placeholder="Teacher code" autocomplete="off" spellcheck="false">
+      <button type="button" onclick="attemptUnlock()">Re-admit</button>
+    </div>
+    <div class="lock-err" id="lockErr"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 1: REGISTRATION                      -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen active" id="screen-register">
+  <div class="register-card">
+    <div class="register-logo">
+      <div class="register-logo-badge">📖</div>
+      <div class="register-logo-text">
+        <span class="eyebrow">McIntosh County Schools</span>
+        <span class="brand">Lit & Comp II Practice</span>
+      </div>
+    </div>
+    <h2>Before You Begin</h2>
+    <p class="subtitle">This simulation mirrors the Georgia Milestones Literature &amp; Composition II EOC. You will read four sources about a dam-removal decision, answer 20 questions, and write one argument essay. Enter your information to get started.</p>
+
+    <div class="register-info" style="margin-bottom:22px;border-left:4px solid #b3261e;">
+      <strong>This is a secure test.</strong>
+      Copying and pasting are turned off. If you click away from this page for more than five seconds, the test locks and your teacher must re-admit you with a code. Your work is saved automatically, so a lockout never costs you your writing.
+    </div>
+
+    <div class="form-group">
+      <label for="studentName">Your Full Name</label>
+      <input type="text" id="studentName" placeholder="First Last" autocomplete="name" />
+    </div>
+    <div class="form-group">
+      <label for="studentBlock">Class Block</label>
+      <select id="studentBlock">
+        <option value="">-- Select your block --</option>
+        <option value="1">Block 1</option>
+        <option value="2">Block 2</option>
+        <option value="3">Block 3</option>
+        <option value="4">Block 4</option>
+      </select>
+    </div>
+
+    <button class="btn-start" onclick="startSim()">Begin Simulation →</button>
+
+    <div class="register-info">
+      <strong>What to expect:</strong>
+      4 sources · 20 questions (26 points) · Extended writing task (8 points) · ~60–75 min · AI writing feedback and trait scores upon submission
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 2: SIMULATION                        -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen" id="screen-sim">
+  <header class="sim-header">
+    <div class="sim-header-top">
+      <div class="sim-header-left">
+        <div>
+          <div class="sim-brand">Lit &amp; Comp II EOC · Georgia Milestones Practice</div>
+          <div class="sim-sub">McIntosh County Schools · 2025–2026 · Secure test: paste disabled</div>
+        </div>
+        <div class="sim-student-pill" id="simStudentPill">Student</div>
+      </div>
+      <div class="sim-timer-save">
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <button class="btn-save-later" onclick="saveProgress()">💾 Save &amp; Resume Later</button>
+      </div>
+    </div>
+    <div class="sim-progress-bar-wrap">
+      <div class="sim-progress-track"><div class="sim-progress-fill" id="progressFill"></div></div>
+      <div class="sim-progress-label" id="progressLabel">0 / 20 answered</div>
+    </div>
+  </header>
+
+  <div class="sim-main" id="simMain">
+    <!-- Panels injected by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 3: RESULTS                           -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen" id="screen-results">
+  <div class="results-header">
+    <div class="eyebrow">Georgia Milestones Practice · Lit &amp; Comp II</div>
+    <h1>Your Simulation Results</h1>
+    <div class="student-line" id="resultsStudentLine">Loading...</div>
+  </div>
+
+  <div class="results-main">
+    <!-- Score hero -->
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="score-num" id="heroScore">--</div>
+        <div class="score-denom" id="heroDenom">/ --</div>
+      </div>
+      <div class="achievement-badge" id="achievementBadge">Loading...</div>
+      <p id="achievementDesc">Calculating your achievement level...</p>
+    </div>
+
+    <div class="results-grid">
+      <!-- Domain breakdown -->
+      <div class="results-card">
+        <div class="results-card-label">Domain Breakdown</div>
+        <div id="domainBreakdown">Loading...</div>
+      </div>
+
+      <!-- Vocabulary flags -->
+      <div class="results-card">
+        <div class="results-card-label">🚩 Vocabulary Flags</div>
+        <div id="vocabFlagsSummary">Loading...</div>
+      </div>
+
+      <!-- Trait scores -->
+      <div class="results-card">
+        <div class="results-card-label">Writing Rubric — Trait Scores</div>
+        <div class="trait-scores-row" id="traitScoresRow">
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait1Score">--</div>
+            <div class="trait-denom">/3</div>
+            <div class="trait-label">Purpose &amp; Organization</div>
+          </div>
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait2Score">--</div>
+            <div class="trait-denom">/3</div>
+            <div class="trait-label">Evidence &amp; Elaboration</div>
+          </div>
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait3Score">--</div>
+            <div class="trait-denom">/2</div>
+            <div class="trait-label">Language &amp; Conventions</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--ink-faint);font-style:italic;">Scores generated by AI based on your extended response.</p>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="results-card">
+        <div class="results-card-label">Quick Stats</div>
+        <div id="quickStats">Loading...</div>
+      </div>
+
+      <!-- AI Feedback full width -->
+      <div class="results-card full-width">
+        <div class="results-card-label">AI Writing Feedback</div>
+        <div id="aiFeedbackArea">
+          <div class="ai-feedback-loading">
+            <div class="ai-spinner"></div>
+            Generating personalized feedback on your extended writing...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="submissionConfirm"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════
+// Cloudflare Worker proxy — routes AI scoring to the Anthropic API and
+// keeps the API key off the client. Shared across simulations.
+const WORKER_URL = 'https://anthropic-proxy.arosenbaum.workers.dev/';
+
+// Google Apps Script web app — logs results to the Sheet.
+// REPLACE with the /exec URL from LitComp2_ELA_AppScript.gs after deploying it.
+const SHEETS_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+
+// localStorage prefix for save-and-resume. Distinct per simulation so a new
+// form never resumes into a student's saved progress from an older one.
+const SAVE_KEY = 'lc2_kettle_save_';
+
+// ── SECURE TESTING MODE (ported from the redline writing room) ──
+// Code a teacher types to re-admit a student whose page locked. Change it
+// per class period if you want the codes to differ.
+const TEACHER_UNLOCK_CODE = 'BARROW25';
+// Seconds a student may be off the page before the test locks. Brief
+// alt-tabs inside this window only produce a warning.
+const AWAY_GRACE_SECONDS = 5;
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let studentName = '';
+let studentBlock = '';
+let timerInterval = null;
+let elapsedSeconds = 0;
+let answers = {};        // questionId -> answer
+let vocabFlags = {};     // questionId -> true/false
+let dragStates = {};     // questionId -> {zone1:[], zone2:[]}
+let writingText = '';
+
+// Integrity state — surfaced to the teacher in the Sheet, never used to
+// change a student's score.
+let integrity = {
+  pasteAttempts: 0,
+  copyAttempts: 0,
+  lockouts: 0,
+  secondsAway: 0,
+  events: []       // { at: 'MM:SS', type: string }
+};
+let secureActive = false;   // lockdown listeners attached
+let lockedNow = false;      // lock overlay showing
+let awayAt = null;          // timestamp the student left the page
+let simSubmitted = false;   // suppress lockdown after submission
+
+// ═══════════════════════════════════════
+// QUESTION DATA
+// ═══════════════════════════════════════
+const QUESTIONS = [
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 1 — Personal essay / memoir  (Q1–Q5)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p1',
+    type: 'passage',
+    label: 'SOURCE 1 — Personal essay. Read the text below. Answer questions 1–5.',
+    title: 'What the Reservoir Keeps',
+    meta: 'Personal essay by Tomás Herrera · River Teeth Quarterly, 2024',
+    paragraphs: [
+      'My grandfather poured concrete for the Barrow Falls Dam in the summer of 1931, and for the next fifty years he could not drive past the reservoir without slowing the truck. I used to think this was pride. He had built something that outlasted him, and the water behind it was the color of a held breath. It took me until his funeral to learn that the slowing had nothing to do with pride.',
+      'Under that reservoir, seventy feet down, is the orchard where his mother taught him the names of birds. The Kettle River Power Company bought the land in 1929 for eleven dollars an acre. When my grandfather signed on to the crew, he was nineteen, and the alternative was nothing. So he built the wall that drowned his childhood, and then he spent fifty years driving slowly past it.',
+      'I want to be careful here, because grief is a poor engineer. The dam kept Barrow Falls lit through two depressions and a war. It runs the mill that employed my father. When people in town say the dam built this place, they are not being sentimental; they are being accurate. A reservoir is not only a loss. It is also a swimming hole, a fishing tournament, a hundred summers of teenagers throwing themselves off a rock my cousins named the Anvil.',
+      'But accuracy cuts both ways. The Kettle once carried a salmon run that the Wanaki people had fished for something like nine thousand years. The run ended in 1934. It did not decline; it ended, in the way a sentence ends. There is a photograph in the town library of men standing in a river so crowded with fish that the water looks like a road being paved.',
+      'So when the utility announced last spring that relicensing the dam would cost more than removing it, I did not feel vindicated. I felt the particular vertigo of watching an argument I had made privately for years become a line item on somebody\'s spreadsheet. The river will come back or it will not. The orchard will not. My grandfather is not here to drive slowly past whatever we decide.',
+      'What I know is this: every structure we build is an argument about what we are willing to lose, made by people who will not be alive to hear the verdict. The dam was one such argument. Removing it would be another. The honest question is not whether we can undo 1931. It is which losses we are prepared to defend out loud, in public, with our names attached.',
+    ]
+  },
+
+  {
+    id: 'q1',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'In Source 1, the author returns twice to the image of his grandfather slowing the truck. This repeated image primarily serves to—',
+    dok: 2,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'explain why his grandfather remained proud of the work he did on the dam crew' },
+      { letter: 'B', text: 'establish that his family had opposed the dam\'s construction from the very beginning' },
+      { letter: 'C', text: 'reveal that a gesture he had misread for years actually carried a private grief' },
+      { letter: 'D', text: 'suggest that his grandfather regretted accepting the only job available to him' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q2',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'As it is used in paragraph 3, the phrase <strong>"grief is a poor engineer"</strong> most nearly means that—',
+    dok: 1,
+    standard: '10.L.V.3',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'engineers rarely account for the emotional consequences of their work' },
+      { letter: 'B', text: 'sorrow can distort clear judgment about practical questions' },
+      { letter: 'C', text: 'mourning a loss takes far more time than building does' },
+      { letter: 'D', text: 'the dam itself was designed without adequate care or skill' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q3',
+    passage: 'p1',
+    type: 'multiselect',
+    stem: 'Select <strong>two</strong> ways the author\'s stylistic choices shape the tone of Source 1.',
+    dok: 3,
+    standard: '10.T.SS.2',
+    domain: 'structure',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'The catalog of summer images in paragraph 3 establishes a tone of unqualified nostalgia' },
+      { letter: 'B', text: 'The comparison of the water to "a held breath" creates suspended unease' },
+      { letter: 'C', text: 'The repeated direct address to the utility commission creates an accusatory tone' },
+      { letter: 'D', text: 'The blunt claim "It did not decline; it ended" resists sentiment entirely' },
+      { letter: 'E', text: 'The closing shift to "we" and "our names" creates a tone of shared obligation' },
+    ],
+    correct: ['B', 'D', 'E'] // any 2 of these 3 accepted
+  },
+
+  {
+    id: 'q4',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'In paragraph 4, the author writes, <strong>"But accuracy cuts both ways."</strong> This sentence functions primarily to—',
+    dok: 3,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'correct a factual error he made earlier in the essay' },
+      { letter: 'B', text: 'signal that the town\'s supporters have misrepresented the record' },
+      { letter: 'C', text: 'introduce statistical data that will settle the dispute' },
+      { letter: 'D', text: 'concede the dam\'s benefits before turning to its costs' },
+    ],
+    correct: 'D'
+  },
+
+  {
+    id: 'q5',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'Which statement best describes how Source 1 is organized?',
+    dok: 2,
+    standard: '10.T.SS.1',
+    domain: 'structure',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'It moves from private memory outward to a public question about shared choice' },
+      { letter: 'B', text: 'It presents the dam\'s history in order, from construction through the relicensing decision' },
+      { letter: 'C', text: 'It alternates between the author\'s reflections and quoted testimony from other residents' },
+      { letter: 'D', text: 'It arranges evidence from strongest to weakest, building toward a formal recommendation' },
+    ],
+    correct: 'A'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 2 — Editorial / opinion piece  (Q6–Q10)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p2',
+    type: 'passage',
+    label: 'SOURCE 2 — Editorial. Read the text below. Answer questions 6–10.',
+    title: 'Barrow Falls Cannot Afford a Free-Flowing River',
+    meta: 'Editorial · The Kettle Valley Sentinel Editorial Board · April 2025',
+    paragraphs: [
+      'The activists have a gift for poetry and a blind spot for arithmetic. They speak of restored runs and healed watersheds. They do not speak of the $94 million that removing the Barrow Falls Dam would cost, or of who will pay it. We will. We always do.',
+      'Consider what the dam actually does. It generates power for eleven thousand homes. It stabilizes a reservoir that supports a recreation economy worth roughly $6 million a year to local businesses. It is the reason the Barrow Mill has stayed open while three comparable mills in this valley have closed. Remove the dam and you do not simply remove concrete. You remove the last industrial anchor in a county that has spent forty years watching its young people leave.',
+      'We are told the salmon will return. Perhaps they will. But no one making that promise has offered a date, and the studies our own reporters have reviewed describe recovery timelines ranging from eight years to "several decades." A family that loses a mill job this October cannot wait several decades. Fish do not pay mortgages.',
+      'There is also the matter of precedent. If the Barrow Falls Dam falls, every dam on the Kettle becomes a target. The Ridgeway, the Coulee Bend, the small diversion at Hatch Creek that irrigates two hundred farms — all of them will face the same campaign, funded by the same out-of-valley foundations, argued by the same people who do not live here and will not stay to see what their victory costs.',
+      'The choice before this county is not between a river and a dam. It is between a working valley and a scenic one. Scenery does not fund a school district. We urge the utility commission to relicense.',
+    ]
+  },
+
+  {
+    id: 'q6',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'The sentence <strong>"Fish do not pay mortgages"</strong> relies most directly on which rhetorical appeal?',
+    dok: 2,
+    standard: '10.T.T.3',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'Ethos, by establishing the editorial board\'s professional credentials' },
+      { letter: 'B', text: 'Pathos, by invoking readers\' anxiety about immediate financial survival' },
+      { letter: 'C', text: 'Logos, by presenting a statistical comparison of costs and benefits' },
+      { letter: 'D', text: 'Kairos, by arguing that the timing of the decision is urgent' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q7',
+    passage: 'p2',
+    type: 'multiselect',
+    stem: 'Select <strong>two</strong> logical fallacies that appear in Source 2.',
+    dok: 3,
+    standard: '10.T.T.3',
+    domain: 'techniques',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'Circular reasoning: using the dam\'s existence as evidence that the dam is necessary' },
+      { letter: 'B', text: 'False dilemma: framing the choice as a working valley or a scenic one' },
+      { letter: 'C', text: 'Appeal to authority: citing a federal ruling as though it had settled the question' },
+      { letter: 'D', text: 'Slippery slope: claiming that removing this dam puts every other dam at risk' },
+      { letter: 'E', text: 'Hasty generalization: drawing conclusions about all dams from one study' },
+    ],
+    correct: ['B', 'D']
+  },
+
+  {
+    id: 'q8',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'Knowing that Source 2 was written by the editorial board of a local newspaper most helps a reader recognize that—',
+    dok: 3,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'the piece has been fact-checked more rigorously than any independent article would be' },
+      { letter: 'B', text: 'the authors are required to disclose any financial interest in the outcome' },
+      { letter: 'C', text: 'the piece is written to persuade a community, not to report neutrally' },
+      { letter: 'D', text: 'the claims reflect a consensus reached among all residents of the valley' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q9',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'Which sentence from Source 2 relies most clearly on <strong>parallel structure</strong> for its effect?',
+    dok: 1,
+    standard: '10.L.GC.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: '"No one making that promise has offered a date."' },
+      { letter: 'B', text: '"Remove the dam and you do not simply remove concrete."' },
+      { letter: 'C', text: '"A family that loses a mill job this October cannot wait several decades."' },
+      { letter: 'D', text: '"The activists have a gift for poetry and a blind spot for arithmetic."' },
+    ],
+    correct: 'D'
+  },
+
+  {
+    id: 'q10',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'In paragraph 4, the reference to <strong>"out-of-valley foundations"</strong> primarily functions to—',
+    dok: 3,
+    standard: '10.T.C.2',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'discredit the opposing position by raising questions about its funding' },
+      { letter: 'B', text: 'identify by name the specific organizations funding the removal campaign' },
+      { letter: 'C', text: 'acknowledge that the removal effort has broad regional financial support' },
+      { letter: 'D', text: 'explain how environmental campaigns are typically financed in rural counties' },
+    ],
+    correct: 'A'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 3 — Website article with figure  (Q11–Q14)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p3',
+    type: 'passage',
+    label: 'SOURCE 3 — Website article. Read the text below. Answer questions 11–14.',
+    title: 'Do Dam Removals Deliver? What Twenty Years of Data Show',
+    meta: 'Website article by Dr. Priya Raghunathan · Watershed Review (nonprofit science site) · February 2025',
+    paragraphs: [
+      'Since 2004, ninety-one dams have been removed across the Cascadia-Interior region. That sample is now large enough to answer a question communities keep asking: does removal produce the ecological recovery its advocates promise, and at what cost?',
+      'The ecological answer is mostly yes, with an important qualifier about time. Of the sixty-two removals with at least ten years of post-removal monitoring, forty-nine recorded anadromous fish returning to reaches above the former dam site within four years. Eleven recorded returns between four and nine years. Two recorded no return at all, and in both cases upstream habitat had been separately degraded by road culverts — a reminder that a dam is rarely the only barrier in a river.',
+      '[FIGURE 1 — Bar graph. "Time to first documented fish return above former dam site (n = 62 removals)." Under 2 years: 21 removals. Two to 4 years: 28 removals. Four to 9 years: 11 removals. No return within 10 years: 2 removals.]',
+      'The cost question is where public debate most often goes wrong, because two very different numbers circulate under the same label. The first is the demolition estimate: the price of taking down the structure itself. The second is the total project cost, which adds sediment management, road and bridge modification, habitat construction, and long-term monitoring. For the proposed Barrow Falls removal, the demolition estimate is $31 million. The total project cost is $94 million. Both figures are accurate. They answer different questions.',
+      'The comparison that matters, however, is neither figure in isolation. Federal relicensing would require the dam\'s owner to install fish passage, upgrade spillway capacity to current seismic standards, and fund fifty years of monitoring — an estimated $112 million. When a dam is old enough, removal is frequently not the expensive option. It is the cheaper one.',
+      'None of this makes removal automatically correct. The power generated at Barrow Falls would need replacement, and reservoir-based recreation would end even as river-based recreation began. Those are real trade-offs, and they fall unevenly on people. But the trade-offs should be argued with the right numbers. A community that weighs a $94 million removal against a free relicensing is not evaluating a choice. It is comparing a real price to an imaginary one.',
+    ]
+  },
+
+  {
+    id: 'q11',
+    passage: 'p3',
+    type: 'selected',
+    stem: 'How does the author organize the body of Source 3?',
+    dok: 2,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'By tracing the history of dam removal in the region from 2004 to the present' },
+      { letter: 'B', text: 'By comparing the Barrow Falls Dam to three other dams removed in the region' },
+      { letter: 'C', text: 'By posing a question, then answering it separately for ecology and for cost' },
+      { letter: 'D', text: 'By presenting objections to removal and refuting each with monitoring data' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q12',
+    passage: ['p2', 'p3'],
+    type: 'multiselect',
+    stem: 'Sources 2 and 3 both cite a figure of $94 million. Select <strong>two</strong> statements that accurately describe what Source 3 reveals about that figure.',
+    dok: 3,
+    standard: '10.T.RA.2',
+    domain: 'research',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'It was calculated by the dam\'s owner and has never been independently reviewed' },
+      { letter: 'B', text: 'It is the total project cost, including sediment management and long-term monitoring' },
+      { letter: 'C', text: 'It is accurate, but answers a different question than the demolition estimate' },
+      { letter: 'D', text: 'It is an inflated figure that Source 3 demonstrates to be factually incorrect' },
+      { letter: 'E', text: 'It should be weighed against relicensing costs, not against a price of zero' },
+    ],
+    correct: ['B', 'C', 'E'] // any 2 of these 3 accepted
+  },
+
+  {
+    id: 'q13',
+    passage: ['p2', 'p3'],
+    type: 'selected',
+    stem: 'Sources 2 and 3 disagree most fundamentally about—',
+    dok: 3,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'whether the salmon run on the Kettle River ended in 1934' },
+      { letter: 'B', text: 'what the cost of removal should properly be compared against' },
+      { letter: 'C', text: 'how many homes the Barrow Falls Dam currently supplies with power' },
+      { letter: 'D', text: 'whether reservoir recreation has real economic value to the town' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q14',
+    passage: 'p3',
+    type: 'selected',
+    stem: 'Based on word parts and the surrounding context, the term <strong>"anadromous"</strong> in paragraph 2 describes fish that—',
+    dok: 2,
+    standard: '10.L.V.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'remain in a single stretch of river for their entire lives' },
+      { letter: 'B', text: 'have been introduced to a watershed by human stocking programs' },
+      { letter: 'C', text: 'feed primarily on sediment and the vegetation of river bottoms' },
+      { letter: 'D', text: 'migrate from the sea into fresh water in order to spawn' },
+    ],
+    correct: 'D'
+  },
+
+  // ── Cross-source research process item (Q15)
+  {
+    id: 'q15',
+    passage: ['p1', 'p2', 'p3', 'p4'],
+    type: 'dragdrop',
+    ordered: true,
+    stem: 'A student is preparing to write the argument essay using all four sources. Drag the research steps into the <strong>Correct Sequence</strong> zone, in the order a writer should complete them.',
+    dok: 3,
+    standard: '10.T.RA.1',
+    domain: 'research',
+    points: 2,
+    zone1Label: 'CORRECT SEQUENCE (drag in order, first to last)',
+    zone2Label: 'STEP BANK',
+    chips: [
+      { id: 'r1', text: 'Narrow the research question to a decision the sources actually address' },
+      { id: 'r2', text: 'Identify where the sources agree and where they report conflicting figures' },
+      { id: 'r3', text: 'Determine which conflicting figure answers the question being asked' },
+      { id: 'r4', text: 'Draft a claim that the strongest available evidence can support' },
+      { id: 'r5', text: 'Select quotations and record source information for in-text crediting' },
+    ],
+    correctZone1: ['r1', 'r2', 'r3', 'r4', 'r5'],
+    correctZone2: []
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 4 — Audio/video interview transcript  (Q16–Q18)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p4',
+    type: 'passage',
+    label: 'SOURCE 4 — Transcript of a broadcast segment. Read the text below. Answer questions 16–18.',
+    title: 'Valley Report: The Barrow Falls Decision',
+    meta: 'Transcript of a two-minute radio segment · KTVR Public Radio · March 2025',
+    paragraphs: [
+      'FITZGERALD (host): Dr. Reyes-Tanaka, the Sentinel\'s editorial board says that nobody advocating removal will give a date for the salmon\'s return. Will you give one?',
+      'REYES-TANAKA (fisheries biologist, state agency): I\'ll give a range, and I want to be clear about why it\'s a range. Fish return when three things line up: passage, water temperature, and spawning gravel. We control the first one completely. We influence the second. The third depends on how the river sorts sediment after the reservoir drains, and no model predicts that perfectly. Regionally, most runs re-establish within four years. For the Kettle specifically, I\'d say three to seven, and I\'d rather be honest about the uncertainty than sell you a number I can\'t defend.',
+      'FITZGERALD: Mayor Vance, does a range like that satisfy you?',
+      'VANCE (mayor of Barrow Falls): I appreciate the doctor\'s candor, I do. But I represent people whose mortgages are due on the first of the month, not in three to seven years. And I\'d add this: everyone quotes the ninety-four million as though it were settled. My office has seen four different figures this year.',
+      'REYES-TANAKA: If I can — the figures differ because they count different work. That\'s a documentation problem, not a credibility problem. I\'d encourage the mayor\'s office to ask any consultant which line items sit inside their number.',
+      'VANCE: That\'s fair. I\'d still like it in writing.',
+      'FITZGERALD: We\'ll leave it there. Dr. Yvonne Reyes-Tanaka and Mayor Curt Vance, thank you both.',
+    ]
+  },
+
+  {
+    id: 'q16',
+    passage: 'p4',
+    type: 'selected',
+    stem: 'The interview format of Source 4 gives a researcher something the other three sources cannot, because it—',
+    dok: 2,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'puts the two positions in direct exchange, letting each answer the other' },
+      { letter: 'B', text: 'removes the bias that written sources inevitably introduce into a public debate' },
+      { letter: 'C', text: 'provides more precise numerical data than any written article could present' },
+      { letter: 'D', text: 'records the opinions of ordinary residents not quoted in the other sources' },
+    ],
+    correct: 'A'
+  },
+
+  {
+    id: 'q17',
+    passage: 'p4',
+    type: 'multiselect',
+    stem: 'Reyes-Tanaka refuses to give a single number. Select <strong>two</strong> reasons this refusal <em>strengthens</em> rather than weakens her credibility.',
+    dok: 3,
+    standard: '10.T.RA.2',
+    domain: 'research',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'She declines to discuss recovery timelines under any circumstances at all' },
+      { letter: 'B', text: 'She defers entirely to the mayor\'s judgment about local conditions' },
+      { letter: 'C', text: 'She specifies which variables she controls and which she cannot' },
+      { letter: 'D', text: 'She gives a regional figure and a narrower local range, distinguishing them' },
+      { letter: 'E', text: 'She cites the number of dams removed since 2004 to support her estimate' },
+    ],
+    correct: ['C', 'D']
+  },
+
+  {
+    id: 'q18',
+    passage: 'p4',
+    type: 'selected',
+    stem: 'Reyes-Tanaka calls the differing cost figures <strong>"a documentation problem, not a credibility problem."</strong> This distinction is best described as—',
+    dok: 3,
+    standard: '10.L.V.1',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'an admission that her agency has failed to keep accurate financial records' },
+      { letter: 'B', text: 'a claim that the discrepancy reflects incomplete reporting rather than dishonesty' },
+      { letter: 'C', text: 'an accusation that the mayor\'s office has misrepresented the available figures' },
+      { letter: 'D', text: 'a concession that the removal estimate cannot currently be verified at all' },
+    ],
+    correct: 'B'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // CROSS-SOURCE SYNTHESIS & CONSTRUCTING TEXTS  (Q19–Q20)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'q19',
+    passage: ['p2', 'p3', 'p4'],
+    type: 'multiselect',
+    stem: 'A student drafts this sentence: <em>"The Sentinel is simply wrong about the cost of removal."</em> Select <strong>two</strong> revisions that would make the claim more defensible given all four sources.',
+    dok: 4,
+    standard: '10.T.T.2 / 10.T.RA.2',
+    domain: 'techniques',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'The Sentinel invented its cost figure to frighten readers about the proposal' },
+      { letter: 'B', text: 'The Sentinel\'s figure is contradicted by every other source in the packet' },
+      { letter: 'C', text: 'The $94 million figure is accurate but lacks a meaningful comparison' },
+      { letter: 'D', text: 'The Sentinel cites a real total cost, yet omits the relicensing estimate' },
+      { letter: 'E', text: 'The Sentinel should have used the $31 million demolition estimate instead' },
+    ],
+    correct: ['C', 'D']
+  },
+
+  {
+    id: 'q20',
+    passage: ['p1', 'p3'],
+    type: 'selected',
+    stem: 'A student drafts: <em>"The dam was built in 1931. The salmon run ended in 1934. The town\'s economy depended on the mill."</em> Which revision best uses varied syntax to show the relationship among these ideas?',
+    dok: 3,
+    standard: '10.L.GC.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'The dam was built in 1931, and the salmon run ended in 1934, and the town\'s economy still depended on the mill.' },
+      { letter: 'B', text: 'The dam, which was built in 1931, ended the salmon run, and in 1934 the town\'s economy depended on the mill.' },
+      { letter: 'C', text: 'Built in 1931, the dam ended the salmon run by 1934, even as it anchored an economy the town could not replace.' },
+      { letter: 'D', text: 'In 1931 the dam was built; in 1934 the salmon run ended; the town\'s economy depended on the mill for work.' },
+    ],
+    correct: 'C'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // EXTENDED WRITING TASK — 8 points, AI-scored
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'writing',
+    type: 'writing',
+    dok: 4,
+    standard: '10.T.RA.1 / 10.T.SS.1 / 10.T.T.3 / 10.L.GC.2',
+    domain: 'writing',
+    points: 8,
+    scenario: 'In English class you are conducting a research project on how communities decide the future of aging public infrastructure. Your class has been given four sources about the Barrow Falls Dam on the Kettle River, which is now old enough that its owner must either pay to relicense it or pay to remove it. After reading the sources, you develop the following research question:',
+    researchQuestion: 'Should the Barrow Falls Dam be removed?',
+    taskIntro: 'Consider what you have learned about this decision from reviewing the four source texts above (Source 1, Source 2, Source 3, and Source 4). You will now construct an original text using your own ideas to answer the research question for the specific purpose and audience shown below.',
+    purpose: 'to argue whether the Barrow Falls Dam should or should not be removed, and to support that argument with evidence from the sources',
+    audience: 'the Kettle Valley Utility Commission and members of the Barrow Falls community',
+    checklist: [
+      'I have a clearly stated claim that answers the research question.',
+      'I provided at least two reasons that support my claim.',
+      'I used evidence from at least three of the four source texts.',
+      'I credited each source when I quoted, paraphrased, or summarized it.',
+      'I addressed the conflict between the cost figures reported in the sources.',
+      'I acknowledged the strongest opposing argument and responded to it.',
+      'I used transitions to connect ideas within and between paragraphs.',
+      'I have a conclusion that restates my claim in light of the evidence.',
+      'I checked my grammar, sentence structure, and mechanics.',
+    ]
+  }
+];
+// Domain display names
+const DOMAIN_LABELS = {
+  techniques: 'Techniques (10.T.T)',
+  structure: 'Structure & Style (10.T.SS)',
+  context: 'Context (10.T.C)',
+  research: 'Research & Analysis (10.T.RA)',
+  language: 'Language (10.L)',
+  writing: 'Extended Writing Task'
+};
+
+// Domain max points for the selected-response / technology-enhanced section.
+// Computed from QUESTIONS so these can never drift from the item bank.
+// Periods & Movements (10.T.PM) is intentionally absent: the blueprint marks
+// it N/A for assessment, and this form uses an all-informational source set.
+const DOMAIN_MAX = QUESTIONS.reduce((acc, q) => {
+  if (q.type === 'passage' || q.type === 'writing') return acc;
+  acc[q.domain] = (acc[q.domain] || 0) + (q.points || 0);
+  return acc;
+}, {});
+
+// ═══════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+    const s = String(elapsedSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = m + ':' + s;
+  }, 1000);
+}
+
+// ═══════════════════════════════════════
+// REGISTRATION
+// ═══════════════════════════════════════
+function startSim() {
+  const nameEl = document.getElementById('studentName');
+  const blockEl = document.getElementById('studentBlock');
+  studentName = nameEl.value.trim();
+  studentBlock = blockEl.value;
+
+  if (!studentName) { alert('Please enter your name before starting.'); nameEl.focus(); return; }
+  if (!studentBlock) { alert('Please select your class block.'); blockEl.focus(); return; }
+
+  // Check for saved progress
+  const saved = localStorage.getItem(SAVE_KEY + studentName);
+  if (saved) {
+    try {
+      const state = JSON.parse(saved);
+      if (confirm('Found saved progress from a previous session. Resume where you left off?')) {
+        answers = state.answers || {};
+        vocabFlags = state.vocabFlags || {};
+        dragStates = state.dragStates || {};
+        elapsedSeconds = state.elapsed || 0;
+        // Restore the essay draft too, so a student who was locked out or
+        // came back the next period does not lose their writing.
+        writingText = state.writingText || '';
+        if (state.integrity) integrity = state.integrity;
+      }
+    } catch(e) {}
+  }
+
+  document.getElementById('simStudentPill').textContent = studentName + ' · Block ' + studentBlock;
+  showScreen('screen-sim');
+  renderSimulation();
+  startTimer();
+  enableSecureMode();
+}
+
+// ═══════════════════════════════════════
+// SECURE TESTING MODE
+// Ported from the redline writing room: copy/paste is disabled, and
+// leaving the page locks the test until a teacher re-admits the student.
+// Every event is recorded for the teacher. None of it changes the score.
+// ═══════════════════════════════════════
+function stamp() {
+  const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+  const s = String(elapsedSeconds % 60).padStart(2, '0');
+  return m + ':' + s;
+}
+
+function logIntegrity(type) {
+  integrity.events.push({ at: stamp(), type });
+  if (integrity.events.length > 300) integrity.events.shift();
+}
+
+function secureToast(msg) {
+  const t = document.getElementById('secureToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function enableSecureMode() {
+  if (secureActive) return;
+  secureActive = true;
+
+  const blockPaste = e => {
+    if (lockedNow || simSubmitted) return;
+    e.preventDefault();
+    integrity.pasteAttempts++;
+    logIntegrity('paste_attempt');
+    secureToast('Paste is off during this test');
+  };
+  const blockCopy = e => {
+    if (lockedNow || simSubmitted) return;
+    e.preventDefault();
+    integrity.copyAttempts++;
+    logIntegrity('copy_attempt');
+    secureToast('Copying is off during this test');
+  };
+
+  ['paste', 'drop'].forEach(evt => document.addEventListener(evt, blockPaste, true));
+  ['copy', 'cut'].forEach(evt => document.addEventListener(evt, blockCopy, true));
+
+  document.addEventListener('beforeinput', e => {
+    if (lockedNow || simSubmitted) return;
+    if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') blockPaste(e);
+  }, true);
+
+  document.addEventListener('contextmenu', e => {
+    if (!simSubmitted) e.preventDefault();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (lockedNow || simSubmitted) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (['v', 'c', 'x'].includes(k)) {
+      e.preventDefault();
+      if (k === 'v') { integrity.pasteAttempts++; logIntegrity('paste_attempt'); secureToast('Paste is off during this test'); }
+      else { integrity.copyAttempts++; logIntegrity('copy_attempt'); secureToast('Copying is off during this test'); }
+    }
+  }, true);
+
+  // Leaving the page pauses the test. A brief slip inside the grace window
+  // only warns; anything longer locks and needs a teacher code.
+  const away = () => {
+    if (lockedNow || simSubmitted) return;
+    awayAt = Date.now();
+    logIntegrity('left_page');
+  };
+  const back = () => {
+    if (lockedNow || simSubmitted || !awayAt) return;
+    const goneMs = Date.now() - awayAt;
+    awayAt = null;
+    integrity.secondsAway += Math.round(goneMs / 1000);
+    if (goneMs > AWAY_GRACE_SECONDS * 1000) {
+      integrity.lockouts++;
+      logIntegrity('lockout');
+      saveProgressSilently();
+      lockScreen(
+        'You left the test',
+        'Your session is paused because this page lost focus for more than ' +
+        AWAY_GRACE_SECONDS + ' seconds. Ask your teacher to re-admit you.'
+      );
+    } else {
+      logIntegrity('returned_in_grace');
+      secureToast('Stay on this page');
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => { document.hidden ? away() : back(); });
+  window.addEventListener('blur', away);
+  window.addEventListener('focus', back);
+
+  document.getElementById('unlockCode').addEventListener('keydown', e => {
+    if (e.key === 'Enter') attemptUnlock();
+  });
+}
+
+function lockScreen(title, msg) {
+  lockedNow = true;
+  document.getElementById('lockTitle').textContent = title;
+  document.getElementById('lockMsg').textContent = msg;
+  document.getElementById('lockErr').textContent = '';
+  document.getElementById('unlockCode').value = '';
+  document.getElementById('lockOverlay').classList.add('active');
+}
+
+function attemptUnlock() {
+  const entered = document.getElementById('unlockCode').value.trim().toUpperCase();
+  if (entered === TEACHER_UNLOCK_CODE.toUpperCase()) {
+    logIntegrity('readmitted_by_teacher');
+    lockedNow = false;
+    awayAt = null;
+    document.getElementById('lockOverlay').classList.remove('active');
+    secureToast('Re-admitted — keep working');
+  } else {
+    logIntegrity('failed_unlock_attempt');
+    document.getElementById('lockErr').textContent = 'That code is not correct. Ask your teacher.';
+  }
+}
+
+// Save without showing the student-facing banner (used during a lockout).
+function saveProgressSilently() {
+  try {
+    writingText = document.getElementById('writingTextarea')?.value || writingText;
+    localStorage.setItem(SAVE_KEY + studentName, JSON.stringify({
+      studentName, studentBlock, answers, vocabFlags, dragStates,
+      elapsed: elapsedSeconds, writingText, integrity,
+      savedAt: new Date().toISOString()
+    }));
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════
+// SCREEN MANAGEMENT
+// ═══════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════
+// RENDER SIMULATION — ONE QUESTION AT A TIME
+// ═══════════════════════════════════════
+
+// Build list of "steps": each step is either a question index or 'writing'
+let simSteps = [];      // array of question ids in order
+let currentStep = 0;    // index into simSteps
+
+function buildSteps() {
+  simSteps = [];
+  QUESTIONS.forEach(q => {
+    if (q.type === 'passage') return;
+    simSteps.push(q.id);
+  });
+}
+
+// Map passage id to the questions that use it
+function getPassageForQuestion(qId) {
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!q || !q.passage) return null;
+  return QUESTIONS.find(p => p.id === q.passage);
+}
+
+// Resolve the passage(s) for a question. `passage` may be a single id or an
+// array of ids, so a cross-source item can show every source it draws on.
+// A paired sibling passage is still included by convention: 'pX' may have a
+// sibling 'pXb'.
+function getPassagesForQuestion(qId) {
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!q || !q.passage) return [];
+  const ids = Array.isArray(q.passage) ? q.passage : [q.passage];
+  const out = [];
+  ids.forEach(id => {
+    const p = QUESTIONS.find(p => p.id === id);
+    if (!p) return;
+    out.push(p);
+    const sibling = QUESTIONS.find(x => x.id === id + 'b');
+    if (sibling) out.push(sibling);
+  });
+  return out;
+}
+
+function renderSimulation() {
+  buildSteps();
+  renderStep(currentStep);
+  updateProgress();
+}
+
+function renderStep(stepIdx) {
+  currentStep = stepIdx;
+  const qId = simSteps[stepIdx];
+  const q = QUESTIONS.find(q => q.id === qId);
+  const main = document.getElementById('simMain');
+
+  if (q.type === 'writing') {
+    // Two-panel layout with source texts on the left
+    main.className = 'sim-main';
+    main.innerHTML = '';
+
+    // Left: both source texts
+    const leftPanel = document.createElement('div');
+    leftPanel.className = 'passage-panel';
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = 'SOURCE PACKET — Sources 1–4';
+    leftPanel.appendChild(labelDiv);
+    QUESTIONS.filter(x => x.type === 'passage')
+      .forEach(p => leftPanel.appendChild(makePassageBlock(p)));
+
+    // Right: writing task + nav
+    const rightPanel = document.createElement('div');
+    rightPanel.className = 'question-panel';
+    const inner = document.createElement('div');
+    inner.className = 'question-panel-inner';
+    inner.appendChild(makeWritingTask(q));
+    rightPanel.appendChild(inner);
+    rightPanel.appendChild(makeWritingNav(stepIdx));
+
+    main.appendChild(leftPanel);
+    main.appendChild(rightPanel);
+    leftPanel.scrollTop = 0;
+    rightPanel.scrollTop = 0;
+    updateProgress();
+    return;
+  }
+
+  // Two-panel layout
+  main.className = 'sim-main';
+  main.innerHTML = '';
+
+  // Left: passage panel
+  const leftPanel = document.createElement('div');
+  leftPanel.className = 'passage-panel';
+
+  const passages = getPassagesForQuestion(qId);
+  if (passages.length > 0) {
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = passages.length > 1 ? 'SOURCE TEXTS' : 'SOURCE';
+    leftPanel.appendChild(labelDiv);
+    passages.forEach(p => leftPanel.appendChild(makePassageBlock(p)));
+  } else {
+    // No passage — standalone question
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = 'CONSTRUCTING TEXTS';
+    leftPanel.appendChild(labelDiv);
+    const placeholder = document.createElement('div');
+    placeholder.style.cssText = 'color:var(--ink-faint);font-size:13.5px;font-style:italic;padding:20px 0;line-height:1.7;';
+    placeholder.textContent = 'This question does not reference a specific source. Use your knowledge of 10th-grade ELA standards to answer.';
+    leftPanel.appendChild(placeholder);
+  }
+
+  // Right: question panel
+  const rightPanel = document.createElement('div');
+  rightPanel.className = 'question-panel';
+
+  const inner = document.createElement('div');
+  inner.className = 'question-panel-inner';
+  const qNum = stepIdx + 1;
+  inner.appendChild(makeQuestionCard(q, qNum));
+  rightPanel.appendChild(inner);
+
+  // Nav bar
+  rightPanel.appendChild(makeQuestionNav(stepIdx));
+
+  main.appendChild(leftPanel);
+  main.appendChild(rightPanel);
+
+  // Scroll both panels to top
+  leftPanel.scrollTop = 0;
+  rightPanel.scrollTop = 0;
+
+  updateProgress();
+}
+
+function makeQuestionNav(stepIdx) {
+  const total = simSteps.length;
+  const isLast = stepIdx === total - 1;
+  const bar = document.createElement('div');
+  bar.className = 'qnav-bar';
+
+  // Prev button
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'qnav-btn';
+  prevBtn.innerHTML = '← Previous';
+  prevBtn.disabled = stepIdx === 0;
+  prevBtn.onclick = () => renderStep(stepIdx - 1);
+
+  // Dots
+  const dots = document.createElement('div');
+  dots.className = 'qnav-dots';
+  simSteps.forEach((id, i) => {
+    const q = QUESTIONS.find(q => q.id === id);
+    const dot = document.createElement('div');
+    dot.className = 'qnav-dot';
+    if (q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === stepIdx) dot.classList.add('current');
+    if (answers[id] !== undefined && (Array.isArray(answers[id]) ? answers[id].length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+    dot.title = q.type === 'writing' ? 'Extended Writing' : `Question ${i + 1}`;
+    dot.onclick = () => renderStep(i);
+    dots.appendChild(dot);
+  });
+
+  // Next / Submit button
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'qnav-btn primary';
+  if (isLast) {
+    nextBtn.innerHTML = 'Submit Simulation →';
+    nextBtn.onclick = () => submitSimulation();
+  } else {
+    nextBtn.innerHTML = 'Next →';
+    nextBtn.onclick = () => renderStep(stepIdx + 1);
+  }
+
+  bar.appendChild(prevBtn);
+  bar.appendChild(dots);
+  bar.appendChild(nextBtn);
+  return bar;
+}
+
+function makeWritingNav(stepIdx) {
+  const bar = document.createElement('div');
+  bar.className = 'qnav-bar';
+  bar.style.maxWidth = '1100px';
+  bar.style.margin = '0 auto';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'qnav-btn';
+  prevBtn.innerHTML = '← Back to Questions';
+  prevBtn.onclick = () => renderStep(stepIdx - 1);
+
+  const dots = document.createElement('div');
+  dots.className = 'qnav-dots';
+  simSteps.forEach((id, i) => {
+    const q = QUESTIONS.find(q => q.id === id);
+    const dot = document.createElement('div');
+    dot.className = 'qnav-dot';
+    if (q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === stepIdx) dot.classList.add('current');
+    if (answers[id] !== undefined && (Array.isArray(answers[id]) ? answers[id].length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+    dot.onclick = () => renderStep(i);
+    dots.appendChild(dot);
+  });
+
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'qnav-btn primary';
+  submitBtn.id = 'submitBtn';
+  submitBtn.innerHTML = 'Submit Simulation →';
+  submitBtn.onclick = () => submitSimulation();
+
+  bar.appendChild(prevBtn);
+  bar.appendChild(dots);
+  bar.appendChild(submitBtn);
+  return bar;
+}
+
+function makePassageBlock(item) {
+  const block = document.createElement('div');
+  block.id = 'passage-' + item.id;
+  block.style.marginBottom = '24px';
+
+  let labelHtml = item.label ? `<div class="passage-label">${item.label}</div>` : '';
+  let paragraphsHtml = item.paragraphs.map((p, i) =>
+    `<div class="para-wrap"><span class="para-num">${i + 1}</span><div class="para-text">${p.replace(/\n/g, '<br>')}</div></div>`
+  ).join('');
+
+  block.innerHTML = `
+    ${labelHtml}
+    <div class="passage-title">${item.title}</div>
+    <div class="passage-meta">${item.meta || ''}</div>
+    <div class="passage-body">${paragraphsHtml}</div>
+  `;
+  return block;
+}
+
+function makeQuestionCard(item, qNum) {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.id = 'card-' + item.id;
+
+  const isAnswered = answers[item.id] !== undefined && (Array.isArray(answers[item.id]) ? answers[item.id].length > 0 : true);
+  const isFlagged = vocabFlags[item.id] === true;
+  if (isAnswered) card.classList.add('answered');
+  if (isFlagged) card.classList.add('vocab-flagged');
+
+  let typeBadge = '';
+  if (item.type === 'selected') typeBadge = 'Selected Response';
+  else if (item.type === 'multiselect') typeBadge = 'Multi-Select';
+  else if (item.type === 'dragdrop') typeBadge = 'Drag & Drop';
+
+  let statusBadges = '';
+  if (isAnswered) statusBadges += `<span class="q-badge q-badge-answered">✓ Answered</span>`;
+  if (isFlagged) statusBadges += `<span class="q-badge q-badge-vocab">🚩 Vocab Flag</span>`;
+
+  let bodyHtml = '';
+  if (item.type === 'selected') bodyHtml = makeSelectedResponseBody(item);
+  else if (item.type === 'multiselect') bodyHtml = makeMultiSelectBody(item);
+  else if (item.type === 'dragdrop') bodyHtml = makeDragDropBody(item, qNum);
+
+  card.innerHTML = `
+    <div class="question-header">
+      <div class="question-meta">
+        <span class="q-num">Question ${qNum}</span>
+        <span class="q-badge q-badge-type">${typeBadge}</span>
+        <span class="q-badge q-badge-dok">DOK ${item.dok}</span>
+        <span class="q-badge q-badge-standard">${item.standard}</span>
+        ${statusBadges}
+      </div>
+      <button class="vocab-btn ${isFlagged ? 'active' : ''}" id="vocabBtn-${item.id}" onclick="toggleVocabFlag('${item.id}')">
+        <span class="flag-icon">🚩</span> ${isFlagged ? 'Flagged' : 'Flag Vocab'}
+      </button>
+    </div>
+    <div class="question-body">
+      <div class="question-stem">${item.stem}</div>
+      ${bodyHtml}
+    </div>
+  `;
+  return card;
+}
+
+function makeSelectedResponseBody(item) {
+  return `<div class="options-list" id="opts-${item.id}">` +
+    item.options.map(opt => {
+      const sel = answers[item.id] === opt.letter ? ' selected' : '';
+      return `<div class="option-item${sel}" onclick="selectOption('${item.id}','${opt.letter}',this.closest('.options-list'))">
+        <div class="option-letter">${opt.letter}</div>
+        <div class="option-text">${opt.text}</div>
+      </div>`;
+    }).join('') +
+  '</div>';
+}
+
+function makeMultiSelectBody(item) {
+  const saved = answers[item.id] || [];
+  return `<div class="multi-select-hint">Select ${item.selectCount} answers.</div>
+  <div class="options-list" id="opts-${item.id}">` +
+    item.options.map(opt => {
+      const sel = saved.includes(opt.letter) ? ' selected' : '';
+      return `<div class="option-item multi-option${sel}" onclick="toggleMultiOption('${item.id}','${opt.letter}',${item.selectCount},this.closest('.options-list'))">
+        <div class="option-letter">${opt.letter}</div>
+        <div class="option-text">${opt.text}</div>
+      </div>`;
+    }).join('') +
+  '</div>';
+}
+
+function makeDragDropBody(item, qNum) {
+  if (!dragStates[item.id]) {
+    dragStates[item.id] = { zone1: [], zone2: item.chips.map(c => c.id) };
+  }
+  const state = dragStates[item.id];
+  const chipsMap = {};
+  item.chips.forEach(c => { chipsMap[c.id] = c.text; });
+
+  const renderChip = (chipId) =>
+    `<div class="drag-chip placed" draggable="true" id="chip-${item.id}-${chipId}"
+      ondragstart="onDragStart(event,'${item.id}','${chipId}')"
+      ontouchstart="onTouchStart(event,'${item.id}','${chipId}')"
+      >${chipsMap[chipId]}</div>`;
+
+  const zone1Chips = state.zone1.map(renderChip).join('') || `<span class="drag-empty-hint">Drop here</span>`;
+  const zone2Chips = state.zone2.map(renderChip).join('') || `<span class="drag-empty-hint">All placed</span>`;
+
+  return `<div class="drag-instructions">Drag each item to the correct category. Touch users: tap to select, then tap the target zone.</div>
+  <div class="drag-zone-wrap">
+    <div>
+      <div class="drag-zone-label">${item.zone1Label}</div>
+      <div class="drag-zone" id="zone1-${item.id}"
+        ondragover="event.preventDefault()"
+        ondrop="onDrop(event,'${item.id}','zone1')"
+        onclick="onZoneTap('${item.id}','zone1')"
+        >${zone1Chips}</div>
+    </div>
+    <div>
+      <div class="drag-zone-label">${item.zone2Label}</div>
+      <div class="drag-zone" id="zone2-${item.id}"
+        ondragover="event.preventDefault()"
+        ondrop="onDrop(event,'${item.id}','zone2')"
+        onclick="onZoneTap('${item.id}','zone2')"
+        >${zone2Chips}</div>
+    </div>
+  </div>`;
+}
+
+function makeWritingTask(item) {
+  const wrapper = document.createElement('div');
+  wrapper.id = 'writing-section';
+
+  const checklistItems = item.checklist.map((c, i) =>
+    `<label class="checklist-item" id="cl-${i}">
+      <input type="checkbox" onchange="toggleChecklist(${i})"> ${c}
+    </label>`
+  ).join('');
+
+  wrapper.innerHTML = `
+    <div class="writing-section-intro">
+      <h3>Extended Writing Task · 8 Points</h3>
+      <p>You have reviewed both source texts. Now construct an original argumentative essay. Use the Writer's Checklist before submitting.</p>
+    </div>
+    <div class="writing-scenario-block">
+      <div class="scenario-label">Scenario</div>
+      <p>${item.scenario}</p>
+      <p class="research-q">${item.researchQuestion}</p>
+      <p>You have reviewed two sources on the impact of stadiums on the economy. Be sure to provide reasons for your claim, support these reasons with evidence from the sources, and include rhetorical devices and/or appeals to make the argument more compelling. Refer to the Writer's Checklist as you type and edit your text.</p>
+    </div>
+    <div class="writing-task-box">
+      <div class="task-label">Writing Task</div>
+      <h3>${item.researchQuestion}</h3>
+      <p>${item.taskIntro}</p>
+      <div class="task-purpose">
+        <p><strong>Purpose:</strong> ${item.purpose}</p>
+        <p><strong>Audience:</strong> ${item.audience}</p>
+      </div>
+    </div>
+    <div class="writing-checklist">
+      <h4>Writer's Checklist</h4>
+      <div class="checklist-items">${checklistItems}</div>
+    </div>
+    <div class="writing-editor">
+      <div class="editor-toolbar">
+        <button class="editor-toolbar-btn" onclick="document.execCommand('undo')">↩ Undo</button>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('redo')">↪ Redo</button>
+        <div class="editor-toolbar-sep"></div>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('bold')"><strong>B</strong></button>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('italic')"><em>I</em></button>
+      </div>
+      <textarea class="writing-textarea" id="writingTextarea" placeholder="Begin writing here. Your response should be a multi-paragraph argumentative essay. Use evidence from at least three of the four sources to support your claim." oninput="updateWordCount(this)">${writingText}</textarea>
+      <div class="word-count-bar">
+        <span class="word-count-label" id="wordCountLabel">0 words</span>
+        <span class="word-count-hint">Aim for 300–500 words for a complete response</span>
+      </div>
+    </div>
+  `;
+  return wrapper;
+}
+
+// ═══════════════════════════════════════
+// ANSWER INTERACTIONS
+// ═══════════════════════════════════════
+function selectOption(qId, letter, container) {
+  container.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  answers[qId] = letter;
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+function toggleMultiOption(qId, letter, maxSelect, container) {
+  const el = event.currentTarget;
+  const current = answers[qId] || [];
+
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    answers[qId] = current.filter(l => l !== letter);
+  } else {
+    if (current.length >= maxSelect) {
+      // Deselect first
+      const firstSelected = container.querySelector('.option-item.selected');
+      if (firstSelected) {
+        firstSelected.classList.remove('selected');
+        const oldLetter = firstSelected.querySelector('.option-letter').textContent;
+        answers[qId] = current.filter(l => l !== oldLetter);
+      }
+    }
+    el.classList.add('selected');
+    answers[qId] = [...(answers[qId] || []), letter];
+  }
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+function toggleVocabFlag(qId) {
+  vocabFlags[qId] = !vocabFlags[qId];
+  const card = document.getElementById('card-' + qId);
+  const btn = document.getElementById('vocabBtn-' + qId);
+  if (vocabFlags[qId]) {
+    card.classList.add('vocab-flagged');
+    btn.classList.add('active');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Flagged';
+  } else {
+    card.classList.remove('vocab-flagged');
+    btn.classList.remove('active');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Flag Vocab';
+  }
+  // Re-evaluate answered state
+  updateCardStatus(qId);
+}
+
+function updateCardStatus(qId) {
+  const card = document.getElementById('card-' + qId);
+  if (!card) return;
+  const isAnswered = answers[qId] !== undefined && (Array.isArray(answers[qId]) ? answers[qId].length > 0 : true);
+  const isFlagged = vocabFlags[qId] === true;
+  card.classList.toggle('answered', isAnswered);
+  card.classList.toggle('vocab-flagged', isFlagged);
+  // Refresh status badges in header
+  const meta = card.querySelector('.question-meta');
+  if (meta) {
+    meta.querySelectorAll('.q-badge-answered, .q-badge-vocab').forEach(b => b.remove());
+    if (isAnswered) meta.insertAdjacentHTML('beforeend', '<span class="q-badge q-badge-answered">✓ Answered</span>');
+    if (isFlagged) meta.insertAdjacentHTML('beforeend', '<span class="q-badge q-badge-vocab">🚩 Vocab Flag</span>');
+  }
+  // Refresh nav dots
+  updateNavDots();
+}
+
+function updateProgress() {
+  const totalQ = QUESTIONS.filter(q => q.type !== 'passage' && q.type !== 'writing').length;
+  const answered = Object.keys(answers).filter(k => {
+    const q = QUESTIONS.find(q => q.id === k);
+    return q && q.type !== 'writing';
+  }).filter(k => {
+    const v = answers[k];
+    return v !== undefined && (Array.isArray(v) ? v.length > 0 : true);
+  }).length;
+  const pct = Math.round((answered / totalQ) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = answered + ' / ' + totalQ + ' answered';
+  updateNavDots();
+}
+
+function updateNavDots() {
+  document.querySelectorAll('.qnav-dot').forEach((dot, i) => {
+    if (i >= simSteps.length) return;
+    const id = simSteps[i];
+    const q = QUESTIONS.find(q => q.id === id);
+    dot.className = 'qnav-dot';
+    if (q && q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === currentStep) dot.classList.add('current');
+    const ans = answers[id];
+    if (ans !== undefined && (Array.isArray(ans) ? ans.length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+  });
+}
+
+function toggleChecklist(idx) {
+  const label = document.getElementById('cl-' + idx);
+  if (label) label.classList.toggle('checked', label.querySelector('input').checked);
+}
+
+function updateWordCount(textarea) {
+  writingText = textarea.value;
+  const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+  document.getElementById('wordCountLabel').textContent = words + ' word' + (words !== 1 ? 's' : '');
+}
+
+// ═══════════════════════════════════════
+// DRAG AND DROP
+// ═══════════════════════════════════════
+let draggingChip = null;
+let draggingQId = null;
+
+function onDragStart(event, qId, chipId) {
+  draggingChip = chipId;
+  draggingQId = qId;
+  event.dataTransfer.setData('text/plain', chipId + '|' + qId);
+  document.getElementById('chip-' + qId + '-' + chipId).classList.add('dragging');
+}
+
+let touchDragChip = null;
+let touchDragQId = null;
+
+function onTouchStart(event, qId, chipId) {
+  touchDragChip = chipId;
+  touchDragQId = qId;
+  document.querySelectorAll('.drag-chip').forEach(c => c.style.outline = '');
+  document.getElementById('chip-' + qId + '-' + chipId).style.outline = '2px solid var(--blue)';
+}
+
+function onZoneTap(qId, zone) {
+  if (touchDragChip && touchDragQId === qId) {
+    moveChip(qId, touchDragChip, zone);
+    document.querySelectorAll('.drag-chip').forEach(c => c.style.outline = '');
+    touchDragChip = null;
+    touchDragQId = null;
+  }
+}
+
+function onDrop(event, qId, zone) {
+  event.preventDefault();
+  const data = event.dataTransfer.getData('text/plain').split('|');
+  const chipId = data[0];
+  const fromQId = data[1];
+  if (fromQId === qId) moveChip(qId, chipId, zone);
+  draggingChip = null; draggingQId = null;
+}
+
+function moveChip(qId, chipId, targetZone) {
+  const state = dragStates[qId];
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!state || !q) return;
+
+  state.zone1 = state.zone1.filter(id => id !== chipId);
+  state.zone2 = state.zone2.filter(id => id !== chipId);
+
+  if (targetZone === 'zone1') state.zone1.push(chipId);
+  else state.zone2.push(chipId);
+
+  if (state.zone1.length > 0 || state.zone2.length > 0) {
+    answers[qId] = { zone1: [...state.zone1], zone2: [...state.zone2] };
+  }
+
+  // Re-render just the drag body inside the existing card
+  const card = document.getElementById('card-' + qId);
+  if (card) {
+    const qNum = simSteps.indexOf(qId) + 1;
+    const body = card.querySelector('.question-body');
+    const stemEl = body.querySelector('.question-stem');
+    const stemHtml = stemEl ? stemEl.outerHTML : '';
+    body.innerHTML = stemHtml + makeDragDropBody(q, qNum);
+  }
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+// ═══════════════════════════════════════
+// SAVE PROGRESS
+// ═══════════════════════════════════════
+function saveProgress() {
+  writingText = document.getElementById('writingTextarea')?.value || writingText;
+  const state = {
+    studentName, studentBlock,
+    answers, vocabFlags, dragStates,
+    elapsed: elapsedSeconds,
+    writingText,
+    integrity,
+    savedAt: new Date().toISOString()
+  };
+  localStorage.setItem(SAVE_KEY + studentName, JSON.stringify(state));
+  showSaveBanner('Progress saved! Resume anytime before submitting.');
+}
+
+function showSaveBanner(msg) {
+  const banner = document.getElementById('saveBanner');
+  document.getElementById('saveBannerMsg').textContent = msg;
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════
+function scoreAnswers() {
+  let totalCorrect = 0;
+  const domainScores = Object.keys(DOMAIN_MAX).reduce((a, k) => (a[k] = 0, a), {});
+
+  QUESTIONS.forEach(q => {
+    if (q.type === 'passage' || q.type === 'writing') return;
+
+    if (q.type === 'selected') {
+      if (answers[q.id] === q.correct) {
+        totalCorrect += 1;
+        if (domainScores[q.domain] !== undefined) domainScores[q.domain] += 1;
+      }
+    } else if (q.type === 'multiselect') {
+      // The UI already caps selections at selectCount. Re-apply the cap here
+      // so a tampered or stale saved state cannot score by selecting every
+      // option. Partial credit is preserved: 1 of 2 correct still earns 1.
+      const cap = q.selectCount || q.points;
+      const userAns = (answers[q.id] || []).slice(0, cap);
+      const correct = Array.isArray(q.correct) ? q.correct : [q.correct];
+      const pts = userAns.filter(a => correct.includes(a)).length;
+      const earned = Math.min(pts, q.points);
+      totalCorrect += earned;
+      if (domainScores[q.domain] !== undefined) domainScores[q.domain] += earned;
+    } else if (q.type === 'dragdrop') {
+      const state = dragStates[q.id];
+      if (!state) return;
+      const cz1 = q.correctZone1 || [];
+      const cz2 = q.correctZone2 || [];
+      let placedCorrect = 0;
+      let totalItems;
+
+      if (q.ordered) {
+        // Sequencing item: position matters. Credit only chips sitting in
+        // their correct index. Leaving the bank untouched scores 0, and
+        // dumping every chip into the zone in the wrong order does not
+        // earn full credit the way an order-blind check would.
+        totalItems = cz1.length;
+        cz1.forEach((id, i) => { if (state.zone1[i] === id) placedCorrect++; });
+      } else {
+        // Sorting item: a chip counts only when it is in its intended zone,
+        // and a chip dropped into the wrong zone cancels a correct one so
+        // that placing everything everywhere cannot earn points.
+        totalItems = cz1.length + cz2.length;
+        state.zone1.forEach(id => { placedCorrect += cz1.includes(id) ? 1 : -1; });
+        state.zone2.forEach(id => { if (cz2.includes(id)) placedCorrect++; });
+        placedCorrect = Math.max(0, placedCorrect);
+      }
+
+      const earned = totalItems > 0
+        ? Math.min(q.points, Math.round(placedCorrect / totalItems * q.points))
+        : 0;
+      totalCorrect += earned;
+      if (domainScores[q.domain] !== undefined) domainScores[q.domain] += earned;
+    }
+  });
+
+  return { totalCorrect, domainScores };
+}
+
+function getAchievementLevel(score, total, essaySubmitted) {
+  const pct = score / total;
+  let result;
+  if (pct >= 0.85) result = { label: 'Distinguished Learner', cls: 'ach-distinguished' };
+  else if (pct >= 0.65) result = { label: 'Proficient Learner', cls: 'ach-proficient' };
+  else if (pct >= 0.40) result = { label: 'Developing Learner', cls: 'ach-developing' };
+  else result = { label: 'Beginning Learner', cls: 'ach-beginning' };
+
+  // Non-submission rule (firm policy): a student who did not attempt the
+  // extended writing task is ALWAYS scored Beginning Learner, regardless
+  // of how strong the selected-response section was. Unconditional by
+  // design. Do not soften this to a cap.
+  if (essaySubmitted === false) {
+    result = { label: 'Beginning Learner', cls: 'ach-beginning' };
+  }
+  return result;
+}
+
+// ═══════════════════════════════════════
+// SUBMIT SIMULATION
+// ═══════════════════════════════════════
+async function submitSimulation() {
+  writingText = document.getElementById('writingTextarea')?.value || writingText;
+
+  // Disable all submit buttons (there may be one in the nav bar)
+  document.querySelectorAll('#submitBtn').forEach(btn => btn.disabled = true);
+
+  // Release secure mode: the test is over, so copy/paste and leaving the
+  // page must no longer lock the student out of their own results.
+  simSubmitted = true;
+  lockedNow = false;
+  document.getElementById('lockOverlay').classList.remove('active');
+
+  clearInterval(timerInterval);
+
+  showLoading('Submitting your simulation...', 'Please wait while we score your responses and generate AI writing feedback. This may take 30–60 seconds.');
+
+  const { totalCorrect, domainScores } = scoreAnswers();
+  // Computed from the items, not hardcoded, so it cannot drift from QUESTIONS.
+  const srTotal = QUESTIONS
+    .filter(q => q.type !== 'passage' && q.type !== 'writing')
+    .reduce((sum, q) => sum + (q.points || 0), 0);
+
+  const flaggedItems = Object.entries(vocabFlags)
+    .filter(([, v]) => v)
+    .map(([k]) => {
+      const q = QUESTIONS.find(q => q.id === k);
+      return q ? `Q${QUESTIONS.filter(i => i.type !== 'passage' && i.type !== 'writing').findIndex(i => i.id === k) + 1}` : k;
+    }).join(', ');
+
+  // Determine whether the student actually attempted the writing task.
+  // MIN_ESSAY_WORDS catches blatant non-attempts (empty, whitespace, a
+  // few junk words). A real but weak essay still goes to the AI rater
+  // and is scored on its merits. Adjust this floor if needed.
+  const MIN_ESSAY_WORDS = 5;
+  const essayWordCount = (writingText || '').trim().split(/\s+/).filter(w => w.length > 0).length;
+  const essaySubmitted = essayWordCount >= MIN_ESSAY_WORDS;
+
+  let writingFeedback = { overall: '', strengths: '', nextSteps: '', teacherSummary: '', trait1: 0, trait2: 0, trait3: 0 };
+
+  if (!essaySubmitted) {
+    // Non-submission policy: do NOT call the AI rater. Hard-zero all
+    // three writing traits. The AI must never be asked to score a
+    // missing essay, because it does not reliably return 0.
+    writingFeedback = {
+      trait1: 0, trait2: 0, trait3: 0,
+      overall: 'No extended writing response was submitted. All three writing traits are scored 0 per the non-submission policy.',
+      strengths: '',
+      nextSteps: 'Submit a complete multi-paragraph argumentative essay that states a claim and uses evidence from at least three of the four sources.',
+      teacherSummary: 'STUDENT DID NOT SUBMIT AN ESSAY. Writing traits auto-scored 0. Achievement level set to Beginning Learner per the non-submission policy. Follow up on whether this was a time issue, a tech issue, or avoidance.'
+    };
+  } else {
+    try {
+      writingFeedback = await getAIWritingFeedback(writingText, totalCorrect, srTotal, flaggedItems);
+    } catch(e) {
+      writingFeedback.overall = 'AI feedback unavailable. Please try again later.';
+    }
+  }
+
+  const writingScore = writingFeedback.trait1 + writingFeedback.trait2 + writingFeedback.trait3;
+  const grandTotal = totalCorrect + writingScore;
+  const grandMax = srTotal + 8;
+
+  // Achievement level based on combined total, with non-submission gate.
+  const ach = getAchievementLevel(grandTotal, grandMax, essaySubmitted);
+
+  // Submit to Google Sheets
+  const payload = {
+    studentName,
+    block: studentBlock,
+    overallScore: grandTotal + '/' + grandMax,
+    correctItems: totalCorrect,
+    totalItems: srTotal,
+    achievementLevel: ach.label,
+    contextScore: domainScores.context + '/' + DOMAIN_MAX.context,
+    techniquesScore: domainScores.techniques + '/' + DOMAIN_MAX.techniques,
+    structureStyleScore: domainScores.structure + '/' + DOMAIN_MAX.structure,
+    languageScore: domainScores.language + '/' + DOMAIN_MAX.language,
+    researchAnalysisScore: domainScores.research + '/' + DOMAIN_MAX.research,
+    vocabularyFlags: flaggedItems || 'None',
+    essaySubmitted,
+    essayWordCount,
+    timeOnTask: stamp(),
+    pasteAttempts: integrity.pasteAttempts,
+    copyAttempts: integrity.copyAttempts,
+    lockouts: integrity.lockouts,
+    secondsAway: integrity.secondsAway,
+    integrityNotes: integrity.events.length
+      ? integrity.events.map(e => e.at + ' ' + e.type).join(' | ')
+      : 'Clean',
+    essayText: writingText || '[No response submitted]',
+    overallFeedback: writingFeedback.overall,
+    strengths: writingFeedback.strengths,
+    nextSteps: writingFeedback.nextSteps,
+    teacherSummary: writingFeedback.teacherSummary,
+    trait1Score: writingFeedback.trait1,
+    trait2Score: writingFeedback.trait2,
+    trait3Score: writingFeedback.trait3
+  };
+
+  try {
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    console.warn('Sheets submission error:', e);
+  }
+
+  hideLoading();
+
+  // Clear saved progress
+  localStorage.removeItem(SAVE_KEY + studentName);
+
+  showResults({ totalCorrect, domainScores, ach, writingFeedback, writingScore, grandTotal, grandMax, flaggedItems, srTotal });
+}
+
+// ═══════════════════════════════════════
+// AI WRITING FEEDBACK
+// ═══════════════════════════════════════
+async function getAIWritingFeedback(essay, srScore, srTotal, flaggedItems) {
+  // Rubric text below is transcribed from the GaDOE "Georgia Milestones
+  // Assessment System — Literature and Composition II, Eight-Point,
+  // Three-Trait Writing Rubric, effective 2025–2026." Do not paraphrase it;
+  // paraphrasing is how trait definitions and point thresholds drift.
+  const systemPrompt = `You are an expert Georgia Milestones ELA rater for Literature and Composition II. You evaluate student extended writing responses using the official Georgia Milestones eight-point, three-trait writing rubric:
+
+TRAIT 1 — Purpose and Organization (0-3 points):
+3: The response is a coherent, purposeful text with a clearly stated claim and/or position on a topic, a cohesive and effective organizational structure, and an appropriate style and tone, written to engage a target audience. Provides a strong introduction that effectively guides the focus and captures the audience; develops a cohesive and effective organizational structure and format for mode, genre, purpose, and audience; uses a style and tone consistently appropriate for a distinct purpose and target audience; uses varied transitions effectively throughout to create cohesion within and between paragraphs, clearly connecting reasons to the claim and showing relationships between ideas; provides a strong conclusion that effectively finalizes the response.
+2: The response is a reasonably coherent and somewhat purposeful text with a claim and/or position on a topic, an adequate organizational structure, and a mostly appropriate style and tone, written to engage an audience. Provides an adequate introduction that guides the focus and connects to a claim; develops an adequate organizational structure and format; uses a style and tone mostly appropriate for the purpose and audience; uses transitions adequately, creating inconsistent cohesion and not always making clear connections between reasons and the claim; provides an adequate conclusion that completes the response.
+1: The response is an incomplete or oversimplified text with a weak organizational structure, an inconsistent style and tone, and an unclear purpose and audience. Provides a weak introduction that does little to guide the focus; develops a weak organizational structure with little sense of mode, genre, or purpose and an unclear audience; uses a style and tone minimally appropriate for the purpose and audience; uses transitions ineffectively, creating minimal cohesion and making weak connections; provides a weak conclusion.
+0: The response is a disorganized text with no discernible style, tone, purpose, or audience. Does not provide an introduction; does not develop any discernible organizational structure; does not use a style or tone appropriate for the purpose or audience; does not use transitions to make connections; does not provide a conclusion.
+
+TRAIT 2 — Evidence and Elaboration (0-3 points):
+3: The response is a well-developed text that effectively supports a position on a topic by effectively elaborating on the provided reasons, integrating relevant and well-chosen evidence from the sources, and strategically applying argumentative and expository techniques. Provides reasons that effectively support the stated claim and/or position; supports the provided reasons effectively by integrating relevant and well-chosen evidence (facts, reasons, explanations, details, descriptions, and/or events) from multiple sources; elaborates effectively on provided reasons and ideas using techniques; makes a consistent attempt to credit sources.
+2: The response is a partially developed text that generally supports a position on a topic by adequately elaborating on the provided reasons, using sufficient, relevant evidence from the sources, and applying argumentative and expository techniques. Provides reasons that adequately support the stated claim; supports the provided reasons adequately by using relevant evidence from the source(s); elaborates adequately on provided reasons and ideas using techniques; makes an inconsistent attempt to credit source(s).
+1: The response is an inadequately developed text that supports a weak idea by minimally elaborating on the provided reason(s), using insufficient evidence from the sources, and showing limited use of techniques. Provides reason(s) that minimally support a weak idea; supports the provided reason(s) minimally by using mostly irrelevant or poorly chosen evidence from source(s); elaborates minimally on provided reason(s) and/or ideas; makes a weak or minimal attempt to credit source(s).
+0: The response does not use reasons, relevant evidence from the sources, elaboration, or techniques. Does not provide any reasons; does not provide any relevant evidence from the source(s); does not elaborate on any reasons or ideas; does not credit source(s).
+
+TRAIT 3 — Language Usage and Conventions (0-2 points):
+2: The response demonstrates adequate command of sentence structure, language usage, and conventions to convey precise meaning. Uses varied syntax to consistently strengthen clarity and coherence; uses mostly correct verb tense, aspect, and mood; uses mostly parallel structure within paragraphs to create symmetry; contains few, if any, errors in usage and conventions and does not contain errors that interfere with meaning.
+1: The response demonstrates partial command of sentence structure, language usage, and conventions to convey meaning. Uses some variety in syntax with minimal clarity or coherence; uses some correct verb tense, aspect, and mood; uses some parallel structure with intermittent symmetry within paragraphs; contains errors in usage and conventions that sometimes interfere with meaning.
+0: The response demonstrates little or no command of sentence structure, language usage, and conventions. Uses little or no variety in syntax and lacks clarity and coherence; uses little or no correct verb tense, aspect, or mood; uses little or no parallel structure; contains frequent errors in usage and conventions that often interfere with meaning.
+Note: The response must be of sufficient length to demonstrate either partial or adequate command. Very brief responses, even with few or no errors, may not be sufficient to demonstrate adequate or partial command.
+
+The student is a Literature and Composition II student (Grade 10). Calibrate to grade-level expectations accordingly, referencing the Grade 10 language standards (10.L.GC.2.b, 10.L.GC.2.c, 10.L.GC.2.e).
+
+NON-SUBMISSION / OFF-TASK RULE (mandatory, overrides everything above):
+If the essay is empty, missing, only whitespace, a placeholder, or makes no genuine attempt to address the prompt, you MUST return trait1Score 0, trait2Score 0, and trait3Score 0. Never award trait points to a response that was not a real attempt.
+
+Return ONLY valid JSON, no markdown, no preamble.`;
+
+  const userPrompt = `Score this Literature and Composition II (Grade 10) argumentative essay. It responds to the research question: "Should the Barrow Falls Dam be removed?"
+
+The student had four sources available:
+- Source 1: "What the Reservoir Keeps," a personal essay by Tomás Herrera about his grandfather's work on the 1931 dam and the salmon run that ended in 1934.
+- Source 2: "Barrow Falls Cannot Afford a Free-Flowing River," a Kettle Valley Sentinel editorial opposing removal, citing a $94 million removal cost and $6 million in annual recreation revenue.
+- Source 3: "Do Dam Removals Deliver?" a Watershed Review article reporting that $94 million is the total project cost, $31 million is the demolition-only estimate, and relicensing would cost about $112 million.
+- Source 4: A KTVR radio transcript in which biologist Dr. Yvonne Reyes-Tanaka estimates a three-to-seven-year salmon return and Mayor Curt Vance questions the cost figures.
+
+The task asked the student to state a claim, use evidence from at least three sources, credit those sources, address the conflict between the cost figures, and answer the strongest opposing argument. Their audience was the Kettle Valley Utility Commission and the Barrow Falls community.
+
+ESSAY:
+${essay || '[No response provided]'}
+
+Student context: selected-response score was ${srScore}/${srTotal}. Vocabulary barriers flagged on: ${flaggedItems || 'none'}.
+
+Return this exact JSON:
+{
+  "trait1Score": <0-3>,
+  "trait2Score": <0-3>,
+  "trait3Score": <0-2>,
+  "overallFeedback": "<2-3 sentence overall assessment of this essay at Grade 10 Literature and Composition II level>",
+  "strengths": "<2-3 specific strengths, each quoting or naming something the student actually wrote>",
+  "nextSteps": "<2-3 specific, actionable improvements tied to the rubric — name the trait and the concrete move the student should make next time>",
+  "teacherSummary": "<2-3 sentences for the teacher: which trait is the binding constraint, the specific Grade 10 standard to target in instruction (use codes such as 10.T.SS.1.c, 10.T.RA.1.b, 10.L.GC.2.e), and whether vocabulary or source-handling appears to be the underlying barrier>"
+}`;
+
+  const response = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userPrompt }]
+    })
+  });
+
+  if (!response.ok) throw new Error('API error ' + response.status);
+  const data = await response.json();
+  const raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+
+  return {
+    trait1: parseInt(parsed.trait1Score) || 0,
+    trait2: parseInt(parsed.trait2Score) || 0,
+    trait3: parseInt(parsed.trait3Score) || 0,
+    overall: parsed.overallFeedback || '',
+    strengths: parsed.strengths || '',
+    nextSteps: parsed.nextSteps || '',
+    teacherSummary: parsed.teacherSummary || ''
+  };
+}
+
+// ═══════════════════════════════════════
+// SHOW RESULTS
+// ═══════════════════════════════════════
+function showResults({ totalCorrect, domainScores, ach, writingFeedback, writingScore, grandTotal, grandMax, flaggedItems, srTotal }) {
+  showScreen('screen-results');
+
+  document.getElementById('resultsStudentLine').textContent =
+    studentName + ' · Block ' + studentBlock + ' · Submitted ' + new Date().toLocaleString();
+
+  document.getElementById('heroScore').textContent = grandTotal;
+  document.getElementById('heroDenom').textContent = '/ ' + grandMax;
+
+  const achBadge = document.getElementById('achievementBadge');
+  achBadge.textContent = ach.label;
+  achBadge.className = 'achievement-badge ' + ach.cls;
+
+  const achDescs = {
+    'Distinguished Learner': 'Exceptional performance. Demonstrates mastery of Lit & Comp II standards at a level that exceeds grade-level expectations.',
+    'Proficient Learner': 'Meets grade-level expectations for Lit & Comp II. Demonstrates solid command of key standards.',
+    'Developing Learner': 'Approaching proficiency. Shows partial understanding of key standards with consistent areas for growth.',
+    'Beginning Learner': 'Below grade-level expectations. Significant gaps in core Lit & Comp II standards need targeted instructional support.'
+  };
+  document.getElementById('achievementDesc').textContent = achDescs[ach.label] || '';
+
+  // Domain breakdown
+  const domDiv = document.getElementById('domainBreakdown');
+  const domains = Object.keys(DOMAIN_MAX);
+  domDiv.innerHTML = domains.map(d => {
+    const earned = domainScores[d] || 0;
+    const max = DOMAIN_MAX[d];
+    const pct = Math.round((earned / max) * 100);
+    return `<div class="domain-row">
+      <div class="domain-name">${DOMAIN_LABELS[d].split('(')[0].trim()}</div>
+      <div class="domain-bar-wrap"><div class="domain-bar-fill" style="width:${pct}%"></div></div>
+      <div class="domain-score-label">${earned}/${max}</div>
+    </div>`;
+  }).join('');
+
+  // Trait scores
+  document.getElementById('trait1Score').textContent = writingFeedback.trait1;
+  document.getElementById('trait2Score').textContent = writingFeedback.trait2;
+  document.getElementById('trait3Score').textContent = writingFeedback.trait3;
+
+  // Quick stats
+  const statsDiv = document.getElementById('quickStats');
+  statsDiv.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Selected Response Score</span>
+        <strong>${totalCorrect} / ${srTotal}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Extended Writing Score</span>
+        <strong>${writingScore} / 8</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Total Score</span>
+        <strong>${grandTotal} / ${grandMax}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;">
+        <span style="color:var(--ink-soft)">Vocab Items Flagged</span>
+        <strong>${Object.values(vocabFlags).filter(Boolean).length}</strong>
+      </div>
+    </div>`;
+
+  // Vocab flags
+  const vocabDiv = document.getElementById('vocabFlagsSummary');
+  const flaggedList = QUESTIONS
+    .filter(q => q.type !== 'passage' && q.type !== 'writing' && vocabFlags[q.id])
+    .map((q, i) => {
+      const qNum = QUESTIONS.filter(i => i.type !== 'passage' && i.type !== 'writing').findIndex(i => i.id === q.id) + 1;
+      return `<div class="vocab-flag-row"><span class="flag-icon">🚩</span> Question ${qNum} · ${q.standard}</div>`;
+    });
+
+  vocabDiv.innerHTML = flaggedList.length
+    ? `<div class="vocab-flags-list">${flaggedList.join('')}</div>`
+    : `<div class="no-flags">No vocabulary barriers flagged. Great work!</div>`;
+
+  // AI feedback
+  renderAIFeedback(writingFeedback);
+
+  // Submission confirmation
+  document.getElementById('submissionConfirm').innerHTML =
+    `<div class="submission-confirm">✓ Results submitted to your teacher's Google Sheet.</div>`;
+}
+
+function renderAIFeedback(fb) {
+  const area = document.getElementById('aiFeedbackArea');
+  if (!fb || (!fb.overall && !fb.strengths)) {
+    area.innerHTML = '<p style="color:var(--ink-faint);font-style:italic;font-size:13px;">AI feedback unavailable for this submission.</p>';
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="trait-scores-row" style="margin-bottom:20px;">
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait1}</div>
+        <div class="trait-denom">/3</div>
+        <div class="trait-label">Purpose & Org.</div>
+      </div>
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait2}</div>
+        <div class="trait-denom">/3</div>
+        <div class="trait-label">Evidence & Elab.</div>
+      </div>
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait3}</div>
+        <div class="trait-denom">/2</div>
+        <div class="trait-label">Lang. & Conventions</div>
+      </div>
+    </div>
+    ${fb.overall ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label overall">Overall Assessment</div>
+      <div class="feedback-text">${fb.overall}</div>
+    </div>` : ''}
+    ${fb.strengths ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label strengths">Strengths</div>
+      <div class="feedback-text">${fb.strengths}</div>
+    </div>` : ''}
+    ${fb.nextSteps ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label next-steps">Next Steps</div>
+      <div class="feedback-text">${fb.nextSteps}</div>
+    </div>` : ''}
+    ${fb.teacherSummary ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label teacher">Teacher Summary</div>
+      <div class="feedback-text" style="background:var(--vocab-soft);border-left:3px solid var(--vocab-flag);padding-left:16px;">${fb.teacherSummary}</div>
+    </div>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════
+// LOADING OVERLAY
+// ═══════════════════════════════════════
+function showLoading(title, msg) {
+  document.getElementById('loadingTitle').textContent = title;
+  document.getElementById('loadingMsg').textContent = msg;
+  document.getElementById('loadingOverlay').classList.add('active');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('active');
+}
+
+// ═══════════════════════════════════════
+// RESTORE saved state if any on page load
+// ═══════════════════════════════════════
+window.addEventListener('beforeunload', () => {
+  if (document.getElementById('screen-sim').classList.contains('active')) {
+    saveProgress();
+  }
+});
+</script>
+</body>
+</html>
