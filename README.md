@@ -1,6 +1,6 @@
 # Lit & Comp II EOC — AI-Graded Writing Simulation
 
-A Georgia Milestones **Literature and Composition II** practice simulation built as one self-contained HTML file. Students read a four-source informational packet, answer 20 selected-response and technology-enhanced items, and write one argument essay that Claude scores against the official GM eight-point, three-trait writing rubric. Results log to a Google Sheet with a built-in intervention report.
+A Georgia Milestones **Literature and Composition II** practice simulation built as one self-contained HTML file. Students read a four-source informational packet on high school heat-safety rules, answer 20 selected-response and technology-enhanced items, and write one argument essay that Claude scores against the official GM eight-point, three-trait writing rubric. Results log to a Google Sheet with a built-in intervention report.
 
 **Total: 34 points** — 26 selected-response/TE + 8 extended writing.
 
@@ -24,28 +24,34 @@ Built against the four documents supplied for this form:
 
 ## The source packet
 
-The topic is a dam-removal decision: should the Barrow Falls Dam on the Kettle River be removed? All four texts are **original, written for this assessment**, at a Grade 10 informational reading level. They follow the LC II source combination named in the Test Structure document.
+The topic is a live schoolhouse argument: should the state athletic association keep its heat rules for outdoor practice? All four texts are **original, written for this assessment**, at a Grade 10 informational reading level. They follow the LC II source combination named in the Test Structure document.
 
 | Source | Type | Title |
 |---|---|---|
-| 1 | Personal essay / memoir | *What the Reservoir Keeps* — Tomás Herrera |
-| 2 | Editorial / opinion piece | *Barrow Falls Cannot Afford a Free-Flowing River* — Kettle Valley Sentinel |
-| 3 | Website article with figure | *Do Dam Removals Deliver?* — Watershed Review |
-| 4 | Audio/video transcript | *Valley Report: The Barrow Falls Decision* — KTVR Public Radio |
+| 1 | Personal essay / memoir | *What the Thermometer Missed* — Andre Pittman, a chemistry teacher recalling a 1998 August practice |
+| 2 | Editorial / opinion piece | *The Heat Rules Are Coaching Our Team Now* — The Tullis County Ledger |
+| 3 | Website article with figure | *Why Two Thermometers Disagree* — Applied Physiology Review |
+| 4 | Audio/video transcript | *Coastal Edition: Who Decides When It Is Too Hot?* — WTLS Public Radio |
 
-The packet is built around a **real factual conflict**: Source 2 cites $94 million for removal, Source 3 explains that $94 million is the *total project cost* while $31 million is demolition alone, and that relicensing would run about $112 million. Source 4 has the mayor raise the discrepancy and the biologist resolve it. That conflict drives the Research & Analysis items and the writing task, which is what the blueprint means when it says the ICT section is research-focused.
+The packet is built around a **real measurement conflict**. The editorial reports that practice was cancelled at an air temperature of 88 degrees when a sideline device read 92.4, and treats that gap as proof the rule is absurd. Source 3 explains that the two instruments answer different questions: a thermometer reports the temperature of the air, while wet bulb globe temperature reports how hard it is for a body to shed heat, with humidity carrying the most weight. Both numbers are correct. Source 4 has the physician answer the editorial's "lottery" objection directly, and the athletic director concede that the rule protects a judgment she is not sure she could make with a game on Friday.
 
-Because the sources are fictional, students cannot look up answers, and no real organization is misrepresented.
+Students cannot resolve this by deciding who is lying, because nobody is. They have to work out what each number counts. That is the whole assessment.
+
+The packet uses the real WBGT framework and realistic values. Figure 1 shows WBGT climbing from 82.1 to 94.7 at a constant 88°F air temperature as relative humidity rises from 40% to 90%, which is why a coastal August afternoon is not the same event as an inland one. The county, schools, newspaper, station, and all four authors are fictional, so students cannot look up answers and no real district or organization is characterized.
+
+Source 1 includes a teammate who collapses at practice and recovers fully. It is handled plainly, without medical detail, and he is alive and coaching in the present tense of the essay. Worth knowing before you assign it if a student has a related experience.
 
 ---
 
 ## Writing task
 
-> **Research question:** Should the Barrow Falls Dam be removed?
-> **Purpose:** argue whether the dam should or should not be removed, supported with evidence from the sources.
-> **Audience:** the Kettle Valley Utility Commission and members of the Barrow Falls community.
+> **Research question:** Should the state athletic association keep its current heat rules for outdoor practice?
+> **Purpose:** argue whether the association should keep, change, or replace the rules, supported with evidence from the sources.
+> **Audience:** the association's rules review committee and families in the school district.
 
-The checklist requires a claim, two reasons, evidence from at least three of the four sources, source crediting, an explicit response to the cost-figure conflict, and a counterargument rebuttal.
+The checklist requires a claim, two reasons, evidence from at least three of the four sources, source crediting, an explicit explanation of why the 88-degree and 92.4 readings do not contradict each other, and a counterargument rebuttal.
+
+The AI rater is told that recognizing the two readings measure different quantities is the central analytical move this task rewards, and that a fluent essay which never addresses the conflict has not met the Evidence and Elaboration demand.
 
 ---
 
@@ -92,9 +98,9 @@ The writing-room protections from `arosenbaum993/redline` are active across the 
 
 - **Copy, cut, paste, and drag-drop of text are blocked**, including Ctrl/Cmd+V, Ctrl/Cmd+C, and right-click. Each attempt shows a red banner and is counted.
 - **Leaving the page locks the test.** If the tab loses focus for more than 5 seconds, a full-screen LOCKED overlay appears and the student cannot continue.
-- **You re-admit them with a code.** Default is `BARROW25`, set at the top of `index.html`:
+- **You re-admit them with a code.** Default is `OSPREY25`, set at the top of `index.html`:
   ```js
-  const TEACHER_UNLOCK_CODE = 'BARROW25';
+  const TEACHER_UNLOCK_CODE = 'OSPREY25';
   const AWAY_GRACE_SECONDS  = 5;
   ```
   The code is case-insensitive. Change it per period if you want different codes.

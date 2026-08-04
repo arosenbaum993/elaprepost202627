@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lit &amp; Comp II EOC · Georgia Milestones Practice Simulation · Barrow Falls Dam</title>
+<title>Lit &amp; Comp II EOC · Georgia Milestones Practice Simulation · Heat Rules</title>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -1068,7 +1068,7 @@ body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(
       </div>
     </div>
     <h2>Before You Begin</h2>
-    <p class="subtitle">This simulation mirrors the Georgia Milestones Literature &amp; Composition II EOC. You will read four sources about a dam-removal decision, answer 20 questions, and write one argument essay. Enter your information to get started.</p>
+    <p class="subtitle">This simulation mirrors the Georgia Milestones Literature &amp; Composition II EOC. You will read four sources about the heat rules that govern outdoor practice, answer 20 questions, and write one argument essay. Enter your information to get started.</p>
 
     <div class="register-info" style="margin-bottom:22px;border-left:4px solid #b3261e;">
       <strong>This is a secure test.</strong>
@@ -1226,7 +1226,7 @@ const SAVE_KEY = 'lc2_kettle_save_';
 // ── SECURE TESTING MODE (ported from the redline writing room) ──
 // Code a teacher types to re-admit a student whose page locked. Change it
 // per class period if you want the codes to differ.
-const TEACHER_UNLOCK_CODE = 'BARROW25';
+const TEACHER_UNLOCK_CODE = 'OSPREY25';
 // Seconds a student may be off the page before the test locks. Brief
 // alt-tabs inside this window only produce a warning.
 const AWAY_GRACE_SECONDS = 5;
@@ -1269,15 +1269,15 @@ const QUESTIONS = [
     id: 'p1',
     type: 'passage',
     label: 'SOURCE 1 — Personal essay. Read the text below. Answer questions 1–5.',
-    title: 'What the Reservoir Keeps',
-    meta: 'Personal essay by Tomás Herrera · River Teeth Quarterly, 2024',
+    title: 'What the Thermometer Missed',
+    meta: 'Personal essay by Andre Pittman · The Coastal Review, 2025',
     paragraphs: [
-      'My grandfather poured concrete for the Barrow Falls Dam in the summer of 1931, and for the next fifty years he could not drive past the reservoir without slowing the truck. I used to think this was pride. He had built something that outlasted him, and the water behind it was the color of a held breath. It took me until his funeral to learn that the slowing had nothing to do with pride.',
-      'Under that reservoir, seventy feet down, is the orchard where his mother taught him the names of birds. The Kettle River Power Company bought the land in 1929 for eleven dollars an acre. When my grandfather signed on to the crew, he was nineteen, and the alternative was nothing. So he built the wall that drowned his childhood, and then he spent fifty years driving slowly past it.',
-      'I want to be careful here, because grief is a poor engineer. The dam kept Barrow Falls lit through two depressions and a war. It runs the mill that employed my father. When people in town say the dam built this place, they are not being sentimental; they are being accurate. A reservoir is not only a loss. It is also a swimming hole, a fishing tournament, a hundred summers of teenagers throwing themselves off a rock my cousins named the Anvil.',
-      'But accuracy cuts both ways. The Kettle once carried a salmon run that the Wanaki people had fished for something like nine thousand years. The run ended in 1934. It did not decline; it ended, in the way a sentence ends. There is a photograph in the town library of men standing in a river so crowded with fish that the water looks like a road being paved.',
-      'So when the utility announced last spring that relicensing the dam would cost more than removing it, I did not feel vindicated. I felt the particular vertigo of watching an argument I had made privately for years become a line item on somebody\'s spreadsheet. The river will come back or it will not. The orchard will not. My grandfather is not here to drive slowly past whatever we decide.',
-      'What I know is this: every structure we build is an argument about what we are willing to lose, made by people who will not be alive to hear the verdict. The dam was one such argument. Removing it would be another. The honest question is not whether we can undo 1931. It is which losses we are prepared to defend out loud, in public, with our names attached.',
+      'In August of 1998 I weighed two hundred and eighty pounds and believed, the way you believe things at sixteen, that thirst was a character flaw. Our coach kept the water on a folding table at the far end of the practice field, which we understood to be a form of instruction. You could go get it. Going to get it told everyone something about you.',
+      'The thermometer nailed to the equipment shed read eighty-eight that afternoon. I remember because Coach Petrie pointed at it. Eighty-eight, he said. My mother keeps her house hotter than this. We laughed, because he wanted us to, and we went back out in full pads onto a field that had been absorbing sunlight since six that morning.',
+      'What the thermometer could not tell us was that the air was already carrying so much water that our sweat had nowhere to go. On this coast in August, sweating is a gesture, not a mechanism. It sits on you. I did not know then that evaporation is the entire point, that a body cools itself by sending water into air that has room to take it, and that a boy in a helmet in saturated air is essentially wearing a lid.',
+      'Devon Frazier went down at the forty-yard line and did not get up. What I remember is not the ambulance. It is the silence of forty teenagers who had all, minutes earlier, been laughing about a number on a shed. Devon came back to school in October. He was fine, and is fine, and coaches middle school defense two counties over. We were lucky in a way that has nothing to do with what anybody knew.',
+      'I teach chemistry now, three hallways from the gym. When my students ask why the practice schedule changed, I tell them the truth, which is that the number on the shed was never wrong. It was answering a question nobody had asked. It told us the temperature of the air. It did not tell us what that air could do for a body standing in it.',
+      'There is an argument in this county right now about whether the new rules have gone too far. I have some sympathy for it. I also have a specific memory of a folding table at the far end of a field, and of what we believed a boy was proving by not walking toward it. Rules exist because belief is not a cooling mechanism.',
     ]
   },
 
@@ -1285,16 +1285,16 @@ const QUESTIONS = [
     id: 'q1',
     passage: 'p1',
     type: 'selected',
-    stem: 'In Source 1, the author returns twice to the image of his grandfather slowing the truck. This repeated image primarily serves to—',
+    stem: 'In Source 1, the author returns twice to the image of the folding table at the far end of the field. This repeated image primarily serves to—',
     dok: 2,
     standard: '10.T.C.1',
     domain: 'context',
     points: 1,
     options: [
-      { letter: 'A', text: 'explain why his grandfather remained proud of the work he did on the dam crew' },
-      { letter: 'B', text: 'establish that his family had opposed the dam\'s construction from the very beginning' },
-      { letter: 'C', text: 'reveal that a gesture he had misread for years actually carried a private grief' },
-      { letter: 'D', text: 'suggest that his grandfather regretted accepting the only job available to him' },
+      { letter: 'A', text: 'explain why the team was not permitted to drink water during practice' },
+      { letter: 'B', text: 'establish that the coaching staff deliberately withheld medical care' },
+      { letter: 'C', text: 'show that beliefs about toughness governed behavior more than heat did' },
+      { letter: 'D', text: 'suggest that the author regretted not speaking up to his coach that day' },
     ],
     correct: 'C'
   },
@@ -1303,16 +1303,16 @@ const QUESTIONS = [
     id: 'q2',
     passage: 'p1',
     type: 'selected',
-    stem: 'As it is used in paragraph 3, the phrase <strong>"grief is a poor engineer"</strong> most nearly means that—',
+    stem: 'As it is used in paragraph 3, the image of a player <strong>"essentially wearing a lid"</strong> most nearly means that the helmet—',
     dok: 1,
     standard: '10.L.V.3',
     domain: 'language',
     points: 1,
     options: [
-      { letter: 'A', text: 'engineers rarely account for the emotional consequences of their work' },
-      { letter: 'B', text: 'sorrow can distort clear judgment about practical questions' },
-      { letter: 'C', text: 'mourning a loss takes far more time than building does' },
-      { letter: 'D', text: 'the dam itself was designed without adequate care or skill' },
+      { letter: 'A', text: 'protected the player from direct sunlight on the field' },
+      { letter: 'B', text: 'trapped heat the body could no longer release' },
+      { letter: 'C', text: 'identified the player\'s position on the team' },
+      { letter: 'D', text: 'restricted the player\'s breathing during exertion' },
     ],
     correct: 'B'
   },
@@ -1328,11 +1328,11 @@ const QUESTIONS = [
     points: 2,
     selectCount: 2,
     options: [
-      { letter: 'A', text: 'The catalog of summer images in paragraph 3 establishes a tone of unqualified nostalgia' },
-      { letter: 'B', text: 'The comparison of the water to "a held breath" creates suspended unease' },
-      { letter: 'C', text: 'The repeated direct address to the utility commission creates an accusatory tone' },
-      { letter: 'D', text: 'The blunt claim "It did not decline; it ended" resists sentiment entirely' },
-      { letter: 'E', text: 'The closing shift to "we" and "our names" creates a tone of shared obligation' },
+      { letter: 'A', text: 'The phrase "a form of instruction" creates a tone of open nostalgia' },
+      { letter: 'B', text: 'Defining thirst as "a character flaw" establishes a wry, self-indicting tone' },
+      { letter: 'C', text: 'Direct address to the athletic association creates an openly accusatory tone' },
+      { letter: 'D', text: 'The plain report of Devon\'s return holds emotion deliberately in check' },
+      { letter: 'E', text: 'The closing line about belief lands as quiet, hard-earned authority' },
     ],
     correct: ['B', 'D', 'E'] // any 2 of these 3 accepted
   },
@@ -1341,16 +1341,16 @@ const QUESTIONS = [
     id: 'q4',
     passage: 'p1',
     type: 'selected',
-    stem: 'In paragraph 4, the author writes, <strong>"But accuracy cuts both ways."</strong> This sentence functions primarily to—',
+    stem: 'In paragraph 5, the author writes that the number on the shed <strong>"was answering a question nobody had asked."</strong> This sentence functions primarily to—',
     dok: 3,
     standard: '10.T.T.2',
     domain: 'techniques',
     points: 1,
     options: [
-      { letter: 'A', text: 'correct a factual error he made earlier in the essay' },
-      { letter: 'B', text: 'signal that the town\'s supporters have misrepresented the record' },
-      { letter: 'C', text: 'introduce statistical data that will settle the dispute' },
-      { letter: 'D', text: 'concede the dam\'s benefits before turning to its costs' },
+      { letter: 'A', text: 'accuse the coaching staff of deliberately falsifying the shed reading' },
+      { letter: 'B', text: 'argue that thermometers are unreliable instruments in very humid air' },
+      { letter: 'C', text: 'concede that his memory of that afternoon may be inaccurate' },
+      { letter: 'D', text: 'reframe the dispute as a measurement problem rather than toughness' },
     ],
     correct: 'D'
   },
@@ -1365,10 +1365,10 @@ const QUESTIONS = [
     domain: 'structure',
     points: 1,
     options: [
-      { letter: 'A', text: 'It moves from private memory outward to a public question about shared choice' },
-      { letter: 'B', text: 'It presents the dam\'s history in order, from construction through the relicensing decision' },
-      { letter: 'C', text: 'It alternates between the author\'s reflections and quoted testimony from other residents' },
-      { letter: 'D', text: 'It arranges evidence from strongest to weakest, building toward a formal recommendation' },
+      { letter: 'A', text: 'It moves from a remembered scene to the principle the author now draws from it' },
+      { letter: 'B', text: 'It presents the history of the school\'s heat policy from 1998 to the present day' },
+      { letter: 'C', text: 'It alternates between the author\'s memories and quoted testimony from teammates' },
+      { letter: 'D', text: 'It arranges evidence from least to most persuasive, ending with a recommendation' },
     ],
     correct: 'A'
   },
@@ -1380,14 +1380,14 @@ const QUESTIONS = [
     id: 'p2',
     type: 'passage',
     label: 'SOURCE 2 — Editorial. Read the text below. Answer questions 6–10.',
-    title: 'Barrow Falls Cannot Afford a Free-Flowing River',
-    meta: 'Editorial · The Kettle Valley Sentinel Editorial Board · April 2025',
+    title: 'The Heat Rules Are Coaching Our Team Now',
+    meta: 'Editorial · The Tullis County Ledger Editorial Board · September 2025',
     paragraphs: [
-      'The activists have a gift for poetry and a blind spot for arithmetic. They speak of restored runs and healed watersheds. They do not speak of the $94 million that removing the Barrow Falls Dam would cost, or of who will pay it. We will. We always do.',
-      'Consider what the dam actually does. It generates power for eleven thousand homes. It stabilizes a reservoir that supports a recreation economy worth roughly $6 million a year to local businesses. It is the reason the Barrow Mill has stayed open while three comparable mills in this valley have closed. Remove the dam and you do not simply remove concrete. You remove the last industrial anchor in a county that has spent forty years watching its young people leave.',
-      'We are told the salmon will return. Perhaps they will. But no one making that promise has offered a date, and the studies our own reporters have reviewed describe recovery timelines ranging from eight years to "several decades." A family that loses a mill job this October cannot wait several decades. Fish do not pay mortgages.',
-      'There is also the matter of precedent. If the Barrow Falls Dam falls, every dam on the Kettle becomes a target. The Ridgeway, the Coulee Bend, the small diversion at Hatch Creek that irrigates two hundred farms — all of them will face the same campaign, funded by the same out-of-valley foundations, argued by the same people who do not live here and will not stay to see what their victory costs.',
-      'The choice before this county is not between a river and a dam. It is between a working valley and a scenic one. Scenery does not fund a school district. We urge the utility commission to relicense.',
+      'Last Tuesday the Tullis County Ospreys practiced for forty minutes. Not because of lightning, not because of injury, but because a handheld device on the sideline read 92.4 and a rule written in Atlanta ended the session. The air temperature that afternoon was eighty-eight degrees. Eighty-eight. There are Octobers when this county holds a chili cook-off at eighty-eight degrees.',
+      'We do not dispute that heat is dangerous. We dispute who is measuring it, with what, and on whose authority. The device in question is calibrated to a standard developed for military recruits in Parris Island barracks conditions. Our players are not recruits. They are conditioned athletes who have lived on this coast their entire lives, acclimated to this humidity in a way no laboratory sample can replicate.',
+      'The costs are not abstract. Practice time lost this season already exceeds fourteen hours. Coaches report that install packages are two weeks behind. Meanwhile schools eleven miles up the road sit under different readings from their own devices and practice while we do not. A rule that produces different outcomes for schools eleven miles apart is not a safety standard. It is a lottery.',
+      'And where does it end? If a sideline instrument can cancel football, it can cancel band, then cross country, then physical education, then recess. Every activity that has ever built discipline in a young person happens outside. We are one bad summer from raising a generation indoors.',
+      'The question is not whether to protect children. It is whether protection should be handed to a machine and a threshold that nobody in this county voted on. We urge the athletic association to return this decision to the people who stand on the field and can see the athletes in front of them.',
     ]
   },
 
@@ -1395,16 +1395,16 @@ const QUESTIONS = [
     id: 'q6',
     passage: 'p2',
     type: 'selected',
-    stem: 'The sentence <strong>"Fish do not pay mortgages"</strong> relies most directly on which rhetorical appeal?',
+    stem: 'In paragraph 1, the reference to a chili cook-off held at eighty-eight degrees relies most directly on which rhetorical appeal?',
     dok: 2,
     standard: '10.T.T.3',
     domain: 'techniques',
     points: 1,
     options: [
-      { letter: 'A', text: 'Ethos, by establishing the editorial board\'s professional credentials' },
-      { letter: 'B', text: 'Pathos, by invoking readers\' anxiety about immediate financial survival' },
-      { letter: 'C', text: 'Logos, by presenting a statistical comparison of costs and benefits' },
-      { letter: 'D', text: 'Kairos, by arguing that the timing of the decision is urgent' },
+      { letter: 'A', text: 'Ethos, by establishing the board\'s long residence in the county' },
+      { letter: 'B', text: 'Pathos, by making the cancellation feel absurd to local readers' },
+      { letter: 'C', text: 'Logos, by offering a controlled comparison of two heat measurements' },
+      { letter: 'D', text: 'Kairos, by stressing that the season leaves no time for delay' },
     ],
     correct: 'B'
   },
@@ -1420,11 +1420,11 @@ const QUESTIONS = [
     points: 2,
     selectCount: 2,
     options: [
-      { letter: 'A', text: 'Circular reasoning: using the dam\'s existence as evidence that the dam is necessary' },
-      { letter: 'B', text: 'False dilemma: framing the choice as a working valley or a scenic one' },
-      { letter: 'C', text: 'Appeal to authority: citing a federal ruling as though it had settled the question' },
-      { letter: 'D', text: 'Slippery slope: claiming that removing this dam puts every other dam at risk' },
-      { letter: 'E', text: 'Hasty generalization: drawing conclusions about all dams from one study' },
+      { letter: 'A', text: 'Circular reasoning: treating the rule\'s existence as proof that the rule is needed' },
+      { letter: 'B', text: 'Hasty generalization: concluding from local experience that these athletes cannot overheat' },
+      { letter: 'C', text: 'Appeal to authority: citing a federal agency as though it had settled the question' },
+      { letter: 'D', text: 'Slippery slope: claiming the rule will end band, cross country, and recess next' },
+      { letter: 'E', text: 'Straw man: restating the physician\'s position as a demand to cancel all sports' },
     ],
     correct: ['B', 'D']
   },
@@ -1433,16 +1433,16 @@ const QUESTIONS = [
     id: 'q8',
     passage: 'p2',
     type: 'selected',
-    stem: 'Knowing that Source 2 was written by the editorial board of a local newspaper most helps a reader recognize that—',
+    stem: 'Knowing that Source 2 was written by a local newspaper\'s editorial board most helps a reader recognize that—',
     dok: 3,
     standard: '10.T.C.1',
     domain: 'context',
     points: 1,
     options: [
-      { letter: 'A', text: 'the piece has been fact-checked more rigorously than any independent article would be' },
-      { letter: 'B', text: 'the authors are required to disclose any financial interest in the outcome' },
-      { letter: 'C', text: 'the piece is written to persuade a community, not to report neutrally' },
-      { letter: 'D', text: 'the claims reflect a consensus reached among all residents of the valley' },
+      { letter: 'A', text: 'the piece was reviewed by the athletic association before publication' },
+      { letter: 'B', text: 'the authors hold medical credentials that support their heat claims' },
+      { letter: 'C', text: 'the piece argues a community\'s position rather than reporting neutrally' },
+      { letter: 'D', text: 'the claims represent a consensus reached among all coaches in the county' },
     ],
     correct: 'C'
   },
@@ -1457,10 +1457,10 @@ const QUESTIONS = [
     domain: 'language',
     points: 1,
     options: [
-      { letter: 'A', text: '"No one making that promise has offered a date."' },
-      { letter: 'B', text: '"Remove the dam and you do not simply remove concrete."' },
-      { letter: 'C', text: '"A family that loses a mill job this October cannot wait several decades."' },
-      { letter: 'D', text: '"The activists have a gift for poetry and a blind spot for arithmetic."' },
+      { letter: 'A', text: '"The air temperature that afternoon was eighty-eight degrees."' },
+      { letter: 'B', text: '"A rule that produces different outcomes for schools eleven miles apart is not a safety standard."' },
+      { letter: 'C', text: '"We are one bad summer from raising a generation indoors."' },
+      { letter: 'D', text: '"We dispute who is measuring it, with what, and on whose authority."' },
     ],
     correct: 'D'
   },
@@ -1469,16 +1469,16 @@ const QUESTIONS = [
     id: 'q10',
     passage: 'p2',
     type: 'selected',
-    stem: 'In paragraph 4, the reference to <strong>"out-of-valley foundations"</strong> primarily functions to—',
+    stem: 'In paragraph 2, the reference to <strong>"a standard developed for military recruits in Parris Island barracks conditions"</strong> primarily functions to—',
     dok: 3,
     standard: '10.T.C.2',
     domain: 'context',
     points: 1,
     options: [
-      { letter: 'A', text: 'discredit the opposing position by raising questions about its funding' },
-      { letter: 'B', text: 'identify by name the specific organizations funding the removal campaign' },
-      { letter: 'C', text: 'acknowledge that the removal effort has broad regional financial support' },
-      { letter: 'D', text: 'explain how environmental campaigns are typically financed in rural counties' },
+      { letter: 'A', text: 'undercut the measurement by implying it does not fit these athletes' },
+      { letter: 'B', text: 'provide the scientific history that supports the association\'s threshold' },
+      { letter: 'C', text: 'acknowledge that the military has studied heat illness more thoroughly' },
+      { letter: 'D', text: 'explain the specific procedure by which the sideline device is calibrated' },
     ],
     correct: 'A'
   },
@@ -1490,15 +1490,15 @@ const QUESTIONS = [
     id: 'p3',
     type: 'passage',
     label: 'SOURCE 3 — Website article. Read the text below. Answer questions 11–14.',
-    title: 'Do Dam Removals Deliver? What Twenty Years of Data Show',
-    meta: 'Website article by Dr. Priya Raghunathan · Watershed Review (nonprofit science site) · February 2025',
+    title: 'Why Two Thermometers Disagree: Reading Heat Stress on a High School Field',
+    meta: 'Website article by Dr. Nadia Okonjo-Barrett · Applied Physiology Review (nonprofit science site) · August 2025',
     paragraphs: [
-      'Since 2004, ninety-one dams have been removed across the Cascadia-Interior region. That sample is now large enough to answer a question communities keep asking: does removal produce the ecological recovery its advocates promise, and at what cost?',
-      'The ecological answer is mostly yes, with an important qualifier about time. Of the sixty-two removals with at least ten years of post-removal monitoring, forty-nine recorded anadromous fish returning to reaches above the former dam site within four years. Eleven recorded returns between four and nine years. Two recorded no return at all, and in both cases upstream habitat had been separately degraded by road culverts — a reminder that a dam is rarely the only barrier in a river.',
-      '[FIGURE 1 — Bar graph. "Time to first documented fish return above former dam site (n = 62 removals)." Under 2 years: 21 removals. Two to 4 years: 28 removals. Four to 9 years: 11 removals. No return within 10 years: 2 removals.]',
-      'The cost question is where public debate most often goes wrong, because two very different numbers circulate under the same label. The first is the demolition estimate: the price of taking down the structure itself. The second is the total project cost, which adds sediment management, road and bridge modification, habitat construction, and long-term monitoring. For the proposed Barrow Falls removal, the demolition estimate is $31 million. The total project cost is $94 million. Both figures are accurate. They answer different questions.',
-      'The comparison that matters, however, is neither figure in isolation. Federal relicensing would require the dam\'s owner to install fish passage, upgrade spillway capacity to current seismic standards, and fund fifty years of monitoring — an estimated $112 million. When a dam is old enough, removal is frequently not the expensive option. It is the cheaper one.',
-      'None of this makes removal automatically correct. The power generated at Barrow Falls would need replacement, and reservoir-based recreation would end even as river-based recreation began. Those are real trade-offs, and they fall unevenly on people. But the trade-offs should be argued with the right numbers. A community that weighs a $94 million removal against a free relicensing is not evaluating a choice. It is comparing a real price to an imaginary one.',
+      'Every August a version of the same argument breaks out: the thermometer says one thing, the sideline device says another, and a practice gets cancelled over the gap. The gap is not an error. The two instruments are answering different questions.',
+      'A standard thermometer reports the temperature of the air in shade. Wet bulb globe temperature, or WBGT, reports how hard it is for a human body to shed heat. It combines three readings: a dry bulb for air temperature, a black globe for radiant heat from sun and playing surface, and a wet bulb for humidity, weighted so that humidity carries the most influence. Humidity dominates because evaporation is the body\'s primary cooling route. When the surrounding air is already close to saturated, sweat stops evaporating, and cooling largely stops with it.',
+      '[FIGURE 1 — Table. WBGT at an air temperature of 88°F over synthetic turf in full sun, by relative humidity. RH 40%: WBGT 82.1. RH 55%: WBGT 85.9. RH 70%: WBGT 89.4. RH 80%: WBGT 92.3. RH 90%: WBGT 94.7.]',
+      'This is why an 88-degree afternoon on the Georgia coast is not the same event as an 88-degree afternoon in the north Georgia mountains. It is also why two schools eleven miles apart can record different WBGT values on the same day and both be correct. Surface matters: synthetic turf commonly reads three to five degrees higher than natural grass. Shade, wind, and the height at which the device is mounted all shift the number. Differences between nearby schools are usually a siting question, not a calibration failure.',
+      'The acclimatization argument deserves a direct answer, because it is half right. Athletes who train in heat across ten to fourteen days do adapt: they begin sweating earlier, sweat more, and lose less sodium. What acclimatization does not do is repeal the physics. An acclimated athlete in saturated air still cannot evaporate sweat efficiently. Adaptation buys margin. It does not buy immunity, and the athletes at highest risk are frequently the largest and most conditioned players on the roster.',
+      'The policy question that follows is genuinely difficult, and nothing in the physiology settles it. Reasonable people disagree about where a threshold belongs, about who should hold authority to modify a practice, and about how much instructional time a margin of safety is worth. What the physiology does settle is narrower: air temperature alone is not a measure of heat stress, and a debate conducted in air temperature is a debate conducted in the wrong units.',
     ]
   },
 
@@ -1512,10 +1512,10 @@ const QUESTIONS = [
     domain: 'techniques',
     points: 1,
     options: [
-      { letter: 'A', text: 'By tracing the history of dam removal in the region from 2004 to the present' },
-      { letter: 'B', text: 'By comparing the Barrow Falls Dam to three other dams removed in the region' },
-      { letter: 'C', text: 'By posing a question, then answering it separately for ecology and for cost' },
-      { letter: 'D', text: 'By presenting objections to removal and refuting each with monitoring data' },
+      { letter: 'A', text: 'By tracing the development of heat-safety rules from their origin to the present' },
+      { letter: 'B', text: 'By comparing conditions at three different schools on the same August afternoon' },
+      { letter: 'C', text: 'By explaining what each instrument measures, then answering objections in turn' },
+      { letter: 'D', text: 'By presenting the policy recommendation first and the supporting physiology after' },
     ],
     correct: 'C'
   },
@@ -1524,18 +1524,18 @@ const QUESTIONS = [
     id: 'q12',
     passage: ['p2', 'p3'],
     type: 'multiselect',
-    stem: 'Sources 2 and 3 both cite a figure of $94 million. Select <strong>two</strong> statements that accurately describe what Source 3 reveals about that figure.',
+    stem: 'Source 2 reports an air temperature of 88 degrees and a device reading of 92.4 on the same afternoon. Select <strong>two</strong> statements that accurately describe what Source 3 reveals about those two numbers.',
     dok: 3,
     standard: '10.T.RA.2',
     domain: 'research',
     points: 2,
     selectCount: 2,
     options: [
-      { letter: 'A', text: 'It was calculated by the dam\'s owner and has never been independently reviewed' },
-      { letter: 'B', text: 'It is the total project cost, including sediment management and long-term monitoring' },
-      { letter: 'C', text: 'It is accurate, but answers a different question than the demolition estimate' },
-      { letter: 'D', text: 'It is an inflated figure that Source 3 demonstrates to be factually incorrect' },
-      { letter: 'E', text: 'It should be weighed against relicensing costs, not against a price of zero' },
+      { letter: 'A', text: 'The 92.4 reading is inflated by a device that Source 3 shows to be miscalibrated' },
+      { letter: 'B', text: 'Both are accurate; they measure air temperature and heat stress respectively' },
+      { letter: 'C', text: 'Humidity, sun, and playing surface explain most of the gap between them' },
+      { letter: 'D', text: 'The 88-degree reading is the more reliable of the two on a humid coast' },
+      { letter: 'E', text: 'Debating the rule in air temperature is debating it in the wrong units' },
     ],
     correct: ['B', 'C', 'E'] // any 2 of these 3 accepted
   },
@@ -1550,10 +1550,10 @@ const QUESTIONS = [
     domain: 'techniques',
     points: 1,
     options: [
-      { letter: 'A', text: 'whether the salmon run on the Kettle River ended in 1934' },
-      { letter: 'B', text: 'what the cost of removal should properly be compared against' },
-      { letter: 'C', text: 'how many homes the Barrow Falls Dam currently supplies with power' },
-      { letter: 'D', text: 'whether reservoir recreation has real economic value to the town' },
+      { letter: 'A', text: 'whether heat illness poses any real danger to high school athletes' },
+      { letter: 'B', text: 'which measurement should define how hot a practice field really is' },
+      { letter: 'C', text: 'how many hours of practice time the county has lost this season' },
+      { letter: 'D', text: 'whether athletes can adapt to training in humid conditions at all' },
     ],
     correct: 'B'
   },
@@ -1562,16 +1562,16 @@ const QUESTIONS = [
     id: 'q14',
     passage: 'p3',
     type: 'selected',
-    stem: 'Based on word parts and the surrounding context, the term <strong>"anadromous"</strong> in paragraph 2 describes fish that—',
+    stem: 'Based on word parts and the surrounding context, <strong>"acclimatization"</strong> in paragraph 5 refers to the process by which the body—',
     dok: 2,
     standard: '10.L.V.2',
     domain: 'language',
     points: 1,
     options: [
-      { letter: 'A', text: 'remain in a single stretch of river for their entire lives' },
-      { letter: 'B', text: 'have been introduced to a watershed by human stocking programs' },
-      { letter: 'C', text: 'feed primarily on sediment and the vegetation of river bottoms' },
-      { letter: 'D', text: 'migrate from the sea into fresh water in order to spawn' },
+      { letter: 'A', text: 'loses the ability to regulate its own internal temperature' },
+      { letter: 'B', text: 'recovers from a heat illness over a period of several weeks' },
+      { letter: 'C', text: 'produces additional sodium to replace what sweating removes' },
+      { letter: 'D', text: 'adjusts over time to repeated exposure to a hot climate' },
     ],
     correct: 'D'
   },
@@ -1591,8 +1591,8 @@ const QUESTIONS = [
     zone2Label: 'STEP BANK',
     chips: [
       { id: 'r1', text: 'Narrow the research question to a decision the sources actually address' },
-      { id: 'r2', text: 'Identify where the sources agree and where they report conflicting figures' },
-      { id: 'r3', text: 'Determine which conflicting figure answers the question being asked' },
+      { id: 'r2', text: 'Identify where the sources agree and where they report different numbers' },
+      { id: 'r3', text: 'Determine what each measurement counts before comparing the two' },
       { id: 'r4', text: 'Draft a claim that the strongest available evidence can support' },
       { id: 'r5', text: 'Select quotations and record source information for in-text crediting' },
     ],
@@ -1607,16 +1607,17 @@ const QUESTIONS = [
     id: 'p4',
     type: 'passage',
     label: 'SOURCE 4 — Transcript of a broadcast segment. Read the text below. Answer questions 16–18.',
-    title: 'Valley Report: The Barrow Falls Decision',
-    meta: 'Transcript of a two-minute radio segment · KTVR Public Radio · March 2025',
+    title: 'Coastal Edition: Who Decides When It Is Too Hot?',
+    meta: 'Transcript of a two-minute radio segment · WTLS Public Radio · September 2025',
     paragraphs: [
-      'FITZGERALD (host): Dr. Reyes-Tanaka, the Sentinel\'s editorial board says that nobody advocating removal will give a date for the salmon\'s return. Will you give one?',
-      'REYES-TANAKA (fisheries biologist, state agency): I\'ll give a range, and I want to be clear about why it\'s a range. Fish return when three things line up: passage, water temperature, and spawning gravel. We control the first one completely. We influence the second. The third depends on how the river sorts sediment after the reservoir drains, and no model predicts that perfectly. Regionally, most runs re-establish within four years. For the Kettle specifically, I\'d say three to seven, and I\'d rather be honest about the uncertainty than sell you a number I can\'t defend.',
-      'FITZGERALD: Mayor Vance, does a range like that satisfy you?',
-      'VANCE (mayor of Barrow Falls): I appreciate the doctor\'s candor, I do. But I represent people whose mortgages are due on the first of the month, not in three to seven years. And I\'d add this: everyone quotes the ninety-four million as though it were settled. My office has seen four different figures this year.',
-      'REYES-TANAKA: If I can — the figures differ because they count different work. That\'s a documentation problem, not a credibility problem. I\'d encourage the mayor\'s office to ask any consultant which line items sit inside their number.',
-      'VANCE: That\'s fair. I\'d still like it in writing.',
-      'FITZGERALD: We\'ll leave it there. Dr. Yvonne Reyes-Tanaka and Mayor Curt Vance, thank you both.',
+      'BELL (host): Dr. Adeyemi, the Ledger called the threshold a lottery, because two schools eleven miles apart get different numbers on the same day. Is it?',
+      'ADEYEMI (sports medicine physician): It is a fair observation with the wrong conclusion. Two schools should get different numbers if one practices on turf in full sun and the other has grass and a tree line. The device is measuring that field, not the county. What I would want to know is whether both devices are mounted at the same height and away from buildings. That is a training issue, and it is fixable in an afternoon.',
+      'BELL: Ms. Ward, you are the one who has to end the practice.',
+      'WARD (athletic director, Tullis County High School): I am, and I will tell you the part that did not make the editorial. I do not lose sleep over the days we stop. I lose sleep over the days we sit at 91.8 and I let them keep going. The rule is doing something for me that I am not sure I could do on my own, with three hundred people watching and a game Friday.',
+      'BELL: Dr. Adeyemi, is there a number where you would say the rule is too strict?',
+      'ADEYEMI: I would answer that differently than you asked it. The threshold is a policy choice, and I do not set policy. What I can tell you is where the physiology gets steep, and it gets steep fast above ninety, faster than most people\'s intuition. Below that, I would rather argue about modification than cancellation. Shorter sessions, helmets off, more breaks. Most of the value is in the modifications, not the shutdown.',
+      'WARD: That is the part I wish we argued about. Everybody fights over cancelling. Nobody wants to talk about the water breaks.',
+      'BELL: Trina Ward and Dr. Samuel Adeyemi, thank you both.',
     ]
   },
 
@@ -1630,10 +1631,10 @@ const QUESTIONS = [
     domain: 'context',
     points: 1,
     options: [
-      { letter: 'A', text: 'puts the two positions in direct exchange, letting each answer the other' },
-      { letter: 'B', text: 'removes the bias that written sources inevitably introduce into a public debate' },
-      { letter: 'C', text: 'provides more precise numerical data than any written article could present' },
-      { letter: 'D', text: 'records the opinions of ordinary residents not quoted in the other sources' },
+      { letter: 'A', text: 'lets the physician answer the editorial\'s objection in his own words' },
+      { letter: 'B', text: 'eliminates the bias that written argument always introduces into a debate' },
+      { letter: 'C', text: 'supplies more precise numerical data than any written source could offer' },
+      { letter: 'D', text: 'captures the views of students who are absent from the other sources' },
     ],
     correct: 'A'
   },
@@ -1642,18 +1643,18 @@ const QUESTIONS = [
     id: 'q17',
     passage: 'p4',
     type: 'multiselect',
-    stem: 'Reyes-Tanaka refuses to give a single number. Select <strong>two</strong> reasons this refusal <em>strengthens</em> rather than weakens her credibility.',
+    stem: 'Dr. Adeyemi will not name a number at which the rule becomes too strict. Select <strong>two</strong> reasons this refusal <em>strengthens</em> rather than weakens his credibility.',
     dok: 3,
     standard: '10.T.RA.2',
     domain: 'research',
     points: 2,
     selectCount: 2,
     options: [
-      { letter: 'A', text: 'She declines to discuss recovery timelines under any circumstances at all' },
-      { letter: 'B', text: 'She defers entirely to the mayor\'s judgment about local conditions' },
-      { letter: 'C', text: 'She specifies which variables she controls and which she cannot' },
-      { letter: 'D', text: 'She gives a regional figure and a narrower local range, distinguishing them' },
-      { letter: 'E', text: 'She cites the number of dams removed since 2004 to support her estimate' },
+      { letter: 'A', text: 'He avoids answering any question about heat and athlete safety' },
+      { letter: 'B', text: 'He defers completely to the athletic director\'s judgment on the field' },
+      { letter: 'C', text: 'He separates what physiology can settle from what policy must decide' },
+      { letter: 'D', text: 'He states where the physiological risk rises steeply, which is answerable' },
+      { letter: 'E', text: 'He cites the number of schools using the device to support his view' },
     ],
     correct: ['C', 'D']
   },
@@ -1662,16 +1663,16 @@ const QUESTIONS = [
     id: 'q18',
     passage: 'p4',
     type: 'selected',
-    stem: 'Reyes-Tanaka calls the differing cost figures <strong>"a documentation problem, not a credibility problem."</strong> This distinction is best described as—',
+    stem: 'Ward says the rule <strong>"is doing something for me that I am not sure I could do on my own, with three hundred people watching and a game Friday."</strong> This statement is best described as—',
     dok: 3,
     standard: '10.L.V.1',
     domain: 'language',
     points: 1,
     options: [
-      { letter: 'A', text: 'an admission that her agency has failed to keep accurate financial records' },
-      { letter: 'B', text: 'a claim that the discrepancy reflects incomplete reporting rather than dishonesty' },
-      { letter: 'C', text: 'an accusation that the mayor\'s office has misrepresented the available figures' },
-      { letter: 'D', text: 'a concession that the removal estimate cannot currently be verified at all' },
+      { letter: 'A', text: 'an accusation that the community pressures her to endanger athletes' },
+      { letter: 'B', text: 'an admission that outside pressure can compromise her own judgment' },
+      { letter: 'C', text: 'a claim that the athletic association has overstepped its proper authority' },
+      { letter: 'D', text: 'a concession that she lacks the training to evaluate heat conditions' },
     ],
     correct: 'B'
   },
@@ -1683,18 +1684,18 @@ const QUESTIONS = [
     id: 'q19',
     passage: ['p2', 'p3', 'p4'],
     type: 'multiselect',
-    stem: 'A student drafts this sentence: <em>"The Sentinel is simply wrong about the cost of removal."</em> Select <strong>two</strong> revisions that would make the claim more defensible given all four sources.',
+    stem: 'A student drafts this sentence: <em>"The Ledger is simply wrong about the eighty-eight degrees."</em> Select <strong>two</strong> revisions that would make the claim more defensible given all four sources.',
     dok: 4,
     standard: '10.T.T.2 / 10.T.RA.2',
     domain: 'techniques',
     points: 2,
     selectCount: 2,
     options: [
-      { letter: 'A', text: 'The Sentinel invented its cost figure to frighten readers about the proposal' },
-      { letter: 'B', text: 'The Sentinel\'s figure is contradicted by every other source in the packet' },
-      { letter: 'C', text: 'The $94 million figure is accurate but lacks a meaningful comparison' },
-      { letter: 'D', text: 'The Sentinel cites a real total cost, yet omits the relicensing estimate' },
-      { letter: 'E', text: 'The Sentinel should have used the $31 million demolition estimate instead' },
+      { letter: 'A', text: 'The Ledger invented the 88-degree figure to make the rule look foolish' },
+      { letter: 'B', text: 'The Ledger\'s figure is contradicted by every other source in the packet' },
+      { letter: 'C', text: 'The Ledger\'s figure is accurate but does not measure heat stress' },
+      { letter: 'D', text: 'The Ledger cites a real air temperature while arguing a physiological point' },
+      { letter: 'E', text: 'The Ledger should have reported the WBGT reading from a nearby county' },
     ],
     correct: ['C', 'D']
   },
@@ -1703,16 +1704,16 @@ const QUESTIONS = [
     id: 'q20',
     passage: ['p1', 'p3'],
     type: 'selected',
-    stem: 'A student drafts: <em>"The dam was built in 1931. The salmon run ended in 1934. The town\'s economy depended on the mill."</em> Which revision best uses varied syntax to show the relationship among these ideas?',
+    stem: 'A student drafts: <em>"The air temperature was 88 degrees. The WBGT was 92.4. The practice was cancelled."</em> Which revision best uses varied syntax to show the relationship among these ideas?',
     dok: 3,
     standard: '10.L.GC.2',
     domain: 'language',
     points: 1,
     options: [
-      { letter: 'A', text: 'The dam was built in 1931, and the salmon run ended in 1934, and the town\'s economy still depended on the mill.' },
-      { letter: 'B', text: 'The dam, which was built in 1931, ended the salmon run, and in 1934 the town\'s economy depended on the mill.' },
-      { letter: 'C', text: 'Built in 1931, the dam ended the salmon run by 1934, even as it anchored an economy the town could not replace.' },
-      { letter: 'D', text: 'In 1931 the dam was built; in 1934 the salmon run ended; the town\'s economy depended on the mill for work.' },
+      { letter: 'A', text: 'The air temperature was 88 degrees, and the WBGT was 92.4, and so the practice was cancelled for the day.' },
+      { letter: 'B', text: 'The air temperature, which was 88 degrees, differed from the WBGT, and the practice was cancelled.' },
+      { letter: 'C', text: 'Although the air read a mild 88 degrees, the WBGT of 92.4 measured a heat load that ended the practice.' },
+      { letter: 'D', text: 'At 88 degrees the air seemed mild; the WBGT stood at 92.4; the practice was cancelled that afternoon.' },
     ],
     correct: 'C'
   },
@@ -1727,17 +1728,17 @@ const QUESTIONS = [
     standard: '10.T.RA.1 / 10.T.SS.1 / 10.T.T.3 / 10.L.GC.2',
     domain: 'writing',
     points: 8,
-    scenario: 'In English class you are conducting a research project on how communities decide the future of aging public infrastructure. Your class has been given four sources about the Barrow Falls Dam on the Kettle River, which is now old enough that its owner must either pay to relicense it or pay to remove it. After reading the sources, you develop the following research question:',
-    researchQuestion: 'Should the Barrow Falls Dam be removed?',
+    scenario: 'In class you are researching how communities decide things when scientific measurement and local judgment point in different directions. Your class has been given four sources about the state athletic association\'s heat rules, which use wet bulb globe temperature to decide when outdoor practice must be shortened or stopped. The association has opened a public comment period on those rules, and you develop the following research question:',
+    researchQuestion: 'Should the state athletic association keep its current heat rules for outdoor practice?',
     taskIntro: 'Consider what you have learned about this decision from reviewing the four source texts above (Source 1, Source 2, Source 3, and Source 4). You will now construct an original text using your own ideas to answer the research question for the specific purpose and audience shown below.',
-    purpose: 'to argue whether the Barrow Falls Dam should or should not be removed, and to support that argument with evidence from the sources',
-    audience: 'the Kettle Valley Utility Commission and members of the Barrow Falls community',
+    purpose: 'to argue whether the athletic association should keep, change, or replace its current heat rules, and to support that argument with evidence from the sources',
+    audience: 'the athletic association\'s rules review committee and families in your school district',
     checklist: [
       'I have a clearly stated claim that answers the research question.',
       'I provided at least two reasons that support my claim.',
       'I used evidence from at least three of the four source texts.',
       'I credited each source when I quoted, paraphrased, or summarized it.',
-      'I addressed the conflict between the cost figures reported in the sources.',
+      'I explained why the 88-degree reading and the 92.4 reading do not contradict each other.',
       'I acknowledged the strongest opposing argument and responded to it.',
       'I used transitions to connect ideas within and between paragraphs.',
       'I have a conclusion that restates my claim in light of the evidence.',
@@ -2799,15 +2800,17 @@ If the essay is empty, missing, only whitespace, a placeholder, or makes no genu
 
 Return ONLY valid JSON, no markdown, no preamble.`;
 
-  const userPrompt = `Score this Literature and Composition II (Grade 10) argumentative essay. It responds to the research question: "Should the Barrow Falls Dam be removed?"
+  const userPrompt = `Score this Literature and Composition II (Grade 10) argumentative essay. It responds to the research question: "Should the state athletic association keep its current heat rules for outdoor practice?"
 
 The student had four sources available:
-- Source 1: "What the Reservoir Keeps," a personal essay by Tomás Herrera about his grandfather's work on the 1931 dam and the salmon run that ended in 1934.
-- Source 2: "Barrow Falls Cannot Afford a Free-Flowing River," a Kettle Valley Sentinel editorial opposing removal, citing a $94 million removal cost and $6 million in annual recreation revenue.
-- Source 3: "Do Dam Removals Deliver?" a Watershed Review article reporting that $94 million is the total project cost, $31 million is the demolition-only estimate, and relicensing would cost about $112 million.
-- Source 4: A KTVR radio transcript in which biologist Dr. Yvonne Reyes-Tanaka estimates a three-to-seven-year salmon return and Mayor Curt Vance questions the cost figures.
+- Source 1: "What the Thermometer Missed," a personal essay by Andre Pittman recalling a 1998 August football practice at 88 degrees, a teammate's collapse, and his conclusion that the shed thermometer "was answering a question nobody had asked."
+- Source 2: "The Heat Rules Are Coaching Our Team Now," a Tullis County Ledger editorial opposing the rules, citing an 88-degree air temperature against a 92.4 device reading, fourteen hours of lost practice, and differing readings at schools eleven miles apart.
+- Source 3: "Why Two Thermometers Disagree," an Applied Physiology Review article explaining that air temperature measures the air while WBGT measures how hard it is for a body to shed heat; humidity dominates the calculation; turf reads three to five degrees higher than grass; acclimatization buys margin but not immunity; and physiology constrains the policy question without settling it.
+- Source 4: A WTLS radio transcript in which physician Dr. Samuel Adeyemi explains that differing school readings are a siting issue and that risk rises steeply above 90, while athletic director Trina Ward admits the rule protects her judgment from game-week pressure.
 
-The task asked the student to state a claim, use evidence from at least three sources, credit those sources, address the conflict between the cost figures, and answer the strongest opposing argument. Their audience was the Kettle Valley Utility Commission and the Barrow Falls community.
+The task asked the student to state a claim, use evidence from at least three sources, credit those sources, explain why the 88-degree and 92.4 readings do not contradict each other, and answer the strongest opposing argument. Their audience was the association's rules review committee and district families.
+
+Note for scoring: recognizing that the two readings measure different quantities is the central analytical move this task rewards. An essay that treats one source as simply lying, or that never addresses the conflict, has not met the Evidence and Elaboration demand of the task even if it is fluent.
 
 ESSAY:
 ${essay || '[No response provided]'}
