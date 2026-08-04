@@ -115,17 +115,24 @@ This differs from redline in one way worth knowing: redline uses Firebase, so yo
 
 ### Step 1 — the Google Sheet logger
 
-1. Create a new Google Sheet.
+The results Sheet is already created:
+<https://docs.google.com/spreadsheets/d/1ATzai13FzEHoAE6LlyZDThpZSGFJyzgih86SAYJVcB8/edit>
+
+That ID is pinned in `LitComp2_ELA_AppScript.gs` as `SPREADSHEET_ID`, so the logger writes to this file even if the script is later copied or deployed standalone.
+
+1. Open that Sheet.
 2. **Extensions → Apps Script**.
 3. Delete the starter code, paste all of `LitComp2_ELA_AppScript.gs`, save.
 4. **Deploy → New deployment → Web app**.
 5. Execute as **Me**. Who has access: **Anyone**.
 6. Authorize. Click through the "Google hasn't verified this app" warning → Advanced → Go to (project).
-7. Copy the **`/exec` URL**.
+7. Copy the **`/exec` URL**. It looks like `https://script.google.com/macros/s/AKfycb.../exec`.
 
-To verify before wiring it up: reload the Sheet, then use the **Lit & Comp II → Run test post** menu. Two rows appear, one normal and one non-submission. Delete them afterward.
+Verify before wiring it up: reload the Sheet, then use the **Lit & Comp II → Run test post** menu. Two rows appear in a `Responses` tab, one normal and one non-submission (shaded red). Delete both afterward.
 
 ### Step 2 — wire the URL into the simulation
+
+The spreadsheet URL and the endpoint are two different things. The simulation cannot post to a `docs.google.com/spreadsheets/...` link; it posts to the Apps Script `/exec` URL from Step 1.
 
 In `index.html`, replace the placeholder:
 
@@ -133,7 +140,7 @@ In `index.html`, replace the placeholder:
 const SHEETS_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
 ```
 
-`WORKER_URL` is already pointed at your existing Cloudflare proxy and needs no change.
+`WORKER_URL` is already pointed at the existing Cloudflare proxy and needs no change.
 
 ### Step 3 — publish
 

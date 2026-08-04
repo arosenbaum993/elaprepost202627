@@ -7,6 +7,13 @@
  * Copy the /exec URL into SHEETS_URL in index.html.
  */
 
+// The target spreadsheet:
+// https://docs.google.com/spreadsheets/d/1ATzai13FzEHoAE6LlyZDThpZSGFJyzgih86SAYJVcB8/edit
+// Pinning the ID means the logger writes to this Sheet even if the script
+// is ever detached, copied, or deployed standalone. Leave it blank to fall
+// back to whichever spreadsheet the script is bound to.
+var SPREADSHEET_ID = '1ATzai13FzEHoAE6LlyZDThpZSGFJyzgih86SAYJVcB8';
+
 var SHEET_NAME = 'Responses';
 var INTERVENTION_SHEET = 'Intervention Report';
 
@@ -109,8 +116,26 @@ function doGet(e) {
    SHEET SETUP
    ──────────────────────────────────────────────── */
 
+/**
+ * Resolve the target spreadsheet. Prefers the pinned ID so the logger keeps
+ * writing to the right file regardless of how the script is deployed, and
+ * falls back to the bound spreadsheet if the ID is blank or unreachable.
+ */
+function getSS_() {
+  if (SPREADSHEET_ID) {
+    try {
+      return SpreadsheetApp.openById(SPREADSHEET_ID);
+    } catch (e) {
+      // Fall through to the bound spreadsheet rather than failing the POST.
+    }
+  }
+  var bound = SpreadsheetApp.getActiveSpreadsheet();
+  if (!bound) throw new Error('No spreadsheet available. Set SPREADSHEET_ID or bind this script to a Sheet.');
+  return bound;
+}
+
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSS_();
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
 
   if (sheet.getLastRow() === 0) {
@@ -168,7 +193,7 @@ function onOpen() {
  * intervention focus derived from the domain percentages and trait scores.
  */
 function buildInterventionReport() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = getSS_();
   var src = ss.getSheetByName(SHEET_NAME);
   if (!src || src.getLastRow() < 2) {
     SpreadsheetApp.getUi().alert('No responses logged yet.');
