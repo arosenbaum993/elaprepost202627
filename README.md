@@ -96,7 +96,7 @@ Periods & Movements (10.T.PM) is intentionally absent. The blueprint marks it N/
 
 The writing-room protections from `arosenbaum993/redline` are active across the whole test, not just the essay:
 
-- **Copy, cut, paste, and drag-drop of text are blocked**, including Ctrl/Cmd+V, Ctrl/Cmd+C, and right-click. Each attempt shows a red banner and is counted.
+- **Copy, cut, paste, and dragging text in from elsewhere are blocked**, including Ctrl/Cmd+V, Ctrl/Cmd+C, and right-click. Each attempt shows a red banner and is counted. Moving chips inside a drag-and-drop item is *not* blocked and is not counted.
 - **Leaving the page locks the test.** If the tab loses focus for more than 5 seconds, a full-screen LOCKED overlay appears and the student cannot continue.
 - **You re-admit them with a code.** Default is `OSPREY25`, set at the top of `index.html`:
   ```js

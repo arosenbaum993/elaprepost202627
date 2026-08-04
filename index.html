@@ -1859,12 +1859,23 @@ function enableSecureMode() {
     secureToast('Copying is off during this test');
   };
 
-  ['paste', 'drop'].forEach(evt => document.addEventListener(evt, blockPaste, true));
+  // Moving a chip inside a drag-and-drop item is legitimate work, not a paste.
+  // The drop blocker has to let those through, or every chip a student places
+  // fires the red warning and adds a false paste attempt to their record.
+  const isInternalDrag = () => draggingChip !== null;
+
+  document.addEventListener('paste', blockPaste, true);
+  document.addEventListener('drop', e => { if (!isInternalDrag()) blockPaste(e); }, true);
   ['copy', 'cut'].forEach(evt => document.addEventListener(evt, blockCopy, true));
+
+  // dragend fires on every drag, including one released outside a drop zone,
+  // so the guard above can never be left stuck open.
+  document.addEventListener('dragend', () => { draggingChip = null; draggingQId = null; });
 
   document.addEventListener('beforeinput', e => {
     if (lockedNow || simSubmitted) return;
-    if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') blockPaste(e);
+    if (e.inputType === 'insertFromPaste') blockPaste(e);
+    else if (e.inputType === 'insertFromDrop' && !isInternalDrag()) blockPaste(e);
   }, true);
 
   document.addEventListener('contextmenu', e => {
