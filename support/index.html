@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lit &amp; Comp II EOC · Practice Simulation · Heat Rules · Support Reading Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2a4a;
+  --navy-mid: #1a3a60;
+  --navy-light: #2a4a6a;
+  --blue: #1a4e8a;
+  --blue-soft: #dce8f5;
+  --blue-bright: #7ab0e8;
+  --cream: #f7f3ee;
+  --cream-dark: #ede7de;
+  --cream-border: #d8cfc5;
+  --ink: #1a1410;
+  --ink-soft: #4a403a;
+  --ink-faint: #8a7e78;
+  --gold: #c4960a;
+  --gold-soft: #fdf3d0;
+  --green: #1a6b3a;
+  --green-soft: #d4ecde;
+  --red: #8a1a1a;
+  --red-soft: #f5dcdc;
+  --teal: #1a6b6b;
+  --teal-soft: #d4ecea;
+  --orange: #c45a0a;
+  --orange-soft: #fde8d0;
+  --vocab-flag: #7b2fa0;
+  --vocab-soft: #f0e4f8;
+  --white: #ffffff;
+  --shadow: 0 2px 12px rgba(15,42,74,0.12);
+  --shadow-lg: 0 8px 32px rgba(15,42,74,0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--cream); font-family: 'DM Sans', sans-serif; color: var(--ink); min-height: 100vh; }
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ── REGISTRATION SCREEN ── */
+#screen-register {
+  background: var(--navy);
+  padding: 40px 20px;
+}
+#screen-register.active { display: flex; align-items: center; justify-content: center; }
+
+.register-card {
+  background: white;
+  border-radius: 16px;
+  padding: 48px 52px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.register-logo {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+}
+.register-logo-badge {
+  width: 48px; height: 48px;
+  background: var(--navy);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.register-logo-text {
+  display: flex; flex-direction: column;
+}
+.register-logo-text .eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-family: 'DM Mono', monospace; font-weight: 600;
+}
+.register-logo-text .brand {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  line-height: 1.2;
+}
+.register-card h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem; color: var(--navy);
+  margin-bottom: 6px;
+}
+.register-card .subtitle {
+  font-size: 13.5px; color: var(--ink-soft);
+  margin-bottom: 32px; line-height: 1.5;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--ink-soft);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 8px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--blue);
+  background: white;
+}
+.btn-start {
+  width: 100%;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+}
+.btn-start:hover { background: var(--blue); }
+.btn-start:active { transform: scale(0.99); }
+
+.register-info {
+  margin-top: 24px;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 12.5px;
+  color: var(--blue);
+  line-height: 1.6;
+}
+.register-info strong { display: block; margin-bottom: 4px; }
+
+/* ── SIMULATION SCREEN ── */
+#screen-sim { background: var(--cream); }
+
+.sim-header {
+  background: var(--navy);
+  color: white;
+  padding: 0 32px;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 3px solid var(--blue);
+}
+.sim-header-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+.sim-header-left { display: flex; align-items: center; gap: 16px; }
+.sim-brand {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem; font-weight: 700; color: var(--cream);
+}
+.sim-sub { font-size: 11px; color: #7ab0e8; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+.sim-student-pill {
+  background: rgba(122,176,232,0.15);
+  border: 1px solid rgba(122,176,232,0.3);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px; color: #a0c4e8;
+  font-weight: 500;
+}
+.sim-progress-bar-wrap {
+  padding: 10px 0 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.sim-progress-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sim-progress-fill {
+  height: 100%;
+  background: var(--blue-bright);
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.sim-progress-label {
+  font-size: 11px; color: #7ab0e8;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap; min-width: 80px; text-align: right;
+}
+.sim-timer-save {
+  display: flex; align-items: center; gap: 10px;
+}
+.timer-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px; color: #7ab0e8;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(122,176,232,0.2);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+.btn-save-later {
+  background: transparent;
+  border: 1px solid rgba(122,176,232,0.4);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 11.5px; color: #7ab0e8;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+.btn-save-later:hover { background: rgba(122,176,232,0.12); color: #c8dff5; }
+
+/* ── MAIN SIM CONTENT ── */
+.sim-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(100vh - 110px);
+  overflow: hidden;
+}
+.passage-panel {
+  background: white;
+  border-right: 2px solid var(--cream-border);
+  overflow-y: auto;
+  padding: 28px 32px 40px;
+  height: 100%;
+}
+.passage-panel-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-weight: 600; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.passage-panel-label::after { content: ''; flex: 1; height: 1px; background: var(--cream-border); }
+.question-panel {
+  background: var(--cream);
+  overflow-y: auto;
+  padding: 28px 32px 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.question-panel-inner { flex: 1; }
+.qnav-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--cream-border);
+  margin-top: 24px;
+  flex-shrink: 0;
+}
+.qnav-btn {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.qnav-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.qnav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.qnav-btn.primary { background: var(--navy); border-color: var(--navy); color: white; }
+.qnav-btn.primary:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+.qnav-dots { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 320px; }
+.qnav-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cream-border); cursor: pointer;
+  transition: all 0.15s; border: 1.5px solid transparent;
+}
+.qnav-dot.answered { background: var(--blue); }
+.qnav-dot.flagged { background: var(--vocab-flag); }
+.qnav-dot.current { border-color: var(--navy); transform: scale(1.3); }
+.qnav-dot.writing-dot { background: var(--gold); border-radius: 3px; }
+.writing-full-panel { max-width: 1100px; margin: 0 auto; padding: 28px 32px 60px; width: 100%; }
+.sim-main.writing-mode { display: block; height: auto; overflow: visible; }
+@media (max-width: 760px) {
+  .sim-main { grid-template-columns: 1fr; height: auto; overflow: visible; }
+  .passage-panel { height: auto; border-right: none; border-bottom: 2px solid var(--cream-border); max-height: 45vh; overflow-y: auto; }
+  .question-panel { height: auto; }
+}
+
+/* Passage block */
+.passage-block {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.passage-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--ink-faint); font-family: 'DM Mono', monospace;
+  margin-bottom: 10px; font-weight: 600;
+}
+.passage-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 6px;
+}
+.passage-meta {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 16px;
+}
+.passage-body {
+  font-size: 14.5px; line-height: 1.75;
+  color: var(--ink);
+}
+.passage-body p { margin-bottom: 12px; }
+.passage-body p:last-child { margin-bottom: 0; }
+.passage-body .para-num {
+  display: inline-block; width: 22px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--ink-faint);
+  vertical-align: top; margin-top: 3px;
+  margin-right: 4px; flex-shrink: 0;
+}
+.para-wrap { display: flex; margin-bottom: 12px; }
+.para-wrap:last-child { margin-bottom: 0; }
+.para-text { flex: 1; font-size: 14.5px; line-height: 1.75; }
+
+/* Question cards */
+.question-card {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.question-card.answered { border-color: #b0d4b0; }
+.question-card.vocab-flagged { border-color: var(--vocab-flag); }
+.question-card.answered.vocab-flagged { border-color: var(--vocab-flag); }
+
+.question-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--cream-border);
+  gap: 12px;
+}
+.question-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.q-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.q-badge {
+  font-size: 10px; font-weight: 600;
+  border-radius: 4px; padding: 2px 7px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+.q-badge-type { background: #ede8f5; color: #5a3a8a; }
+.q-badge-dok { background: var(--cream-dark); color: var(--ink-soft); }
+.q-badge-standard { background: var(--blue-soft); color: var(--blue); }
+.q-badge-answered { background: var(--green-soft); color: var(--green); }
+.q-badge-vocab { background: var(--vocab-soft); color: var(--vocab-flag); }
+
+.vocab-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: transparent;
+  border: 1px solid var(--cream-border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px; color: var(--ink-faint);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vocab-btn:hover { border-color: var(--vocab-flag); color: var(--vocab-flag); }
+.vocab-btn.active {
+  background: var(--vocab-soft);
+  border-color: var(--vocab-flag);
+  color: var(--vocab-flag);
+  font-weight: 600;
+}
+.vocab-btn .flag-icon { font-size: 13px; }
+
+.question-body { padding: 16px 20px 20px; }
+.question-stem {
+  font-size: 15px; line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.question-stem strong { font-weight: 700; }
+
+/* Selected Response */
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+.option-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: white;
+}
+.option-item:hover { border-color: var(--blue); background: #f0f5ff; }
+.option-item.selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.option-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border-radius: 4px;
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.option-item.selected .option-letter {
+  background: var(--blue);
+  color: white;
+}
+.option-text { font-size: 14px; line-height: 1.55; color: var(--ink); padding-top: 2px; }
+
+/* Multi-select */
+.multi-select-hint {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 12px;
+}
+.multi-option { cursor: pointer; }
+.multi-option .option-letter {
+  background: var(--cream-dark); color: var(--ink-soft);
+  border-radius: 4px; font-size: 11px;
+}
+.multi-option.selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.multi-option.selected .option-letter { background: var(--teal); color: white; }
+.multi-option:hover { border-color: var(--teal); background: #f0f9f8; }
+
+/* Drag and Drop */
+.drag-instructions {
+  font-size: 12px; color: var(--ink-faint); font-style: italic;
+  margin-bottom: 14px;
+}
+.drag-zone-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) { .drag-zone-wrap { grid-template-columns: 1fr; } }
+
+.drag-zone {
+  border: 2px dashed var(--cream-border);
+  border-radius: 8px;
+  min-height: 100px;
+  padding: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drag-zone.drag-over { border-color: var(--blue); background: #f0f5ff; }
+.drag-zone-label {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--ink-faint); margin-bottom: 10px;
+}
+.drag-bank {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px;
+  background: var(--cream);
+  border-radius: 8px;
+  border: 1px solid var(--cream-border);
+  min-height: 56px;
+}
+.drag-chip {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: grab;
+  transition: all 0.15s;
+  user-select: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.drag-chip:hover { border-color: var(--blue); box-shadow: 0 2px 8px rgba(26,78,138,0.15); }
+.drag-chip.dragging { opacity: 0.4; cursor: grabbing; }
+.drag-chip.placed {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.drag-empty-hint {
+  font-size: 11.5px; color: var(--ink-faint); font-style: italic;
+  align-self: center; width: 100%; text-align: center; padding: 8px 0;
+}
+
+/* ── EXTENDED WRITING SECTION ── */
+.writing-section-intro {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  color: white;
+}
+.writing-section-intro h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; margin-bottom: 8px;
+}
+.writing-section-intro p {
+  font-size: 13.5px; line-height: 1.65; color: #a0c4e8;
+}
+.writing-checklist {
+  background: var(--gold-soft);
+  border: 1px solid #e8c840;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+.writing-checklist h4 {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--gold); margin-bottom: 10px;
+}
+.checklist-items { display: flex; flex-direction: column; gap: 6px; }
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; line-height: 1.5; color: var(--ink-soft);
+  cursor: pointer;
+}
+.checklist-item input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; accent-color: var(--gold); }
+.checklist-item.checked { color: var(--ink-faint); text-decoration: line-through; }
+
+.writing-scenario-block {
+  background: var(--blue-soft);
+  border: 1.5px solid var(--blue-bright);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.writing-scenario-block .scenario-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); font-weight: 600; margin-bottom: 8px;
+}
+.writing-scenario-block p { font-size: 14px; line-height: 1.65; color: var(--ink); }
+.writing-scenario-block p + p { margin-top: 10px; }
+.writing-scenario-block .research-q {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic; font-weight: 700;
+  font-size: 1.05rem; color: var(--navy);
+  margin: 14px 0 10px;
+}
+.writing-task-box {
+  background: white;
+  border: 1.5px solid #1a6b6b;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.writing-task-box .task-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); font-weight: 600; margin-bottom: 8px;
+}
+.writing-task-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem; color: var(--navy); margin-bottom: 10px;
+}
+.writing-task-box p { font-size: 14px; line-height: 1.7; color: var(--ink); }
+.writing-task-box .task-purpose { margin-top: 12px; }
+.writing-task-box .task-purpose strong { color: var(--navy); }
+
+.writing-editor {
+  background: white;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.editor-toolbar {
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-border);
+  padding: 8px 16px;
+  display: flex; align-items: center; gap: 6px;
+}
+.editor-toolbar-btn {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; color: var(--ink-soft);
+  transition: all 0.1s;
+  font-family: 'DM Sans', sans-serif;
+}
+.editor-toolbar-btn:hover { background: var(--cream-dark); color: var(--ink); }
+.editor-toolbar-sep {
+  width: 1px; height: 20px;
+  background: var(--cream-border);
+  margin: 0 4px;
+}
+.writing-textarea {
+  width: 100%;
+  min-height: 340px;
+  border: none; outline: none; resize: none;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px; line-height: 1.8;
+  color: var(--ink);
+  padding: 20px 24px;
+  background: white;
+}
+.writing-textarea::placeholder { color: var(--ink-faint); }
+.word-count-bar {
+  background: var(--cream);
+  border-top: 1px solid var(--cream-border);
+  padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.word-count-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--ink-faint);
+}
+.word-count-hint { font-size: 11px; color: var(--ink-faint); font-style: italic; }
+
+/* ── SUBMIT ZONE ── */
+.submit-zone {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.submit-zone h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.2rem; color: var(--navy); margin-bottom: 8px;
+}
+.submit-zone p {
+  font-size: 13.5px; color: var(--ink-soft); margin-bottom: 20px; line-height: 1.6;
+}
+.submit-btn-row {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.btn-submit-final {
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+.btn-submit-final:hover { background: var(--blue); }
+.btn-submit-final:disabled { background: #a0a8b0; cursor: not-allowed; }
+.btn-save-draft {
+  background: transparent;
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: 10px;
+  padding: 15px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-save-draft:hover { background: var(--blue-soft); }
+
+.submit-status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--ink-faint);
+  min-height: 20px;
+}
+.submit-status.error { color: var(--red); }
+.submit-status.success { color: var(--green); }
+
+/* ── RESULTS SCREEN ── */
+#screen-results {
+  background: var(--cream);
+  min-height: 100vh;
+  padding: 0;
+}
+
+.results-header {
+  background: var(--navy);
+  color: white;
+  padding: 32px 40px;
+  border-bottom: 3px solid var(--blue);
+}
+.results-header .eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: #7ab0e8; font-family: 'DM Mono', monospace; font-weight: 600;
+  margin-bottom: 8px;
+}
+.results-header h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem; font-weight: 700; color: var(--cream);
+  margin-bottom: 4px;
+}
+.results-header .student-line {
+  font-size: 13px; color: #a0c4e8;
+}
+
+.results-main { max-width: 900px; margin: 0 auto; padding: 36px 24px 60px; }
+
+.score-hero {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 14px;
+  padding: 36px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.score-hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue-bright) 100%);
+}
+.score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 20px rgba(15,42,74,0.3);
+}
+.score-circle .score-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.2rem; font-weight: 700; color: white;
+  line-height: 1;
+}
+.score-circle .score-denom {
+  font-size: 12px; color: #7ab0e8;
+  font-family: 'DM Mono', monospace;
+}
+.achievement-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 10px;
+}
+.ach-beginning { background: var(--red-soft); color: var(--red); }
+.ach-developing { background: var(--orange-soft); color: var(--orange); }
+.ach-proficient { background: var(--green-soft); color: var(--green); }
+.ach-distinguished { background: var(--gold-soft); color: var(--gold); }
+.score-hero p { font-size: 14px; color: var(--ink-soft); }
+
+.results-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-bottom: 24px;
+}
+@media (max-width: 660px) { .results-grid { grid-template-columns: 1fr; } }
+
+.results-card {
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.results-card.full-width { grid-column: 1 / -1; }
+.results-card-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  color: var(--blue); margin-bottom: 14px;
+}
+
+/* Domain breakdown */
+.domain-row {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.domain-row:last-child { margin-bottom: 0; }
+.domain-name { font-size: 13px; font-weight: 500; color: var(--ink); min-width: 120px; }
+.domain-bar-wrap { flex: 1; height: 8px; background: var(--cream-dark); border-radius: 10px; overflow: hidden; }
+.domain-bar-fill { height: 100%; background: var(--blue); border-radius: 10px; transition: width 1s ease; }
+.domain-score-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-soft); min-width: 40px; text-align: right; }
+
+/* AI Feedback */
+.ai-feedback-loading {
+  text-align: center;
+  padding: 32px;
+  color: var(--ink-faint);
+  font-size: 14px;
+}
+.ai-spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--cream-border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.feedback-section { margin-bottom: 20px; }
+.feedback-section:last-child { margin-bottom: 0; }
+.feedback-section-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; font-weight: 600;
+  margin-bottom: 8px;
+}
+.feedback-section-label.strengths { color: var(--green); }
+.feedback-section-label.next-steps { color: var(--orange); }
+.feedback-section-label.overall { color: var(--blue); }
+.feedback-section-label.teacher { color: var(--vocab-flag); }
+.feedback-text {
+  font-size: 14px; line-height: 1.7; color: var(--ink);
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.trait-scores-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 16px;
+}
+.trait-score-box {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.trait-score-box .trait-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--navy);
+}
+.trait-score-box .trait-denom {
+  font-size: 11px; color: var(--ink-faint);
+  font-family: 'DM Mono', monospace;
+}
+.trait-score-box .trait-label {
+  font-size: 11px; color: var(--ink-soft);
+  margin-top: 4px; line-height: 1.3;
+}
+
+/* Vocab flags summary */
+.vocab-flags-list { display: flex; flex-direction: column; gap: 8px; }
+.vocab-flag-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--ink);
+  background: var(--vocab-soft);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.vocab-flag-row .flag-icon { color: var(--vocab-flag); }
+
+.no-flags {
+  font-size: 13.5px; color: var(--ink-faint); font-style: italic;
+  text-align: center; padding: 16px;
+}
+
+/* Submission confirmation */
+.submission-confirm {
+  background: var(--green-soft);
+  border: 1px solid #80c880;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 13px; color: var(--green);
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* Loading overlay */
+.loading-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,42,74,0.7);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.loading-overlay.active { display: flex; }
+.loading-box {
+  background: white;
+  border-radius: 14px;
+  padding: 40px 48px;
+  text-align: center;
+  max-width: 360px;
+  width: 90%;
+}
+.loading-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem; color: var(--navy);
+  margin-bottom: 8px;
+}
+.loading-box p { font-size: 13px; color: var(--ink-soft); }
+.loading-dots {
+  font-size: 24px; color: var(--blue);
+  letter-spacing: 6px;
+  animation: dotPulse 1.4s ease-in-out infinite;
+  display: block; margin: 16px 0;
+}
+@keyframes dotPulse { 0%,80%,100%{opacity:0.3} 40%{opacity:1} }
+
+/* ── Secure testing: lock overlay + toast ── */
+.lock-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,42,74,0.94);
+  z-index: 2000;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.lock-overlay.active { display: flex; }
+.lock-box {
+  background: white;
+  border-radius: 14px;
+  padding: 40px 44px;
+  text-align: center;
+  max-width: 460px; width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.lock-stamp {
+  display: inline-block;
+  border: 3px solid #b3261e;
+  color: #b3261e;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  margin-bottom: 22px;
+}
+.lock-box h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.15rem; color: var(--navy);
+  margin-bottom: 10px;
+}
+.lock-box p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 8px; }
+.lock-box .lock-reassure { font-weight: 600; color: var(--navy); }
+.lock-form { margin-top: 24px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.lock-form input {
+  border: 1.5px solid var(--cream-border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  width: 190px;
+}
+.lock-form input:focus { outline: none; border-color: var(--blue); }
+.lock-form button {
+  background: var(--navy); color: white; border: none;
+  border-radius: 8px; padding: 11px 20px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.lock-err { color: #b3261e; font-size: 12.5px; margin-top: 12px; min-height: 16px; }
+
+.secure-toast {
+  position: fixed; top: 20px; left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: #b3261e; color: white;
+  border-radius: 8px; padding: 11px 20px;
+  font-size: 13px; font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 1500;
+}
+.secure-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.secure-note {
+  font-size: 12px; color: var(--ink-soft);
+  text-align: center; padding: 10px 16px;
+  border-top: 1px solid var(--cream-border);
+}
+
+/* Save banner */
+.save-banner {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--navy);
+  color: white;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 500;
+}
+.save-banner.show { opacity: 1; transform: translateY(0); }
+.save-banner .banner-icon { font-size: 16px; }
+
+/* Scrollback nav */
+.question-nav {
+  position: fixed;
+  bottom: 24px; left: 24px;
+  background: white;
+  border: 1px solid var(--cream-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px; color: var(--ink-soft);
+  box-shadow: var(--shadow);
+  display: none;
+}
+
+/* Utility */
+.mt-24 { margin-top: 24px; }
+.text-center { text-align: center; }
+
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <span class="loading-dots">• • •</span>
+    <h3 id="loadingTitle">Submitting your work...</h3>
+    <p id="loadingMsg">Please wait while we save your responses and generate AI writing feedback.</p>
+  </div>
+</div>
+
+<!-- SAVE BANNER -->
+<div class="save-banner" id="saveBanner">
+  <span class="banner-icon">💾</span>
+  <span id="saveBannerMsg">Progress saved. Resume anytime.</span>
+</div>
+
+<!-- Secure testing: toast + teacher re-admit lock -->
+<div class="secure-toast" id="secureToast">Paste is off during this test</div>
+
+<div class="lock-overlay" id="lockOverlay">
+  <div class="lock-box">
+    <span class="lock-stamp">Locked</span>
+    <h3 id="lockTitle">You left the test</h3>
+    <p id="lockMsg">Your session is paused. Ask your teacher to re-admit you.</p>
+    <p class="lock-reassure">Your work is saved. Nothing has been lost.</p>
+    <div class="lock-form">
+      <input type="text" id="unlockCode" placeholder="Teacher code" autocomplete="off" spellcheck="false">
+      <button type="button" onclick="attemptUnlock()">Re-admit</button>
+    </div>
+    <div class="lock-err" id="lockErr"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 1: REGISTRATION                      -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen active" id="screen-register">
+  <div class="register-card">
+    <div class="register-logo">
+      <div class="register-logo-badge">📖</div>
+      <div class="register-logo-text">
+        <span class="eyebrow">McIntosh County Schools</span>
+        <span class="brand">Lit & Comp II Practice</span>
+      </div>
+    </div>
+    <h2>Before You Begin</h2>
+    <p class="subtitle">This simulation mirrors the Georgia Milestones Literature &amp; Composition II EOC. You will read four sources about the heat rules for outdoor practice, answer 20 questions, and write one argument essay. Enter your information to get started.</p>
+
+    <div class="register-info" style="margin-bottom:22px;border-left:4px solid #b3261e;">
+      <strong>This is a secure test.</strong>
+      Copying and pasting are turned off. If you click away from this page for more than <span id="graceSeconds">25</span> seconds, the test locks and your teacher must re-admit you with a code. Taking your time to think is fine and never locks anything. Your work is saved automatically, so a lockout never costs you your writing.
+    </div>
+
+    <div class="form-group">
+      <label for="studentName">Your Full Name</label>
+      <input type="text" id="studentName" placeholder="First Last" autocomplete="name" />
+    </div>
+    <div class="form-group">
+      <label for="studentBlock">Class Block</label>
+      <select id="studentBlock">
+        <option value="">-- Select your block --</option>
+        <option value="1">Block 1</option>
+        <option value="2">Block 2</option>
+        <option value="3">Block 3</option>
+        <option value="4">Block 4</option>
+      </select>
+    </div>
+
+    <button class="btn-start" onclick="startSim()">Begin Simulation →</button>
+
+    <div class="register-info">
+      <strong>What to expect:</strong>
+      4 sources · 20 questions (26 points) · Extended writing task (8 points) · ~60–75 min · AI writing feedback and trait scores upon submission
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 2: SIMULATION                        -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen" id="screen-sim">
+  <header class="sim-header">
+    <div class="sim-header-top">
+      <div class="sim-header-left">
+        <div>
+          <div class="sim-brand">Lit &amp; Comp II EOC · Georgia Milestones Practice</div>
+          <div class="sim-sub">McIntosh County Schools · 2025–2026 · Form B · Secure test: paste disabled</div>
+        </div>
+        <div class="sim-student-pill" id="simStudentPill">Student</div>
+      </div>
+      <div class="sim-timer-save">
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <button class="btn-save-later" onclick="saveProgress()">💾 Save &amp; Resume Later</button>
+      </div>
+    </div>
+    <div class="sim-progress-bar-wrap">
+      <div class="sim-progress-track"><div class="sim-progress-fill" id="progressFill"></div></div>
+      <div class="sim-progress-label" id="progressLabel">0 / 20 answered</div>
+    </div>
+  </header>
+
+  <div class="sim-main" id="simMain">
+    <!-- Panels injected by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 3: RESULTS                           -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="screen" id="screen-results">
+  <div class="results-header">
+    <div class="eyebrow">Georgia Milestones Practice · Lit &amp; Comp II</div>
+    <h1>Your Simulation Results</h1>
+    <div class="student-line" id="resultsStudentLine">Loading...</div>
+  </div>
+
+  <div class="results-main">
+    <!-- Score hero -->
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="score-num" id="heroScore">--</div>
+        <div class="score-denom" id="heroDenom">/ --</div>
+      </div>
+      <div class="achievement-badge" id="achievementBadge">Loading...</div>
+      <p id="achievementDesc">Calculating your achievement level...</p>
+    </div>
+
+    <div class="results-grid">
+      <!-- Domain breakdown -->
+      <div class="results-card">
+        <div class="results-card-label">Domain Breakdown</div>
+        <div id="domainBreakdown">Loading...</div>
+      </div>
+
+      <!-- Vocabulary flags -->
+      <div class="results-card">
+        <div class="results-card-label">🚩 Vocabulary Flags</div>
+        <div id="vocabFlagsSummary">Loading...</div>
+      </div>
+
+      <!-- Trait scores -->
+      <div class="results-card">
+        <div class="results-card-label">Writing Rubric — Trait Scores</div>
+        <div class="trait-scores-row" id="traitScoresRow">
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait1Score">--</div>
+            <div class="trait-denom">/3</div>
+            <div class="trait-label">Purpose &amp; Organization</div>
+          </div>
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait2Score">--</div>
+            <div class="trait-denom">/3</div>
+            <div class="trait-label">Evidence &amp; Elaboration</div>
+          </div>
+          <div class="trait-score-box">
+            <div class="trait-num" id="trait3Score">--</div>
+            <div class="trait-denom">/2</div>
+            <div class="trait-label">Language &amp; Conventions</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--ink-faint);font-style:italic;">Scores generated by AI based on your extended response.</p>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="results-card">
+        <div class="results-card-label">Quick Stats</div>
+        <div id="quickStats">Loading...</div>
+      </div>
+
+      <!-- AI Feedback full width -->
+      <div class="results-card full-width">
+        <div class="results-card-label">AI Writing Feedback</div>
+        <div id="aiFeedbackArea">
+          <div class="ai-feedback-loading">
+            <div class="ai-spinner"></div>
+            Generating personalized feedback on your extended writing...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="submissionConfirm"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════
+// Cloudflare Worker proxy — routes AI scoring to the Anthropic API and
+// keeps the API key off the client. Shared across simulations.
+const WORKER_URL = 'https://anthropic-proxy.arosenbaum.workers.dev/';
+
+// Google Apps Script web app — logs results to the Sheet.
+// REPLACE with the /exec URL from LitComp2_ELA_AppScript.gs after deploying it.
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxtV9OIAHFzK8waiAW4_8t9W1boCUxE_1au8b2nE_W0_xzq7Wuqy_RyW5GO5aHYa3_i0Q/exec';
+
+// localStorage prefix for save-and-resume. Distinct per simulation so a new
+// form never resumes into a student's saved progress from an older one.
+const SAVE_KEY = 'lc2_heat_support_save_';
+
+// ── SECURE TESTING MODE (ported from the redline writing room) ──
+// Code a teacher types to re-admit a student whose page locked. Change it
+// per class period if you want the codes to differ.
+const TEACHER_UNLOCK_CODE = 'OSPREY25';
+// Seconds a student may be off the page before the test locks. Brief
+// alt-tabs inside this window only produce a warning. This is a tolerance
+// for slips, not an idle timer: sitting and thinking never locks anyone,
+// because only losing page focus starts the clock.
+const AWAY_GRACE_SECONDS = 25;
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let studentName = '';
+let studentBlock = '';
+let timerInterval = null;
+let elapsedSeconds = 0;
+let answers = {};        // questionId -> answer
+let vocabFlags = {};     // questionId -> true/false
+let dragStates = {};     // questionId -> {zone1:[], zone2:[]}
+let writingText = '';
+
+// Integrity state — surfaced to the teacher in the Sheet, never used to
+// change a student's score.
+let integrity = {
+  pasteAttempts: 0,
+  copyAttempts: 0,
+  lockouts: 0,
+  secondsAway: 0,
+  events: []       // { at: 'MM:SS', type: string }
+};
+let scoringFailed = false;  // AI rater could not be reached this run
+let scoringError = '';      // why, verbatim, for the teacher
+let secureActive = false;   // lockdown listeners attached
+let lockedNow = false;      // lock overlay showing
+let awayAt = null;          // timestamp the student left the page
+let simSubmitted = false;   // suppress lockdown after submission
+
+// ═══════════════════════════════════════
+// QUESTION DATA
+// ═══════════════════════════════════════
+const QUESTIONS = [
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 1 — Personal essay / memoir  (Q1–Q5)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p1',
+    type: 'passage',
+    label: 'SOURCE 1 — Personal essay. Read the text below. Answer questions 1–5.',
+    title: 'What the Thermometer Missed',
+    meta: 'Personal essay by Andre Pittman · The Coastal Review, 2025',
+    paragraphs: [
+      'In August of 1998, I weighed 280 pounds and played on the offensive line. I was sixteen. Back then I believed that being thirsty meant you were weak. Our coach kept the water at the far end of the field. You could go get it. But walking over there told everyone something about you.',
+      'A thermometer hung on the equipment shed. That day it read eighty-eight degrees. Coach Petrie pointed at it and laughed. Eighty-eight, he said. My mother keeps her house hotter than this. We laughed too, because he wanted us to. Then we went back out in full pads. The field had been sitting in the sun since six that morning.',
+      'Here is what that thermometer could not tell us. The air that day was already full of water. When air is that wet, sweat has nowhere to go. It just sits on your skin. Sweat only cools you when it evaporates, when it turns to vapor and lifts away. On a wet August day on this coast, sweating is something your body does, not something that works. A boy in a helmet in that air is basically wearing a lid.',
+      'Devon Frazier went down at the forty-yard line. He did not get up. What I remember is not the ambulance. It is how quiet forty teenagers got. A minute earlier we had all been laughing at a number on a shed. Devon came back to school in October. He was fine. He is still fine. He coaches middle school defense two counties over. We were lucky, and luck had nothing to do with what anybody knew.',
+      'I teach chemistry now, three hallways from the gym. My students ask why the practice rules changed. I tell them the truth. The number on the shed was never wrong. It was answering a question nobody had asked. It told us how hot the air was. It did not tell us what that air would do to a body standing in it.',
+      'People in this county are arguing about the new heat rules right now. Some of them think the rules go too far. I understand that. But I also remember a folding table at the end of a field. And I remember what we thought a boy proved by not walking toward it. Rules exist because believing you are fine does not cool you down.',
+    ]
+  },
+
+  {
+    id: 'q1',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'The author mentions the water at the far end of the field twice. He does this mainly to—',
+    dok: 2,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'explain why the team was not allowed to drink water at practice' },
+      { letter: 'B', text: 'prove that his coaches did not care about keeping players safe' },
+      { letter: 'C', text: 'show that ideas about toughness controlled how the players acted' },
+      { letter: 'D', text: 'suggest that he wishes he had spoken up to his coach that day' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q2',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'In paragraph 3, the author says a boy in a helmet is <strong>"basically wearing a lid."</strong> He means that the helmet—',
+    dok: 1,
+    standard: '10.L.V.3',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'kept the hot sun off the player\'s face and neck' },
+      { letter: 'B', text: 'trapped heat the body could no longer let go' },
+      { letter: 'C', text: 'showed everyone which position the player played' },
+      { letter: 'D', text: 'made it harder for the player to breathe easily' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q3',
+    passage: 'p1',
+    type: 'multiselect',
+    stem: 'Select <strong>two</strong> ways the author\'s writing choices shape the feeling of Source 1.',
+    dok: 3,
+    standard: '10.T.SS.2',
+    domain: 'structure',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'Repeating the coach\'s joke shows he still thinks that day was funny' },
+      { letter: 'B', text: 'Calling thirst a weakness shows he now sees that idea as foolish' },
+      { letter: 'C', text: 'Speaking straight to the athletic association makes the essay sound angry' },
+      { letter: 'D', text: 'The short, plain sentences about Devon hold strong feeling back' },
+      { letter: 'E', text: 'The last line turns his own story into a rule about everybody' },
+    ],
+    correct: ['B', 'D', 'E'] // any 2 of these 3 accepted
+  },
+
+  {
+    id: 'q4',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'In paragraph 5, the author writes that the number on the shed <strong>"was answering a question nobody had asked."</strong> This sentence mainly—',
+    dok: 3,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'blames the coaches for lying about the temperature that day' },
+      { letter: 'B', text: 'argues that thermometers do not work well in wet air' },
+      { letter: 'C', text: 'admits that his memory of the afternoon may be wrong' },
+      { letter: 'D', text: 'turns the argument into one about measuring, not toughness' },
+    ],
+    correct: 'D'
+  },
+
+  {
+    id: 'q5',
+    passage: 'p1',
+    type: 'selected',
+    stem: 'Which statement best describes how Source 1 is organized?',
+    dok: 2,
+    standard: '10.T.SS.1',
+    domain: 'structure',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'It starts with one memory and builds to a rule about everyone' },
+      { letter: 'B', text: 'It tells the history of the school\'s heat rules in time order' },
+      { letter: 'C', text: 'It switches between the author\'s memories and quotes from teammates' },
+      { letter: 'D', text: 'It lists reasons from weakest to strongest and ends with advice' },
+    ],
+    correct: 'A'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 2 — Editorial / opinion piece  (Q6–Q10)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p2',
+    type: 'passage',
+    label: 'SOURCE 2 — Editorial. Read the text below. Answer questions 6–10.',
+    title: 'The Heat Rules Are Coaching Our Team Now',
+    meta: 'Editorial · The Tullis County Ledger Editorial Board · September 2025',
+    paragraphs: [
+      'Last Tuesday the Tullis County Ospreys practiced for forty minutes. Then they stopped. There was no lightning. Nobody was hurt. A handheld device on the sideline read 92.4, and a rule written in Atlanta ended practice. The air temperature that afternoon was eighty-eight degrees. Eighty-eight. This county holds a chili cook-off at eighty-eight degrees.',
+      'We are not saying heat is safe. We are asking who measures it, with what, and by whose authority. The device on our sideline follows a standard built for military recruits in training camp. Our players are not recruits. They have lived on this coast their whole lives. They are used to this air in a way no laboratory can copy.',
+      'The cost is real. Our team has already lost more than fourteen hours of practice this season. Coaches say they are two weeks behind. Meanwhile, schools eleven miles up the road get different readings from their own devices. Those teams practice while ours sits. A rule that gives different answers to schools eleven miles apart is not a safety standard. It is a lottery.',
+      'And where does this stop? If a device on the sideline can cancel football, it can cancel band. Then cross country. Then P.E. Then recess. Almost everything that builds discipline in a young person happens outside. We are one bad summer away from raising a generation indoors.',
+      'The question is not whether to protect children. The question is whether that choice should belong to a machine and a number nobody here voted on. We ask the athletic association to give this decision back. It belongs to the people standing on the field. They can see the athletes in front of them.',
+    ]
+  },
+
+  {
+    id: 'q6',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'In paragraph 1, the writers mention a chili cook-off held at eighty-eight degrees. This appeals mainly to the reader\'s—',
+    dok: 2,
+    standard: '10.T.T.3',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'trust, by showing the writers know science well' },
+      { letter: 'B', text: 'feelings, by making the rule seem silly to locals' },
+      { letter: 'C', text: 'logic, by carefully comparing two heat measurements' },
+      { letter: 'D', text: 'sense of time, by saying the season is running out' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q7',
+    passage: 'p2',
+    type: 'multiselect',
+    stem: 'Select <strong>two</strong> weak arguments (logical fallacies) that appear in Source 2.',
+    dok: 3,
+    standard: '10.T.T.3',
+    domain: 'techniques',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'Circular reasoning: saying the rule is needed because the rule exists' },
+      { letter: 'B', text: 'Hasty generalization: assuming local players cannot overheat here' },
+      { letter: 'C', text: 'Appeal to authority: citing a federal ruling as if it ended the debate' },
+      { letter: 'D', text: 'Slippery slope: claiming this rule will soon cancel band and recess' },
+      { letter: 'E', text: 'Hasty conclusion: judging every device from one broken reading' },
+    ],
+    correct: ['B', 'D']
+  },
+
+  {
+    id: 'q8',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'Knowing that Source 2 was written by a local newspaper\'s editorial board helps a reader see that—',
+    dok: 3,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'the athletic association checked this piece before it was printed' },
+      { letter: 'B', text: 'the writers have medical training that supports their heat claims' },
+      { letter: 'C', text: 'the piece argues a side instead of reporting the facts' },
+      { letter: 'D', text: 'the claims match what every coach in the county believes' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q9',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'Which sentence from Source 2 uses <strong>parallel structure</strong> (a repeated pattern) for effect?',
+    dok: 1,
+    standard: '10.L.GC.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: '"Almost everything that builds discipline in a young person happens outside."' },
+      { letter: 'B', text: '"Our team has already lost more than fourteen hours of practice this season."' },
+      { letter: 'C', text: '"We are one bad summer away from raising a generation indoors."' },
+      { letter: 'D', text: '"We are asking who measures it, with what, and by whose authority."' },
+    ],
+    correct: 'D'
+  },
+
+  {
+    id: 'q10',
+    passage: 'p2',
+    type: 'selected',
+    stem: 'In paragraph 2, saying the standard was <strong>"built for military recruits in training camp"</strong> is meant to—',
+    dok: 3,
+    standard: '10.T.C.2',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'weaken the measurement by saying it does not fit these players' },
+      { letter: 'B', text: 'give the scientific history that supports the current cutoff' },
+      { letter: 'C', text: 'admit that the military has studied heat illness more closely' },
+      { letter: 'D', text: 'explain the exact steps used to set up the sideline device' },
+    ],
+    correct: 'A'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 3 — Website article with figure  (Q11–Q14)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p3',
+    type: 'passage',
+    label: 'SOURCE 3 — Website article. Read the text below. Answer questions 11–14.',
+    title: 'Why Two Thermometers Disagree',
+    meta: 'Website article by Dr. Nadia Okonjo-Barrett · Applied Physiology Review · August 2025',
+    paragraphs: [
+      'Every August the same argument breaks out. The thermometer says one thing. The sideline device says another. A practice gets cancelled over the gap between them. That gap is not a mistake. The two tools are answering two different questions.',
+      'A regular thermometer measures one thing: how hot the air is in the shade. Wet bulb globe temperature, or WBGT, measures something else. It measures how hard it is for a human body to get rid of heat. WBGT combines three readings. One is air temperature. One is heat radiating from the sun and the ground. One is humidity, which means how much water is already in the air. Humidity counts the most. That is because your body cools itself mainly by evaporating sweat. When the air is already full of water, sweat stops evaporating. When sweat stops evaporating, cooling mostly stops too.',
+      '[FIGURE 1 — Table. WBGT at an air temperature of 88°F, on synthetic turf in full sun. Humidity 40%: WBGT 82. Humidity 55%: WBGT 86. Humidity 70%: WBGT 89. Humidity 80%: WBGT 92. Humidity 90%: WBGT 95.]',
+      'This is why an 88-degree day on the Georgia coast is not the same event as an 88-degree day in the north Georgia mountains. It also explains something else. Two schools eleven miles apart can record different WBGT numbers on the same day, and both can be right. Surface matters: synthetic turf usually reads three to five degrees hotter than grass. Shade matters. Wind matters. So does how high off the ground the device sits. When two nearby schools get different numbers, the usual reason is where the device is placed, not a broken device.',
+      'Some people argue that local athletes are simply used to the heat and do not need the rule. Scientists call getting used to heat acclimatization. That argument is half right. Athletes who train in heat for ten to fourteen days really do adapt. They start sweating sooner. They sweat more. They lose less salt. But adapting does not change the physics. An athlete in fully wet air still cannot evaporate sweat well. Adapting buys margin. It does not buy protection. And the athletes at highest risk are often the biggest, best-conditioned players on the team.',
+      'None of this decides the policy question, which is genuinely hard. People can disagree about where the cutoff should sit. They can disagree about who is allowed to change a practice. They can disagree about how much practice time a margin of safety is worth. What the science does settle is smaller. Air temperature by itself does not measure heat stress. An argument held in air temperature is an argument held in the wrong units.',
+    ]
+  },
+
+  {
+    id: 'q11',
+    passage: 'p3',
+    type: 'selected',
+    stem: 'How does the author organize the middle of Source 3?',
+    dok: 2,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'By telling the story of the heat rules from the start to today' },
+      { letter: 'B', text: 'By comparing three different schools on the same August day' },
+      { letter: 'C', text: 'By explaining what each tool measures, then answering objections' },
+      { letter: 'D', text: 'By giving her recommendation first and the science afterward' },
+    ],
+    correct: 'C'
+  },
+
+  {
+    id: 'q12',
+    passage: ['p2', 'p3'],
+    type: 'multiselect',
+    stem: 'Source 2 gives an air temperature of 88 degrees and a device reading of 92.4 on the same day. Select <strong>two</strong> statements that match what Source 3 says about those two numbers.',
+    dok: 3,
+    standard: '10.T.RA.2',
+    domain: 'research',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'The 92.4 reading is too high because that device was broken' },
+      { letter: 'B', text: 'Both are correct; one measures air, one measures heat stress' },
+      { letter: 'C', text: 'Humidity, sun, and playing surface explain most of the gap' },
+      { letter: 'D', text: 'The 88-degree reading is the more useful one on a wet coast' },
+      { letter: 'E', text: 'Arguing about the rule using air temperature uses the wrong units' },
+    ],
+    correct: ['B', 'C', 'E'] // any 2 of these 3 accepted
+  },
+
+  {
+    id: 'q13',
+    passage: ['p2', 'p3'],
+    type: 'selected',
+    stem: 'Sources 2 and 3 disagree most about—',
+    dok: 3,
+    standard: '10.T.T.2',
+    domain: 'techniques',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'whether heat can ever be dangerous to high school athletes' },
+      { letter: 'B', text: 'which measurement should decide how hot a field really is' },
+      { letter: 'C', text: 'how many hours of practice the team has lost this season' },
+      { letter: 'D', text: 'whether athletes can get used to working in humid weather' },
+    ],
+    correct: 'B'
+  },
+
+  {
+    id: 'q14',
+    passage: 'p3',
+    type: 'selected',
+    stem: 'Based on the surrounding sentences, <strong>"acclimatization"</strong> in paragraph 5 means the way the body—',
+    dok: 2,
+    standard: '10.L.V.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'stops being able to control its own inside temperature' },
+      { letter: 'B', text: 'heals from a heat illness over several weeks of rest' },
+      { letter: 'C', text: 'makes extra salt to replace what sweating takes away' },
+      { letter: 'D', text: 'slowly gets used to working in hot weather over time' },
+    ],
+    correct: 'D'
+  },
+
+  // ── Cross-source research process item (Q15)
+  {
+    id: 'q15',
+    passage: ['p1', 'p2', 'p3', 'p4'],
+    type: 'dragdrop',
+    ordered: true,
+    stem: 'A student is getting ready to write the argument essay using all four sources. Drag the steps into the <strong>Correct Sequence</strong> zone, in the order the writer should do them.',
+    dok: 3,
+    standard: '10.T.RA.1',
+    domain: 'research',
+    points: 2,
+    zone1Label: 'CORRECT SEQUENCE (drag in order, first to last)',
+    zone2Label: 'STEP BANK',
+    chips: [
+      { id: 'r1', text: 'Decide exactly what question the sources are arguing about' },
+      { id: 'r2', text: 'Find where the sources agree and where their numbers differ' },
+      { id: 'r3', text: 'Work out what each number actually measures before comparing' },
+      { id: 'r4', text: 'Write a claim that the strongest evidence can support' },
+      { id: 'r5', text: 'Pick quotations and write down which source each came from' },
+    ],
+    correctZone1: ['r1', 'r2', 'r3', 'r4', 'r5'],
+    correctZone2: []
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // SOURCE 4 — Audio/video interview transcript  (Q16–Q18)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'p4',
+    type: 'passage',
+    label: 'SOURCE 4 — Transcript of a radio segment. Read the text below. Answer questions 16–18.',
+    title: 'Coastal Edition: Who Decides When It Is Too Hot?',
+    meta: 'Transcript of a two-minute radio segment · WTLS Public Radio · September 2025',
+    paragraphs: [
+      'BELL (host): Dr. Adeyemi, the Ledger called this rule a lottery. Two schools eleven miles apart get different numbers on the same day. Is that fair?',
+      'ADEYEMI (sports medicine doctor): It is a fair thing to notice. But it is the wrong conclusion. Two schools should get different numbers if one practices on turf in full sun and the other has grass and a line of trees. The device measures that field. It does not measure the whole county. What I would want to know is whether both devices are set at the same height, and away from buildings. That is a training problem. You can fix it in an afternoon.',
+      'BELL: Ms. Ward, you are the one who has to end practice.',
+      'WARD (athletic director, Tullis County High School): I am. And I will tell you the part that did not make the editorial. I do not lose sleep over the days we stop. I lose sleep over the days we are sitting at 91.8 and I let them keep going. The rule is doing something for me that I am not sure I could do on my own. Not with three hundred people watching and a game on Friday.',
+      'BELL: Doctor, is there a number where you would say the rule is too strict?',
+      'ADEYEMI: I would answer that a little differently than you asked it. Where the cutoff goes is a policy choice, and I do not make policy. What I can tell you is where the risk climbs. It climbs fast above ninety, faster than most people expect. Below that, I would rather argue about changing practice than cancelling it. Shorter sessions. Helmets off. More water breaks. Most of the value is in the changes, not the shutdown.',
+      'WARD: That is the part I wish we argued about. Everybody fights about cancelling. Nobody wants to talk about the water breaks.',
+      'BELL: Trina Ward and Dr. Samuel Adeyemi, thank you both.',
+    ]
+  },
+
+  {
+    id: 'q16',
+    passage: 'p4',
+    type: 'selected',
+    stem: 'The interview in Source 4 gives a researcher something the other three sources cannot, because it—',
+    dok: 2,
+    standard: '10.T.C.1',
+    domain: 'context',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'lets the doctor answer the editorial\'s complaint in his own words' },
+      { letter: 'B', text: 'removes the bias that written arguments always bring to a debate' },
+      { letter: 'C', text: 'gives more exact numbers than any written source could give' },
+      { letter: 'D', text: 'records what students think, which the other sources leave out' },
+    ],
+    correct: 'A'
+  },
+
+  {
+    id: 'q17',
+    passage: 'p4',
+    type: 'multiselect',
+    stem: 'Dr. Adeyemi will not name a number where the rule becomes too strict. Select <strong>two</strong> reasons this makes him <em>more</em> believable, not less.',
+    dok: 3,
+    standard: '10.T.RA.2',
+    domain: 'research',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'He refuses to talk about heat and athlete safety at all' },
+      { letter: 'B', text: 'He lets the athletic director decide the science for him' },
+      { letter: 'C', text: 'He separates what science can answer from what policy must' },
+      { letter: 'D', text: 'He still says where the risk climbs, which science can answer' },
+      { letter: 'E', text: 'He counts the schools using the device to back up his claim' },
+    ],
+    correct: ['C', 'D']
+  },
+
+  {
+    id: 'q18',
+    passage: 'p4',
+    type: 'selected',
+    stem: 'Ward says the rule <strong>"is doing something for me that I am not sure I could do on my own. Not with three hundred people watching and a game on Friday."</strong> This is best described as—',
+    dok: 3,
+    standard: '10.L.V.1',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'a complaint that the community pushes her to risk player safety' },
+      { letter: 'B', text: 'an admission that outside pressure could bend her own judgment' },
+      { letter: 'C', text: 'a claim that the athletic association has taken away her power' },
+      { letter: 'D', text: 'an admission that she was never trained to judge heat danger' },
+    ],
+    correct: 'B'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // CROSS-SOURCE SYNTHESIS & CONSTRUCTING TEXTS  (Q19–Q20)
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'q19',
+    passage: ['p2', 'p3', 'p4'],
+    type: 'multiselect',
+    stem: 'A student writes: <em>"The Ledger is just wrong about the eighty-eight degrees."</em> Select <strong>two</strong> rewrites that the four sources actually support.',
+    dok: 4,
+    standard: '10.T.T.2 / 10.T.RA.2',
+    domain: 'techniques',
+    points: 2,
+    selectCount: 2,
+    options: [
+      { letter: 'A', text: 'The Ledger made up the 88-degree number to make the rule look silly' },
+      { letter: 'B', text: 'The Ledger\'s number is proven false by every other source here' },
+      { letter: 'C', text: 'The Ledger\'s number is correct, but it does not measure heat stress' },
+      { letter: 'D', text: 'The Ledger gives a real air temperature to argue a science point' },
+      { letter: 'E', text: 'The Ledger should have printed the reading from a nearby county' },
+    ],
+    correct: ['C', 'D']
+  },
+
+  {
+    id: 'q20',
+    passage: ['p1', 'p3'],
+    type: 'selected',
+    stem: 'A student writes: <em>"The air was 88 degrees. The WBGT was 92.4. The practice was cancelled."</em> Which rewrite best combines these ideas and shows how they connect?',
+    dok: 3,
+    standard: '10.L.GC.2',
+    domain: 'language',
+    points: 1,
+    options: [
+      { letter: 'A', text: 'The air was only 88 degrees, and the WBGT was 92.4, and so the whole practice was cancelled that day.' },
+      { letter: 'B', text: 'The air, which was 88 degrees, was different from the WBGT, and the practice was cancelled.' },
+      { letter: 'C', text: 'Although the air felt mild at 88 degrees, the WBGT of 92.4 showed a heat load that stopped practice.' },
+      { letter: 'D', text: 'At 88 degrees the air seemed mild; the WBGT was 92.4; the practice was cancelled that afternoon.' },
+    ],
+    correct: 'C'
+  },
+
+  // ═══════════════════════════════════════════════════════════
+  // EXTENDED WRITING TASK — 8 points, AI-scored
+  // ═══════════════════════════════════════════════════════════
+  {
+    id: 'writing',
+    type: 'writing',
+    dok: 4,
+    standard: '10.T.RA.1 / 10.T.SS.1 / 10.T.T.3 / 10.L.GC.2',
+    domain: 'writing',
+    points: 8,
+    scenario: 'In class you are studying how communities make decisions when science and local opinion pull in different directions. Your class has read four sources about the state athletic association\'s heat rules. Those rules use a measurement called wet bulb globe temperature to decide when outdoor practice must be shortened or stopped. The association is asking the public for comments. You develop this research question:',
+    researchQuestion: 'Should the state athletic association keep its current heat rules for outdoor practice?',
+    taskIntro: 'Think about what you learned from the four source texts above (Source 1, Source 2, Source 3, and Source 4). Now write an original argument in your own words that answers the research question for the purpose and audience shown below.',
+    purpose: 'to argue whether the association should keep, change, or replace its heat rules, using evidence from the sources',
+    audience: 'the athletic association\'s rules review committee and families in your school district',
+    checklist: [
+      'I clearly stated a claim that answers the research question.',
+      'I gave at least two reasons that support my claim.',
+      'I used evidence from at least three of the four sources.',
+      'I named the source each time I quoted or used its information.',
+      'I explained why 88 degrees and 92.4 do not actually disagree.',
+      'I named the strongest argument against me and answered it.',
+      'I used transition words to connect my ideas and paragraphs.',
+      'I wrote a conclusion that restates my claim using the evidence.',
+      'I checked my sentences, grammar, and punctuation.',
+    ]
+  }
+];
+// Domain display names
+const DOMAIN_LABELS = {
+  techniques: 'Techniques (10.T.T)',
+  structure: 'Structure & Style (10.T.SS)',
+  context: 'Context (10.T.C)',
+  research: 'Research & Analysis (10.T.RA)',
+  language: 'Language (10.L)',
+  writing: 'Extended Writing Task'
+};
+
+// Domain max points for the selected-response / technology-enhanced section.
+// Computed from QUESTIONS so these can never drift from the item bank.
+// Periods & Movements (10.T.PM) is intentionally absent: the blueprint marks
+// it N/A for assessment, and this form uses an all-informational source set.
+const DOMAIN_MAX = QUESTIONS.reduce((acc, q) => {
+  if (q.type === 'passage' || q.type === 'writing') return acc;
+  acc[q.domain] = (acc[q.domain] || 0) + (q.points || 0);
+  return acc;
+}, {});
+
+// ═══════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════
+function startTimer() {
+  timerInterval = setInterval(() => {
+    elapsedSeconds++;
+    const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+    const s = String(elapsedSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = m + ':' + s;
+  }, 1000);
+}
+
+// ═══════════════════════════════════════
+// REGISTRATION
+// ═══════════════════════════════════════
+function startSim() {
+  const nameEl = document.getElementById('studentName');
+  const blockEl = document.getElementById('studentBlock');
+  studentName = nameEl.value.trim();
+  studentBlock = blockEl.value;
+
+  if (!studentName) { alert('Please enter your name before starting.'); nameEl.focus(); return; }
+  if (!studentBlock) { alert('Please select your class block.'); blockEl.focus(); return; }
+
+  // Check for saved progress
+  const saved = localStorage.getItem(SAVE_KEY + studentName);
+  if (saved) {
+    try {
+      const state = JSON.parse(saved);
+      if (confirm('Found saved progress from a previous session. Resume where you left off?')) {
+        answers = state.answers || {};
+        vocabFlags = state.vocabFlags || {};
+        dragStates = state.dragStates || {};
+        elapsedSeconds = state.elapsed || 0;
+        // Restore the essay draft too, so a student who was locked out or
+        // came back the next period does not lose their writing.
+        writingText = state.writingText || '';
+        if (state.integrity) integrity = state.integrity;
+      }
+    } catch(e) {}
+  }
+
+  document.getElementById('simStudentPill').textContent = studentName + ' · Block ' + studentBlock;
+  showScreen('screen-sim');
+  renderSimulation();
+  startTimer();
+  enableSecureMode();
+}
+
+// Keep the student-facing notice in step with the constant above, so the
+// number they read can never drift from the number enforced.
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('graceSeconds');
+  if (el) el.textContent = AWAY_GRACE_SECONDS;
+});
+
+// ═══════════════════════════════════════
+// SECURE TESTING MODE
+// Ported from the redline writing room: copy/paste is disabled, and
+// leaving the page locks the test until a teacher re-admits the student.
+// Every event is recorded for the teacher. None of it changes the score.
+// ═══════════════════════════════════════
+function stamp() {
+  const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+  const s = String(elapsedSeconds % 60).padStart(2, '0');
+  return m + ':' + s;
+}
+
+function logIntegrity(type) {
+  integrity.events.push({ at: stamp(), type });
+  if (integrity.events.length > 300) integrity.events.shift();
+}
+
+function secureToast(msg) {
+  const t = document.getElementById('secureToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._hideTimer);
+  t._hideTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function enableSecureMode() {
+  if (secureActive) return;
+  secureActive = true;
+
+  const blockPaste = e => {
+    if (lockedNow || simSubmitted) return;
+    e.preventDefault();
+    integrity.pasteAttempts++;
+    logIntegrity('paste_attempt');
+    secureToast('Paste is off during this test');
+  };
+  const blockCopy = e => {
+    if (lockedNow || simSubmitted) return;
+    e.preventDefault();
+    integrity.copyAttempts++;
+    logIntegrity('copy_attempt');
+    secureToast('Copying is off during this test');
+  };
+
+  // Moving a chip inside a drag-and-drop item is legitimate work, not a paste.
+  // The drop blocker has to let those through, or every chip a student places
+  // fires the red warning and adds a false paste attempt to their record.
+  const isInternalDrag = () => draggingChip !== null;
+
+  document.addEventListener('paste', blockPaste, true);
+  document.addEventListener('drop', e => { if (!isInternalDrag()) blockPaste(e); }, true);
+  ['copy', 'cut'].forEach(evt => document.addEventListener(evt, blockCopy, true));
+
+  // dragend fires on every drag, including one released outside a drop zone,
+  // so the guard above can never be left stuck open.
+  document.addEventListener('dragend', () => { draggingChip = null; draggingQId = null; });
+
+  document.addEventListener('beforeinput', e => {
+    if (lockedNow || simSubmitted) return;
+    if (e.inputType === 'insertFromPaste') blockPaste(e);
+    else if (e.inputType === 'insertFromDrop' && !isInternalDrag()) blockPaste(e);
+  }, true);
+
+  document.addEventListener('contextmenu', e => {
+    if (!simSubmitted) e.preventDefault();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (lockedNow || simSubmitted) return;
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (['v', 'c', 'x'].includes(k)) {
+      e.preventDefault();
+      if (k === 'v') { integrity.pasteAttempts++; logIntegrity('paste_attempt'); secureToast('Paste is off during this test'); }
+      else { integrity.copyAttempts++; logIntegrity('copy_attempt'); secureToast('Copying is off during this test'); }
+    }
+  }, true);
+
+  // Leaving the page pauses the test. A brief slip inside the grace window
+  // only warns; anything longer locks and needs a teacher code.
+  const away = () => {
+    if (lockedNow || simSubmitted) return;
+    awayAt = Date.now();
+    logIntegrity('left_page');
+  };
+  const back = () => {
+    if (lockedNow || simSubmitted || !awayAt) return;
+    const goneMs = Date.now() - awayAt;
+    awayAt = null;
+    integrity.secondsAway += Math.round(goneMs / 1000);
+    if (goneMs > AWAY_GRACE_SECONDS * 1000) {
+      integrity.lockouts++;
+      logIntegrity('lockout');
+      saveProgressSilently();
+      lockScreen(
+        'You left the test',
+        'Your session is paused because this page lost focus for more than ' +
+        AWAY_GRACE_SECONDS + ' seconds. Ask your teacher to re-admit you.'
+      );
+    } else {
+      logIntegrity('returned_in_grace');
+      secureToast('Stay on this page');
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => { document.hidden ? away() : back(); });
+  window.addEventListener('blur', away);
+  window.addEventListener('focus', back);
+
+  document.getElementById('unlockCode').addEventListener('keydown', e => {
+    if (e.key === 'Enter') attemptUnlock();
+  });
+}
+
+function lockScreen(title, msg) {
+  lockedNow = true;
+  document.getElementById('lockTitle').textContent = title;
+  document.getElementById('lockMsg').textContent = msg;
+  document.getElementById('lockErr').textContent = '';
+  document.getElementById('unlockCode').value = '';
+  document.getElementById('lockOverlay').classList.add('active');
+}
+
+function attemptUnlock() {
+  const entered = document.getElementById('unlockCode').value.trim().toUpperCase();
+  if (entered === TEACHER_UNLOCK_CODE.toUpperCase()) {
+    logIntegrity('readmitted_by_teacher');
+    lockedNow = false;
+    awayAt = null;
+    document.getElementById('lockOverlay').classList.remove('active');
+    secureToast('Re-admitted — keep working');
+  } else {
+    logIntegrity('failed_unlock_attempt');
+    document.getElementById('lockErr').textContent = 'That code is not correct. Ask your teacher.';
+  }
+}
+
+// Save without showing the student-facing banner (used during a lockout).
+function saveProgressSilently() {
+  try {
+    writingText = document.getElementById('writingTextarea')?.value || writingText;
+    localStorage.setItem(SAVE_KEY + studentName, JSON.stringify({
+      studentName, studentBlock, answers, vocabFlags, dragStates,
+      elapsed: elapsedSeconds, writingText, integrity,
+      savedAt: new Date().toISOString()
+    }));
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════
+// SCREEN MANAGEMENT
+// ═══════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════
+// RENDER SIMULATION — ONE QUESTION AT A TIME
+// ═══════════════════════════════════════
+
+// Build list of "steps": each step is either a question index or 'writing'
+let simSteps = [];      // array of question ids in order
+let currentStep = 0;    // index into simSteps
+
+function buildSteps() {
+  simSteps = [];
+  QUESTIONS.forEach(q => {
+    if (q.type === 'passage') return;
+    simSteps.push(q.id);
+  });
+}
+
+// Map passage id to the questions that use it
+function getPassageForQuestion(qId) {
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!q || !q.passage) return null;
+  return QUESTIONS.find(p => p.id === q.passage);
+}
+
+// Resolve the passage(s) for a question. `passage` may be a single id or an
+// array of ids, so a cross-source item can show every source it draws on.
+// A paired sibling passage is still included by convention: 'pX' may have a
+// sibling 'pXb'.
+function getPassagesForQuestion(qId) {
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!q || !q.passage) return [];
+  const ids = Array.isArray(q.passage) ? q.passage : [q.passage];
+  const out = [];
+  ids.forEach(id => {
+    const p = QUESTIONS.find(p => p.id === id);
+    if (!p) return;
+    out.push(p);
+    const sibling = QUESTIONS.find(x => x.id === id + 'b');
+    if (sibling) out.push(sibling);
+  });
+  return out;
+}
+
+function renderSimulation() {
+  buildSteps();
+  renderStep(currentStep);
+  updateProgress();
+}
+
+function renderStep(stepIdx) {
+  currentStep = stepIdx;
+  const qId = simSteps[stepIdx];
+  const q = QUESTIONS.find(q => q.id === qId);
+  const main = document.getElementById('simMain');
+
+  if (q.type === 'writing') {
+    // Two-panel layout with source texts on the left
+    main.className = 'sim-main';
+    main.innerHTML = '';
+
+    // Left: both source texts
+    const leftPanel = document.createElement('div');
+    leftPanel.className = 'passage-panel';
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = 'SOURCE PACKET — Sources 1–4';
+    leftPanel.appendChild(labelDiv);
+    QUESTIONS.filter(x => x.type === 'passage')
+      .forEach(p => leftPanel.appendChild(makePassageBlock(p)));
+
+    // Right: writing task + nav
+    const rightPanel = document.createElement('div');
+    rightPanel.className = 'question-panel';
+    const inner = document.createElement('div');
+    inner.className = 'question-panel-inner';
+    inner.appendChild(makeWritingTask(q));
+    rightPanel.appendChild(inner);
+    rightPanel.appendChild(makeWritingNav(stepIdx));
+
+    main.appendChild(leftPanel);
+    main.appendChild(rightPanel);
+    leftPanel.scrollTop = 0;
+    rightPanel.scrollTop = 0;
+    updateProgress();
+    return;
+  }
+
+  // Two-panel layout
+  main.className = 'sim-main';
+  main.innerHTML = '';
+
+  // Left: passage panel
+  const leftPanel = document.createElement('div');
+  leftPanel.className = 'passage-panel';
+
+  const passages = getPassagesForQuestion(qId);
+  if (passages.length > 0) {
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = passages.length > 1 ? 'SOURCE TEXTS' : 'SOURCE';
+    leftPanel.appendChild(labelDiv);
+    passages.forEach(p => leftPanel.appendChild(makePassageBlock(p)));
+  } else {
+    // No passage — standalone question
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'passage-panel-label';
+    labelDiv.textContent = 'CONSTRUCTING TEXTS';
+    leftPanel.appendChild(labelDiv);
+    const placeholder = document.createElement('div');
+    placeholder.style.cssText = 'color:var(--ink-faint);font-size:13.5px;font-style:italic;padding:20px 0;line-height:1.7;';
+    placeholder.textContent = 'This question does not reference a specific source. Use your knowledge of 10th-grade ELA standards to answer.';
+    leftPanel.appendChild(placeholder);
+  }
+
+  // Right: question panel
+  const rightPanel = document.createElement('div');
+  rightPanel.className = 'question-panel';
+
+  const inner = document.createElement('div');
+  inner.className = 'question-panel-inner';
+  const qNum = stepIdx + 1;
+  inner.appendChild(makeQuestionCard(q, qNum));
+  rightPanel.appendChild(inner);
+
+  // Nav bar
+  rightPanel.appendChild(makeQuestionNav(stepIdx));
+
+  main.appendChild(leftPanel);
+  main.appendChild(rightPanel);
+
+  // Scroll both panels to top
+  leftPanel.scrollTop = 0;
+  rightPanel.scrollTop = 0;
+
+  updateProgress();
+}
+
+function makeQuestionNav(stepIdx) {
+  const total = simSteps.length;
+  const isLast = stepIdx === total - 1;
+  const bar = document.createElement('div');
+  bar.className = 'qnav-bar';
+
+  // Prev button
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'qnav-btn';
+  prevBtn.innerHTML = '← Previous';
+  prevBtn.disabled = stepIdx === 0;
+  prevBtn.onclick = () => renderStep(stepIdx - 1);
+
+  // Dots
+  const dots = document.createElement('div');
+  dots.className = 'qnav-dots';
+  simSteps.forEach((id, i) => {
+    const q = QUESTIONS.find(q => q.id === id);
+    const dot = document.createElement('div');
+    dot.className = 'qnav-dot';
+    if (q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === stepIdx) dot.classList.add('current');
+    if (answers[id] !== undefined && (Array.isArray(answers[id]) ? answers[id].length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+    dot.title = q.type === 'writing' ? 'Extended Writing' : `Question ${i + 1}`;
+    dot.onclick = () => renderStep(i);
+    dots.appendChild(dot);
+  });
+
+  // Next / Submit button
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'qnav-btn primary';
+  if (isLast) {
+    nextBtn.innerHTML = 'Submit Simulation →';
+    nextBtn.onclick = () => submitSimulation();
+  } else {
+    nextBtn.innerHTML = 'Next →';
+    nextBtn.onclick = () => renderStep(stepIdx + 1);
+  }
+
+  bar.appendChild(prevBtn);
+  bar.appendChild(dots);
+  bar.appendChild(nextBtn);
+  return bar;
+}
+
+function makeWritingNav(stepIdx) {
+  const bar = document.createElement('div');
+  bar.className = 'qnav-bar';
+  bar.style.maxWidth = '1100px';
+  bar.style.margin = '0 auto';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'qnav-btn';
+  prevBtn.innerHTML = '← Back to Questions';
+  prevBtn.onclick = () => renderStep(stepIdx - 1);
+
+  const dots = document.createElement('div');
+  dots.className = 'qnav-dots';
+  simSteps.forEach((id, i) => {
+    const q = QUESTIONS.find(q => q.id === id);
+    const dot = document.createElement('div');
+    dot.className = 'qnav-dot';
+    if (q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === stepIdx) dot.classList.add('current');
+    if (answers[id] !== undefined && (Array.isArray(answers[id]) ? answers[id].length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+    dot.onclick = () => renderStep(i);
+    dots.appendChild(dot);
+  });
+
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'qnav-btn primary';
+  submitBtn.id = 'submitBtn';
+  submitBtn.innerHTML = 'Submit Simulation →';
+  submitBtn.onclick = () => submitSimulation();
+
+  bar.appendChild(prevBtn);
+  bar.appendChild(dots);
+  bar.appendChild(submitBtn);
+  return bar;
+}
+
+function makePassageBlock(item) {
+  const block = document.createElement('div');
+  block.id = 'passage-' + item.id;
+  block.style.marginBottom = '24px';
+
+  let labelHtml = item.label ? `<div class="passage-label">${item.label}</div>` : '';
+  let paragraphsHtml = item.paragraphs.map((p, i) =>
+    `<div class="para-wrap"><span class="para-num">${i + 1}</span><div class="para-text">${p.replace(/\n/g, '<br>')}</div></div>`
+  ).join('');
+
+  block.innerHTML = `
+    ${labelHtml}
+    <div class="passage-title">${item.title}</div>
+    <div class="passage-meta">${item.meta || ''}</div>
+    <div class="passage-body">${paragraphsHtml}</div>
+  `;
+  return block;
+}
+
+function makeQuestionCard(item, qNum) {
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.id = 'card-' + item.id;
+
+  const isAnswered = answers[item.id] !== undefined && (Array.isArray(answers[item.id]) ? answers[item.id].length > 0 : true);
+  const isFlagged = vocabFlags[item.id] === true;
+  if (isAnswered) card.classList.add('answered');
+  if (isFlagged) card.classList.add('vocab-flagged');
+
+  let typeBadge = '';
+  if (item.type === 'selected') typeBadge = 'Selected Response';
+  else if (item.type === 'multiselect') typeBadge = 'Multi-Select';
+  else if (item.type === 'dragdrop') typeBadge = 'Drag & Drop';
+
+  let statusBadges = '';
+  if (isAnswered) statusBadges += `<span class="q-badge q-badge-answered">✓ Answered</span>`;
+  if (isFlagged) statusBadges += `<span class="q-badge q-badge-vocab">🚩 Vocab Flag</span>`;
+
+  let bodyHtml = '';
+  if (item.type === 'selected') bodyHtml = makeSelectedResponseBody(item);
+  else if (item.type === 'multiselect') bodyHtml = makeMultiSelectBody(item);
+  else if (item.type === 'dragdrop') bodyHtml = makeDragDropBody(item, qNum);
+
+  card.innerHTML = `
+    <div class="question-header">
+      <div class="question-meta">
+        <span class="q-num">Question ${qNum}</span>
+        <span class="q-badge q-badge-type">${typeBadge}</span>
+        <span class="q-badge q-badge-dok">DOK ${item.dok}</span>
+        <span class="q-badge q-badge-standard">${item.standard}</span>
+        ${statusBadges}
+      </div>
+      <button class="vocab-btn ${isFlagged ? 'active' : ''}" id="vocabBtn-${item.id}" onclick="toggleVocabFlag('${item.id}')">
+        <span class="flag-icon">🚩</span> ${isFlagged ? 'Flagged' : 'Flag Vocab'}
+      </button>
+    </div>
+    <div class="question-body">
+      <div class="question-stem">${item.stem}</div>
+      ${bodyHtml}
+    </div>
+  `;
+  return card;
+}
+
+function makeSelectedResponseBody(item) {
+  return `<div class="options-list" id="opts-${item.id}">` +
+    item.options.map(opt => {
+      const sel = answers[item.id] === opt.letter ? ' selected' : '';
+      return `<div class="option-item${sel}" onclick="selectOption('${item.id}','${opt.letter}',this.closest('.options-list'))">
+        <div class="option-letter">${opt.letter}</div>
+        <div class="option-text">${opt.text}</div>
+      </div>`;
+    }).join('') +
+  '</div>';
+}
+
+function makeMultiSelectBody(item) {
+  const saved = answers[item.id] || [];
+  return `<div class="multi-select-hint">Select ${item.selectCount} answers.</div>
+  <div class="options-list" id="opts-${item.id}">` +
+    item.options.map(opt => {
+      const sel = saved.includes(opt.letter) ? ' selected' : '';
+      return `<div class="option-item multi-option${sel}" onclick="toggleMultiOption('${item.id}','${opt.letter}',${item.selectCount},this.closest('.options-list'))">
+        <div class="option-letter">${opt.letter}</div>
+        <div class="option-text">${opt.text}</div>
+      </div>`;
+    }).join('') +
+  '</div>';
+}
+
+function makeDragDropBody(item, qNum) {
+  if (!dragStates[item.id]) {
+    dragStates[item.id] = { zone1: [], zone2: item.chips.map(c => c.id) };
+  }
+  const state = dragStates[item.id];
+  const chipsMap = {};
+  item.chips.forEach(c => { chipsMap[c.id] = c.text; });
+
+  const renderChip = (chipId) =>
+    `<div class="drag-chip placed" draggable="true" id="chip-${item.id}-${chipId}"
+      ondragstart="onDragStart(event,'${item.id}','${chipId}')"
+      ontouchstart="onTouchStart(event,'${item.id}','${chipId}')"
+      >${chipsMap[chipId]}</div>`;
+
+  const zone1Chips = state.zone1.map(renderChip).join('') || `<span class="drag-empty-hint">Drop here</span>`;
+  const zone2Chips = state.zone2.map(renderChip).join('') || `<span class="drag-empty-hint">All placed</span>`;
+
+  return `<div class="drag-instructions">Drag each item to the correct category. Touch users: tap to select, then tap the target zone.</div>
+  <div class="drag-zone-wrap">
+    <div>
+      <div class="drag-zone-label">${item.zone1Label}</div>
+      <div class="drag-zone" id="zone1-${item.id}"
+        ondragover="event.preventDefault()"
+        ondrop="onDrop(event,'${item.id}','zone1')"
+        onclick="onZoneTap('${item.id}','zone1')"
+        >${zone1Chips}</div>
+    </div>
+    <div>
+      <div class="drag-zone-label">${item.zone2Label}</div>
+      <div class="drag-zone" id="zone2-${item.id}"
+        ondragover="event.preventDefault()"
+        ondrop="onDrop(event,'${item.id}','zone2')"
+        onclick="onZoneTap('${item.id}','zone2')"
+        >${zone2Chips}</div>
+    </div>
+  </div>`;
+}
+
+function makeWritingTask(item) {
+  const wrapper = document.createElement('div');
+  wrapper.id = 'writing-section';
+
+  const checklistItems = item.checklist.map((c, i) =>
+    `<label class="checklist-item" id="cl-${i}">
+      <input type="checkbox" onchange="toggleChecklist(${i})"> ${c}
+    </label>`
+  ).join('');
+
+  wrapper.innerHTML = `
+    <div class="writing-section-intro">
+      <h3>Extended Writing Task · 8 Points</h3>
+      <p>You have reviewed both source texts. Now construct an original argumentative essay. Use the Writer's Checklist before submitting.</p>
+    </div>
+    <div class="writing-scenario-block">
+      <div class="scenario-label">Scenario</div>
+      <p>${item.scenario}</p>
+      <p class="research-q">${item.researchQuestion}</p>
+      <p>You have reviewed two sources on the impact of stadiums on the economy. Be sure to provide reasons for your claim, support these reasons with evidence from the sources, and include rhetorical devices and/or appeals to make the argument more compelling. Refer to the Writer's Checklist as you type and edit your text.</p>
+    </div>
+    <div class="writing-task-box">
+      <div class="task-label">Writing Task</div>
+      <h3>${item.researchQuestion}</h3>
+      <p>${item.taskIntro}</p>
+      <div class="task-purpose">
+        <p><strong>Purpose:</strong> ${item.purpose}</p>
+        <p><strong>Audience:</strong> ${item.audience}</p>
+      </div>
+    </div>
+    <div class="writing-checklist">
+      <h4>Writer's Checklist</h4>
+      <div class="checklist-items">${checklistItems}</div>
+    </div>
+    <div class="writing-editor">
+      <div class="editor-toolbar">
+        <button class="editor-toolbar-btn" onclick="document.execCommand('undo')">↩ Undo</button>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('redo')">↪ Redo</button>
+        <div class="editor-toolbar-sep"></div>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('bold')"><strong>B</strong></button>
+        <button class="editor-toolbar-btn" onclick="document.execCommand('italic')"><em>I</em></button>
+      </div>
+      <textarea class="writing-textarea" id="writingTextarea" placeholder="Begin writing here. Your response should be a multi-paragraph argumentative essay. Use evidence from at least three of the four sources to support your claim." oninput="updateWordCount(this)">${writingText}</textarea>
+      <div class="word-count-bar">
+        <span class="word-count-label" id="wordCountLabel">0 words</span>
+        <span class="word-count-hint">Aim for 300–500 words for a complete response</span>
+      </div>
+    </div>
+  `;
+  return wrapper;
+}
+
+// ═══════════════════════════════════════
+// ANSWER INTERACTIONS
+// ═══════════════════════════════════════
+function selectOption(qId, letter, container) {
+  container.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  answers[qId] = letter;
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+function toggleMultiOption(qId, letter, maxSelect, container) {
+  const el = event.currentTarget;
+  const current = answers[qId] || [];
+
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    answers[qId] = current.filter(l => l !== letter);
+  } else {
+    if (current.length >= maxSelect) {
+      // Deselect first
+      const firstSelected = container.querySelector('.option-item.selected');
+      if (firstSelected) {
+        firstSelected.classList.remove('selected');
+        const oldLetter = firstSelected.querySelector('.option-letter').textContent;
+        answers[qId] = current.filter(l => l !== oldLetter);
+      }
+    }
+    el.classList.add('selected');
+    answers[qId] = [...(answers[qId] || []), letter];
+  }
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+function toggleVocabFlag(qId) {
+  vocabFlags[qId] = !vocabFlags[qId];
+  const card = document.getElementById('card-' + qId);
+  const btn = document.getElementById('vocabBtn-' + qId);
+  if (vocabFlags[qId]) {
+    card.classList.add('vocab-flagged');
+    btn.classList.add('active');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Flagged';
+  } else {
+    card.classList.remove('vocab-flagged');
+    btn.classList.remove('active');
+    btn.innerHTML = '<span class="flag-icon">🚩</span> Flag Vocab';
+  }
+  // Re-evaluate answered state
+  updateCardStatus(qId);
+}
+
+function updateCardStatus(qId) {
+  const card = document.getElementById('card-' + qId);
+  if (!card) return;
+  const isAnswered = answers[qId] !== undefined && (Array.isArray(answers[qId]) ? answers[qId].length > 0 : true);
+  const isFlagged = vocabFlags[qId] === true;
+  card.classList.toggle('answered', isAnswered);
+  card.classList.toggle('vocab-flagged', isFlagged);
+  // Refresh status badges in header
+  const meta = card.querySelector('.question-meta');
+  if (meta) {
+    meta.querySelectorAll('.q-badge-answered, .q-badge-vocab').forEach(b => b.remove());
+    if (isAnswered) meta.insertAdjacentHTML('beforeend', '<span class="q-badge q-badge-answered">✓ Answered</span>');
+    if (isFlagged) meta.insertAdjacentHTML('beforeend', '<span class="q-badge q-badge-vocab">🚩 Vocab Flag</span>');
+  }
+  // Refresh nav dots
+  updateNavDots();
+}
+
+function updateProgress() {
+  const totalQ = QUESTIONS.filter(q => q.type !== 'passage' && q.type !== 'writing').length;
+  const answered = Object.keys(answers).filter(k => {
+    const q = QUESTIONS.find(q => q.id === k);
+    return q && q.type !== 'writing';
+  }).filter(k => {
+    const v = answers[k];
+    return v !== undefined && (Array.isArray(v) ? v.length > 0 : true);
+  }).length;
+  const pct = Math.round((answered / totalQ) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = answered + ' / ' + totalQ + ' answered';
+  updateNavDots();
+}
+
+function updateNavDots() {
+  document.querySelectorAll('.qnav-dot').forEach((dot, i) => {
+    if (i >= simSteps.length) return;
+    const id = simSteps[i];
+    const q = QUESTIONS.find(q => q.id === id);
+    dot.className = 'qnav-dot';
+    if (q && q.type === 'writing') dot.classList.add('writing-dot');
+    if (i === currentStep) dot.classList.add('current');
+    const ans = answers[id];
+    if (ans !== undefined && (Array.isArray(ans) ? ans.length > 0 : true)) dot.classList.add('answered');
+    if (vocabFlags[id]) dot.classList.add('flagged');
+  });
+}
+
+function toggleChecklist(idx) {
+  const label = document.getElementById('cl-' + idx);
+  if (label) label.classList.toggle('checked', label.querySelector('input').checked);
+}
+
+function updateWordCount(textarea) {
+  writingText = textarea.value;
+  const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+  document.getElementById('wordCountLabel').textContent = words + ' word' + (words !== 1 ? 's' : '');
+}
+
+// ═══════════════════════════════════════
+// DRAG AND DROP
+// ═══════════════════════════════════════
+let draggingChip = null;
+let draggingQId = null;
+
+function onDragStart(event, qId, chipId) {
+  draggingChip = chipId;
+  draggingQId = qId;
+  event.dataTransfer.setData('text/plain', chipId + '|' + qId);
+  document.getElementById('chip-' + qId + '-' + chipId).classList.add('dragging');
+}
+
+let touchDragChip = null;
+let touchDragQId = null;
+
+function onTouchStart(event, qId, chipId) {
+  touchDragChip = chipId;
+  touchDragQId = qId;
+  document.querySelectorAll('.drag-chip').forEach(c => c.style.outline = '');
+  document.getElementById('chip-' + qId + '-' + chipId).style.outline = '2px solid var(--blue)';
+}
+
+function onZoneTap(qId, zone) {
+  if (touchDragChip && touchDragQId === qId) {
+    moveChip(qId, touchDragChip, zone);
+    document.querySelectorAll('.drag-chip').forEach(c => c.style.outline = '');
+    touchDragChip = null;
+    touchDragQId = null;
+  }
+}
+
+function onDrop(event, qId, zone) {
+  event.preventDefault();
+  const data = event.dataTransfer.getData('text/plain').split('|');
+  const chipId = data[0];
+  const fromQId = data[1];
+  if (fromQId === qId) moveChip(qId, chipId, zone);
+  draggingChip = null; draggingQId = null;
+}
+
+function moveChip(qId, chipId, targetZone) {
+  const state = dragStates[qId];
+  const q = QUESTIONS.find(q => q.id === qId);
+  if (!state || !q) return;
+
+  state.zone1 = state.zone1.filter(id => id !== chipId);
+  state.zone2 = state.zone2.filter(id => id !== chipId);
+
+  if (targetZone === 'zone1') state.zone1.push(chipId);
+  else state.zone2.push(chipId);
+
+  if (state.zone1.length > 0 || state.zone2.length > 0) {
+    answers[qId] = { zone1: [...state.zone1], zone2: [...state.zone2] };
+  }
+
+  // Re-render just the drag body inside the existing card
+  const card = document.getElementById('card-' + qId);
+  if (card) {
+    const qNum = simSteps.indexOf(qId) + 1;
+    const body = card.querySelector('.question-body');
+    const stemEl = body.querySelector('.question-stem');
+    const stemHtml = stemEl ? stemEl.outerHTML : '';
+    body.innerHTML = stemHtml + makeDragDropBody(q, qNum);
+  }
+  updateCardStatus(qId);
+  updateProgress();
+}
+
+// ═══════════════════════════════════════
+// SAVE PROGRESS
+// ═══════════════════════════════════════
+function saveProgress() {
+  writingText = document.getElementById('writingTextarea')?.value || writingText;
+  const state = {
+    studentName, studentBlock,
+    answers, vocabFlags, dragStates,
+    elapsed: elapsedSeconds,
+    writingText,
+    integrity,
+    savedAt: new Date().toISOString()
+  };
+  localStorage.setItem(SAVE_KEY + studentName, JSON.stringify(state));
+  showSaveBanner('Progress saved! Resume anytime before submitting.');
+}
+
+function showSaveBanner(msg) {
+  const banner = document.getElementById('saveBanner');
+  document.getElementById('saveBannerMsg').textContent = msg;
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 3500);
+}
+
+// ═══════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════
+function scoreAnswers() {
+  let totalCorrect = 0;
+  const domainScores = Object.keys(DOMAIN_MAX).reduce((a, k) => (a[k] = 0, a), {});
+
+  QUESTIONS.forEach(q => {
+    if (q.type === 'passage' || q.type === 'writing') return;
+
+    if (q.type === 'selected') {
+      if (answers[q.id] === q.correct) {
+        totalCorrect += 1;
+        if (domainScores[q.domain] !== undefined) domainScores[q.domain] += 1;
+      }
+    } else if (q.type === 'multiselect') {
+      // The UI already caps selections at selectCount. Re-apply the cap here
+      // so a tampered or stale saved state cannot score by selecting every
+      // option. Partial credit is preserved: 1 of 2 correct still earns 1.
+      const cap = q.selectCount || q.points;
+      const userAns = (answers[q.id] || []).slice(0, cap);
+      const correct = Array.isArray(q.correct) ? q.correct : [q.correct];
+      const pts = userAns.filter(a => correct.includes(a)).length;
+      const earned = Math.min(pts, q.points);
+      totalCorrect += earned;
+      if (domainScores[q.domain] !== undefined) domainScores[q.domain] += earned;
+    } else if (q.type === 'dragdrop') {
+      const state = dragStates[q.id];
+      if (!state) return;
+      const cz1 = q.correctZone1 || [];
+      const cz2 = q.correctZone2 || [];
+      let placedCorrect = 0;
+      let totalItems;
+
+      if (q.ordered) {
+        // Sequencing item: position matters. Credit only chips sitting in
+        // their correct index. Leaving the bank untouched scores 0, and
+        // dumping every chip into the zone in the wrong order does not
+        // earn full credit the way an order-blind check would.
+        totalItems = cz1.length;
+        cz1.forEach((id, i) => { if (state.zone1[i] === id) placedCorrect++; });
+      } else {
+        // Sorting item: a chip counts only when it is in its intended zone,
+        // and a chip dropped into the wrong zone cancels a correct one so
+        // that placing everything everywhere cannot earn points.
+        totalItems = cz1.length + cz2.length;
+        state.zone1.forEach(id => { placedCorrect += cz1.includes(id) ? 1 : -1; });
+        state.zone2.forEach(id => { if (cz2.includes(id)) placedCorrect++; });
+        placedCorrect = Math.max(0, placedCorrect);
+      }
+
+      const earned = totalItems > 0
+        ? Math.min(q.points, Math.round(placedCorrect / totalItems * q.points))
+        : 0;
+      totalCorrect += earned;
+      if (domainScores[q.domain] !== undefined) domainScores[q.domain] += earned;
+    }
+  });
+
+  return { totalCorrect, domainScores };
+}
+
+function getAchievementLevel(score, total, essaySubmitted, scoringFailed) {
+  const pct = score / total;
+  let result;
+  if (pct >= 0.85) result = { label: 'Distinguished Learner', cls: 'ach-distinguished' };
+  else if (pct >= 0.65) result = { label: 'Proficient Learner', cls: 'ach-proficient' };
+  else if (pct >= 0.40) result = { label: 'Developing Learner', cls: 'ach-developing' };
+  else result = { label: 'Beginning Learner', cls: 'ach-beginning' };
+
+  // Non-submission rule (firm policy): a student who did not attempt the
+  // extended writing task is ALWAYS scored Beginning Learner, regardless
+  // of how strong the selected-response section was. Unconditional by
+  // design. Do not soften this to a cap.
+  if (essaySubmitted === false) {
+    result = { label: 'Beginning Learner', cls: 'ach-beginning' };
+  }
+
+  // If the rater never returned a score, we do not have the information to
+  // place this student. Withholding the level is the honest output; naming
+  // one would report an 8-point gap the student did not earn. This is
+  // checked last so it overrides the bands above, but never the
+  // non-submission rule's intent, since a real non-submission never calls
+  // the rater and so can never set this flag.
+  if (scoringFailed === true) {
+    result = { label: 'Not Scored — Retry Needed', cls: 'ach-beginning' };
+  }
+  return result;
+}
+
+// ═══════════════════════════════════════
+// SUBMIT SIMULATION
+// ═══════════════════════════════════════
+async function submitSimulation() {
+  writingText = document.getElementById('writingTextarea')?.value || writingText;
+
+  // Disable all submit buttons (there may be one in the nav bar)
+  document.querySelectorAll('#submitBtn').forEach(btn => btn.disabled = true);
+
+  // Release secure mode: the test is over, so copy/paste and leaving the
+  // page must no longer lock the student out of their own results.
+  simSubmitted = true;
+  lockedNow = false;
+  document.getElementById('lockOverlay').classList.remove('active');
+
+  clearInterval(timerInterval);
+
+  showLoading('Submitting your simulation...', 'Please wait while we score your responses and generate AI writing feedback. This may take 30–60 seconds.');
+
+  const { totalCorrect, domainScores } = scoreAnswers();
+  // Computed from the items, not hardcoded, so it cannot drift from QUESTIONS.
+  const srTotal = QUESTIONS
+    .filter(q => q.type !== 'passage' && q.type !== 'writing')
+    .reduce((sum, q) => sum + (q.points || 0), 0);
+
+  const flaggedItems = Object.entries(vocabFlags)
+    .filter(([, v]) => v)
+    .map(([k]) => {
+      const q = QUESTIONS.find(q => q.id === k);
+      return q ? `Q${QUESTIONS.filter(i => i.type !== 'passage' && i.type !== 'writing').findIndex(i => i.id === k) + 1}` : k;
+    }).join(', ');
+
+  // Determine whether the student actually attempted the writing task.
+  // MIN_ESSAY_WORDS catches blatant non-attempts (empty, whitespace, a
+  // few junk words). A real but weak essay still goes to the AI rater
+  // and is scored on its merits. Adjust this floor if needed.
+  const MIN_ESSAY_WORDS = 5;
+  const essayWordCount = (writingText || '').trim().split(/\s+/).filter(w => w.length > 0).length;
+  const essaySubmitted = essayWordCount >= MIN_ESSAY_WORDS;
+
+  let writingFeedback = { overall: '', strengths: '', nextSteps: '', teacherSummary: '', trait1: 0, trait2: 0, trait3: 0 };
+
+  if (!essaySubmitted) {
+    // Non-submission policy: do NOT call the AI rater. Hard-zero all
+    // three writing traits. The AI must never be asked to score a
+    // missing essay, because it does not reliably return 0.
+    writingFeedback = {
+      trait1: 0, trait2: 0, trait3: 0,
+      overall: 'No extended writing response was submitted. All three writing traits are scored 0 per the non-submission policy.',
+      strengths: '',
+      nextSteps: 'Submit a complete multi-paragraph argumentative essay that states a claim and uses evidence from at least three of the four sources.',
+      teacherSummary: 'STUDENT DID NOT SUBMIT AN ESSAY. Writing traits auto-scored 0. Achievement level set to Beginning Learner per the non-submission policy. Follow up on whether this was a time issue, a tech issue, or avoidance.'
+    };
+  } else {
+    try {
+      writingFeedback = await getAIWritingFeedback(writingText, totalCorrect, srTotal, flaggedItems);
+    } catch(e) {
+      // A scoring outage must never masquerade as a weak essay. Traits stay
+      // 0 here, but the achievement level is withheld and the record is
+      // marked, so a failed call can never be mistaken in the Sheet for a
+      // student who genuinely wrote nothing.
+      scoringFailed = true;
+      scoringError = String(e && e.message ? e.message : e);
+
+      // fetch() rejects with a bare TypeError when the browser blocks the
+      // response, which is what a CORS or offline failure looks like.
+      const looksBlocked = /failed to fetch|networkerror|load failed/i.test(scoringError);
+      if (looksBlocked) {
+        scoringError += ' (the browser blocked the response — usually CORS on the ' +
+                        'Worker, or the page was opened from a file:// path rather than a web address)';
+      }
+
+      writingFeedback.overall =
+        'Your essay was received and saved, but the scoring service could not be reached, ' +
+        'so it has not been scored yet. This is not a reflection of your writing. ' +
+        'Tell your teacher.';
+      writingFeedback.nextSteps = '';
+      writingFeedback.strengths = '';
+      writingFeedback.teacherSummary = 'AI SCORING FAILED — essay is NOT scored. ' +
+        'Writing traits show 0 only because no score was returned. Do not read this as a ' +
+        'weak essay or a non-submission. Reason: ' + scoringError;
+    }
+  }
+
+  const writingScore = writingFeedback.trait1 + writingFeedback.trait2 + writingFeedback.trait3;
+  const grandTotal = totalCorrect + writingScore;
+  const grandMax = srTotal + 8;
+
+  // Achievement level based on combined total, with non-submission gate.
+  const ach = getAchievementLevel(grandTotal, grandMax, essaySubmitted, scoringFailed);
+
+  // Submit to Google Sheets
+  const payload = {
+    studentName,
+    block: studentBlock,
+    overallScore: grandTotal + '/' + grandMax,
+    correctItems: totalCorrect,
+    totalItems: srTotal,
+    achievementLevel: ach.label,
+    contextScore: domainScores.context + '/' + DOMAIN_MAX.context,
+    techniquesScore: domainScores.techniques + '/' + DOMAIN_MAX.techniques,
+    structureStyleScore: domainScores.structure + '/' + DOMAIN_MAX.structure,
+    languageScore: domainScores.language + '/' + DOMAIN_MAX.language,
+    researchAnalysisScore: domainScores.research + '/' + DOMAIN_MAX.research,
+    vocabularyFlags: flaggedItems || 'None',
+    scoringFailed,
+    scoringError,
+    essaySubmitted,
+    essayWordCount,
+    timeOnTask: stamp(),
+    pasteAttempts: integrity.pasteAttempts,
+    copyAttempts: integrity.copyAttempts,
+    lockouts: integrity.lockouts,
+    secondsAway: integrity.secondsAway,
+    integrityNotes: integrity.events.length
+      ? integrity.events.map(e => e.at + ' ' + e.type).join(' | ')
+      : 'Clean',
+    essayText: writingText || '[No response submitted]',
+    overallFeedback: writingFeedback.overall,
+    strengths: writingFeedback.strengths,
+    nextSteps: writingFeedback.nextSteps,
+    teacherSummary: writingFeedback.teacherSummary,
+    trait1Score: writingFeedback.trait1,
+    trait2Score: writingFeedback.trait2,
+    trait3Score: writingFeedback.trait3
+  };
+
+  try {
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    console.warn('Sheets submission error:', e);
+  }
+
+  hideLoading();
+
+  // Clear saved progress, unless scoring failed. In that case actively write
+  // the work back to storage rather than merely declining to delete it: a
+  // student who never pressed Save has nothing stored, and their essay would
+  // otherwise be lost on the one path where they need to resubmit it.
+  if (scoringFailed) saveProgressSilently();
+  else localStorage.removeItem(SAVE_KEY + studentName);
+
+  showResults({ totalCorrect, domainScores, ach, writingFeedback, writingScore, grandTotal, grandMax, flaggedItems, srTotal });
+}
+
+// ═══════════════════════════════════════
+// AI WRITING FEEDBACK
+// ═══════════════════════════════════════
+async function getAIWritingFeedback(essay, srScore, srTotal, flaggedItems) {
+  // Rubric text below is transcribed from the GaDOE "Georgia Milestones
+  // Assessment System — Literature and Composition II, Eight-Point,
+  // Three-Trait Writing Rubric, effective 2025–2026." Do not paraphrase it;
+  // paraphrasing is how trait definitions and point thresholds drift.
+  const systemPrompt = `You are an expert Georgia Milestones ELA rater for Literature and Composition II. You evaluate student extended writing responses using the official Georgia Milestones eight-point, three-trait writing rubric:
+
+TRAIT 1 — Purpose and Organization (0-3 points):
+3: The response is a coherent, purposeful text with a clearly stated claim and/or position on a topic, a cohesive and effective organizational structure, and an appropriate style and tone, written to engage a target audience. Provides a strong introduction that effectively guides the focus and captures the audience; develops a cohesive and effective organizational structure and format for mode, genre, purpose, and audience; uses a style and tone consistently appropriate for a distinct purpose and target audience; uses varied transitions effectively throughout to create cohesion within and between paragraphs, clearly connecting reasons to the claim and showing relationships between ideas; provides a strong conclusion that effectively finalizes the response.
+2: The response is a reasonably coherent and somewhat purposeful text with a claim and/or position on a topic, an adequate organizational structure, and a mostly appropriate style and tone, written to engage an audience. Provides an adequate introduction that guides the focus and connects to a claim; develops an adequate organizational structure and format; uses a style and tone mostly appropriate for the purpose and audience; uses transitions adequately, creating inconsistent cohesion and not always making clear connections between reasons and the claim; provides an adequate conclusion that completes the response.
+1: The response is an incomplete or oversimplified text with a weak organizational structure, an inconsistent style and tone, and an unclear purpose and audience. Provides a weak introduction that does little to guide the focus; develops a weak organizational structure with little sense of mode, genre, or purpose and an unclear audience; uses a style and tone minimally appropriate for the purpose and audience; uses transitions ineffectively, creating minimal cohesion and making weak connections; provides a weak conclusion.
+0: The response is a disorganized text with no discernible style, tone, purpose, or audience. Does not provide an introduction; does not develop any discernible organizational structure; does not use a style or tone appropriate for the purpose or audience; does not use transitions to make connections; does not provide a conclusion.
+
+TRAIT 2 — Evidence and Elaboration (0-3 points):
+3: The response is a well-developed text that effectively supports a position on a topic by effectively elaborating on the provided reasons, integrating relevant and well-chosen evidence from the sources, and strategically applying argumentative and expository techniques. Provides reasons that effectively support the stated claim and/or position; supports the provided reasons effectively by integrating relevant and well-chosen evidence (facts, reasons, explanations, details, descriptions, and/or events) from multiple sources; elaborates effectively on provided reasons and ideas using techniques; makes a consistent attempt to credit sources.
+2: The response is a partially developed text that generally supports a position on a topic by adequately elaborating on the provided reasons, using sufficient, relevant evidence from the sources, and applying argumentative and expository techniques. Provides reasons that adequately support the stated claim; supports the provided reasons adequately by using relevant evidence from the source(s); elaborates adequately on provided reasons and ideas using techniques; makes an inconsistent attempt to credit source(s).
+1: The response is an inadequately developed text that supports a weak idea by minimally elaborating on the provided reason(s), using insufficient evidence from the sources, and showing limited use of techniques. Provides reason(s) that minimally support a weak idea; supports the provided reason(s) minimally by using mostly irrelevant or poorly chosen evidence from source(s); elaborates minimally on provided reason(s) and/or ideas; makes a weak or minimal attempt to credit source(s).
+0: The response does not use reasons, relevant evidence from the sources, elaboration, or techniques. Does not provide any reasons; does not provide any relevant evidence from the source(s); does not elaborate on any reasons or ideas; does not credit source(s).
+
+TRAIT 3 — Language Usage and Conventions (0-2 points):
+2: The response demonstrates adequate command of sentence structure, language usage, and conventions to convey precise meaning. Uses varied syntax to consistently strengthen clarity and coherence; uses mostly correct verb tense, aspect, and mood; uses mostly parallel structure within paragraphs to create symmetry; contains few, if any, errors in usage and conventions and does not contain errors that interfere with meaning.
+1: The response demonstrates partial command of sentence structure, language usage, and conventions to convey meaning. Uses some variety in syntax with minimal clarity or coherence; uses some correct verb tense, aspect, and mood; uses some parallel structure with intermittent symmetry within paragraphs; contains errors in usage and conventions that sometimes interfere with meaning.
+0: The response demonstrates little or no command of sentence structure, language usage, and conventions. Uses little or no variety in syntax and lacks clarity and coherence; uses little or no correct verb tense, aspect, or mood; uses little or no parallel structure; contains frequent errors in usage and conventions that often interfere with meaning.
+Note: The response must be of sufficient length to demonstrate either partial or adequate command. Very brief responses, even with few or no errors, may not be sufficient to demonstrate adequate or partial command.
+
+The student is a Literature and Composition II student (Grade 10). Calibrate to grade-level expectations accordingly, referencing the Grade 10 language standards (10.L.GC.2.b, 10.L.GC.2.c, 10.L.GC.2.e).
+
+NON-SUBMISSION / OFF-TASK RULE (mandatory, overrides everything above):
+If the essay is empty, missing, only whitespace, a placeholder, or makes no genuine attempt to address the prompt, you MUST return trait1Score 0, trait2Score 0, and trait3Score 0. Never award trait points to a response that was not a real attempt.
+
+Return ONLY valid JSON, no markdown, no preamble.`;
+
+  const userPrompt = `Score this Literature and Composition II (Grade 10) argumentative essay. It responds to the research question: "Should the state athletic association keep its current heat rules for outdoor practice?"
+
+The student had four sources available:
+- Source 1: "What the Thermometer Missed," a personal essay by Andre Pittman recalling a 1998 August football practice at 88 degrees, a teammate's collapse, and his conclusion that the shed thermometer "was answering a question nobody had asked."
+- Source 2: "The Heat Rules Are Coaching Our Team Now," a Tullis County Ledger editorial opposing the rules, citing an 88-degree air temperature against a 92.4 device reading, fourteen hours of lost practice, and differing readings at schools eleven miles apart.
+- Source 3: "Why Two Thermometers Disagree," an Applied Physiology Review article explaining that air temperature measures the air while WBGT measures how hard it is for a body to shed heat; humidity dominates the calculation; turf reads three to five degrees higher than grass; acclimatization buys margin but not immunity; and physiology constrains the policy question without settling it.
+- Source 4: A WTLS radio transcript in which physician Dr. Samuel Adeyemi explains that differing school readings are a siting issue and that risk rises steeply above 90, while athletic director Trina Ward admits the rule protects her judgment from game-week pressure.
+
+The task asked the student to state a claim, use evidence from at least three sources, credit those sources, explain why the 88-degree and 92.4 readings do not contradict each other, and answer the strongest opposing argument. Their audience was the association's rules review committee and district families.
+
+Note for scoring: recognizing that the two readings measure different quantities is the central analytical move this task rewards. An essay that treats one source as simply lying, or that never addresses the conflict, has not met the Evidence and Elaboration demand of the task even if it is fluent.
+
+ESSAY:
+${essay || '[No response provided]'}
+
+Student context: selected-response score was ${srScore}/${srTotal}. Vocabulary barriers flagged on: ${flaggedItems || 'none'}.
+
+Return this exact JSON:
+{
+  "trait1Score": <0-3>,
+  "trait2Score": <0-3>,
+  "trait3Score": <0-2>,
+  "overallFeedback": "<2-3 sentence overall assessment of this essay at Grade 10 Literature and Composition II level>",
+  "strengths": "<2-3 specific strengths, each quoting or naming something the student actually wrote>",
+  "nextSteps": "<2-3 specific, actionable improvements tied to the rubric — name the trait and the concrete move the student should make next time>",
+  "teacherSummary": "<2-3 sentences for the teacher: which trait is the binding constraint, the specific Grade 10 standard to target in instruction (use codes such as 10.T.SS.1.c, 10.T.RA.1.b, 10.L.GC.2.e), and whether vocabulary or source-handling appears to be the underlying barrier>"
+}`;
+
+  const response = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      // claude-sonnet-4-20250514 was retired and now 404s. Sonnet 5 is the
+      // current replacement in that tier.
+      model: 'claude-sonnet-5',
+      // Sonnet 5 runs adaptive thinking whenever `thinking` is omitted, and
+      // max_tokens caps thinking plus the response together. The old 1000 was
+      // sized for the JSON alone and would truncate it mid-object, which the
+      // parser would report as invalid JSON. Reasoning through a rubric is
+      // exactly where thinking earns its cost, so keep it and give it room.
+      max_tokens: 4000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userPrompt }]
+    })
+  });
+
+  if (!response.ok) {
+    // Carry the real reason forward. A bare status code is not enough to
+    // tell a blocked origin apart from a rejected model or a dead key.
+    let detail = '';
+    try { detail = (await response.text()).slice(0, 300); } catch (e) {}
+    throw new Error('Worker returned HTTP ' + response.status +
+      (detail ? ' — ' + detail : ''));
+  }
+
+  const data = await response.json();
+
+  // The proxy can return 200 while relaying an API-level error.
+  if (data.error) {
+    throw new Error('API error: ' + (data.error.message || JSON.stringify(data.error).slice(0, 300)));
+  }
+
+  const raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+  if (!raw) {
+    throw new Error('Worker returned no text content. Payload: ' + JSON.stringify(data).slice(0, 300));
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+  } catch (e) {
+    throw new Error('Rater did not return valid JSON. Received: ' + raw.slice(0, 300));
+  }
+
+  return {
+    trait1: parseInt(parsed.trait1Score) || 0,
+    trait2: parseInt(parsed.trait2Score) || 0,
+    trait3: parseInt(parsed.trait3Score) || 0,
+    overall: parsed.overallFeedback || '',
+    strengths: parsed.strengths || '',
+    nextSteps: parsed.nextSteps || '',
+    teacherSummary: parsed.teacherSummary || ''
+  };
+}
+
+// ═══════════════════════════════════════
+// SHOW RESULTS
+// ═══════════════════════════════════════
+function showResults({ totalCorrect, domainScores, ach, writingFeedback, writingScore, grandTotal, grandMax, flaggedItems, srTotal }) {
+  showScreen('screen-results');
+
+  document.getElementById('resultsStudentLine').textContent =
+    studentName + ' · Block ' + studentBlock + ' · Submitted ' + new Date().toLocaleString();
+
+  document.getElementById('heroScore').textContent = grandTotal;
+  document.getElementById('heroDenom').textContent = '/ ' + grandMax;
+
+  const achBadge = document.getElementById('achievementBadge');
+  achBadge.textContent = ach.label;
+  achBadge.className = 'achievement-badge ' + ach.cls;
+
+  const achDescs = {
+    'Distinguished Learner': 'Exceptional performance. Demonstrates mastery of Lit & Comp II standards at a level that exceeds grade-level expectations.',
+    'Proficient Learner': 'Meets grade-level expectations for Lit & Comp II. Demonstrates solid command of key standards.',
+    'Developing Learner': 'Approaching proficiency. Shows partial understanding of key standards with consistent areas for growth.',
+    'Not Scored — Retry Needed': 'Your essay was saved but could not be scored because the scoring service was unreachable. Your selected-response answers are shown below. Your teacher will have you resubmit the essay. Nothing here reflects the quality of your writing.',
+    'Beginning Learner': 'Below grade-level expectations. Significant gaps in core Lit & Comp II standards need targeted instructional support.'
+  };
+  document.getElementById('achievementDesc').textContent = achDescs[ach.label] || '';
+
+  // Domain breakdown
+  const domDiv = document.getElementById('domainBreakdown');
+  const domains = Object.keys(DOMAIN_MAX);
+  domDiv.innerHTML = domains.map(d => {
+    const earned = domainScores[d] || 0;
+    const max = DOMAIN_MAX[d];
+    const pct = Math.round((earned / max) * 100);
+    return `<div class="domain-row">
+      <div class="domain-name">${DOMAIN_LABELS[d].split('(')[0].trim()}</div>
+      <div class="domain-bar-wrap"><div class="domain-bar-fill" style="width:${pct}%"></div></div>
+      <div class="domain-score-label">${earned}/${max}</div>
+    </div>`;
+  }).join('');
+
+  // Trait scores
+  document.getElementById('trait1Score').textContent = writingFeedback.trait1;
+  document.getElementById('trait2Score').textContent = writingFeedback.trait2;
+  document.getElementById('trait3Score').textContent = writingFeedback.trait3;
+
+  // Quick stats
+  const statsDiv = document.getElementById('quickStats');
+  statsDiv.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Selected Response Score</span>
+        <strong>${totalCorrect} / ${srTotal}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Extended Writing Score</span>
+        <strong>${writingScore} / 8</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--cream-border);">
+        <span style="color:var(--ink-soft)">Total Score</span>
+        <strong>${grandTotal} / ${grandMax}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;">
+        <span style="color:var(--ink-soft)">Vocab Items Flagged</span>
+        <strong>${Object.values(vocabFlags).filter(Boolean).length}</strong>
+      </div>
+    </div>`;
+
+  // Vocab flags
+  const vocabDiv = document.getElementById('vocabFlagsSummary');
+  const flaggedList = QUESTIONS
+    .filter(q => q.type !== 'passage' && q.type !== 'writing' && vocabFlags[q.id])
+    .map((q, i) => {
+      const qNum = QUESTIONS.filter(i => i.type !== 'passage' && i.type !== 'writing').findIndex(i => i.id === q.id) + 1;
+      return `<div class="vocab-flag-row"><span class="flag-icon">🚩</span> Question ${qNum} · ${q.standard}</div>`;
+    });
+
+  vocabDiv.innerHTML = flaggedList.length
+    ? `<div class="vocab-flags-list">${flaggedList.join('')}</div>`
+    : `<div class="no-flags">No vocabulary barriers flagged. Great work!</div>`;
+
+  // AI feedback
+  renderAIFeedback(writingFeedback);
+
+  // Submission confirmation
+  document.getElementById('submissionConfirm').innerHTML =
+    `<div class="submission-confirm">✓ Results submitted to your teacher's Google Sheet.</div>`;
+}
+
+function renderAIFeedback(fb) {
+  const area = document.getElementById('aiFeedbackArea');
+  if (!fb || (!fb.overall && !fb.strengths)) {
+    area.innerHTML = '<p style="color:var(--ink-faint);font-style:italic;font-size:13px;">AI feedback unavailable for this submission.</p>';
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="trait-scores-row" style="margin-bottom:20px;">
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait1}</div>
+        <div class="trait-denom">/3</div>
+        <div class="trait-label">Purpose & Org.</div>
+      </div>
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait2}</div>
+        <div class="trait-denom">/3</div>
+        <div class="trait-label">Evidence & Elab.</div>
+      </div>
+      <div class="trait-score-box">
+        <div class="trait-num">${fb.trait3}</div>
+        <div class="trait-denom">/2</div>
+        <div class="trait-label">Lang. & Conventions</div>
+      </div>
+    </div>
+    ${fb.overall ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label overall">Overall Assessment</div>
+      <div class="feedback-text">${fb.overall}</div>
+    </div>` : ''}
+    ${fb.strengths ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label strengths">Strengths</div>
+      <div class="feedback-text">${fb.strengths}</div>
+    </div>` : ''}
+    ${fb.nextSteps ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label next-steps">Next Steps</div>
+      <div class="feedback-text">${fb.nextSteps}</div>
+    </div>` : ''}
+    ${fb.teacherSummary ? `
+    <div class="feedback-section">
+      <div class="feedback-section-label teacher">Teacher Summary</div>
+      <div class="feedback-text" style="background:var(--vocab-soft);border-left:3px solid var(--vocab-flag);padding-left:16px;">${fb.teacherSummary}</div>
+    </div>` : ''}
+  `;
+}
+
+// ═══════════════════════════════════════
+// LOADING OVERLAY
+// ═══════════════════════════════════════
+function showLoading(title, msg) {
+  document.getElementById('loadingTitle').textContent = title;
+  document.getElementById('loadingMsg').textContent = msg;
+  document.getElementById('loadingOverlay').classList.add('active');
+}
+function hideLoading() {
+  document.getElementById('loadingOverlay').classList.remove('active');
+}
+
+// ═══════════════════════════════════════
+// RESTORE saved state if any on page load
+// ═══════════════════════════════════════
+window.addEventListener('beforeunload', () => {
+  if (document.getElementById('screen-sim').classList.contains('active')) {
+    saveProgress();
+  }
+});
+</script>
+</body>
+</html>

@@ -8,6 +8,8 @@ A Georgia Milestones **Literature and Composition II** practice simulation built
 |---|---|
 | `index.html` | The simulation. Deploy to GitHub Pages. |
 | `LitComp2_ELA_AppScript.gs` | Google Apps Script logger + intervention report generator. |
+| `support/index.html` | Parallel form at a 7th-grade reading level. Same rubric, same rigor. |
+| `LitComp2_Support_AppScript.gs` | Logger for the support form, writing to its own Sheet. |
 
 ---
 
@@ -180,6 +182,49 @@ The groups are:
 | F | Enrichment / synthesis |
 
 Re-run the report any time; it rebuilds from all logged rows, so it stays useful across the semester as you re-administer.
+
+---
+
+## Support reading level (Form B)
+
+A parallel form for below-grade-level readers lives at `support/index.html`, served at
+`https://arosenbaum993.github.io/elaprepost202627/support/`. Same repo, same Pages site, separate link.
+
+**It is an accommodation, not a modification.** Only the text complexity drops. The analysis, the
+standards, the item keys, and the rubric are identical to the on-level form, because these students
+still sit the real Lit & Comp II EOC. Lowering the rubric would report them as fine when the actual
+test will not.
+
+| Lowered | Held constant |
+|---|---|
+| Average sentence length: 14.0 → 9.1 words | The 88° vs 92.4 measurement conflict at the center |
+| Sentences over 25 words: 12 → 0 | All 20 items: same standards, domains, points, DOK, keys |
+| Technical terms defined in context on first use | The GM eight-point, three-trait rubric, verbatim |
+| Figure 1 simplified to whole numbers | The AI rater's system *and* user prompt, byte-identical |
+| Fewer embedded clauses; shorter paragraphs | Secure testing, logger, intervention report |
+
+Verified by script: **zero drift** across all 20 items on standard, domain, points, DOK, item type,
+and answer key. Because the rater's prompts are byte-identical between the two forms, a trait score
+means the same thing on both — which is what makes the data comparable.
+
+The items were rewritten, not copied. Several interrogate specific text features (a metaphor, a
+parallel-structure sentence), so simplifying the prose required rebuilding the items that point at it.
+
+### Deploying Form B
+
+It logs to **its own Sheet**, kept separate so the two populations never mix in one report.
+
+1. Create a new Google Sheet for the support classes.
+2. Copy its ID from the URL (between `/d/` and `/edit`) into `SPREADSHEET_ID` at the top of
+   `LitComp2_Support_AppScript.gs`.
+3. **Extensions → Apps Script**, paste that file, deploy as a web app exactly as before.
+4. Paste the `/exec` URL into `SHEETS_URL` in `support/index.html`.
+
+`WORKER_URL` and the teacher unlock code (`OSPREY25`) are shared with the on-level form. The
+localStorage prefix differs, so a student who opens both never collides between them.
+
+Run **Lit & Comp II — Support → Build intervention report** from the support Sheet. The groupings
+(A–F) mean the same thing on both forms.
 
 ---
 
