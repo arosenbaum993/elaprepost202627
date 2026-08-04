@@ -1254,6 +1254,8 @@ let integrity = {
   secondsAway: 0,
   events: []       // { at: 'MM:SS', type: string }
 };
+let scoringFailed = false;  // AI rater could not be reached this run
+let scoringError = '';      // why, verbatim, for the teacher
 let secureActive = false;   // lockdown listeners attached
 let lockedNow = false;      // lock overlay showing
 let awayAt = null;          // timestamp the student left the page
@@ -2646,7 +2648,7 @@ function scoreAnswers() {
   return { totalCorrect, domainScores };
 }
 
-function getAchievementLevel(score, total, essaySubmitted) {
+function getAchievementLevel(score, total, essaySubmitted, scoringFailed) {
   const pct = score / total;
   let result;
   if (pct >= 0.85) result = { label: 'Distinguished Learner', cls: 'ach-distinguished' };
@@ -2660,6 +2662,16 @@ function getAchievementLevel(score, total, essaySubmitted) {
   // design. Do not soften this to a cap.
   if (essaySubmitted === false) {
     result = { label: 'Beginning Learner', cls: 'ach-beginning' };
+  }
+
+  // If the rater never returned a score, we do not have the information to
+  // place this student. Withholding the level is the honest output; naming
+  // one would report an 8-point gap the student did not earn. This is
+  // checked last so it overrides the bands above, but never the
+  // non-submission rule's intent, since a real non-submission never calls
+  // the rater and so can never set this flag.
+  if (scoringFailed === true) {
+    result = { label: 'Not Scored — Retry Needed', cls: 'ach-beginning' };
   }
   return result;
 }
@@ -2721,7 +2733,30 @@ async function submitSimulation() {
     try {
       writingFeedback = await getAIWritingFeedback(writingText, totalCorrect, srTotal, flaggedItems);
     } catch(e) {
-      writingFeedback.overall = 'AI feedback unavailable. Please try again later.';
+      // A scoring outage must never masquerade as a weak essay. Traits stay
+      // 0 here, but the achievement level is withheld and the record is
+      // marked, so a failed call can never be mistaken in the Sheet for a
+      // student who genuinely wrote nothing.
+      scoringFailed = true;
+      scoringError = String(e && e.message ? e.message : e);
+
+      // fetch() rejects with a bare TypeError when the browser blocks the
+      // response, which is what a CORS or offline failure looks like.
+      const looksBlocked = /failed to fetch|networkerror|load failed/i.test(scoringError);
+      if (looksBlocked) {
+        scoringError += ' (the browser blocked the response — usually CORS on the ' +
+                        'Worker, or the page was opened from a file:// path rather than a web address)';
+      }
+
+      writingFeedback.overall =
+        'Your essay was received and saved, but the scoring service could not be reached, ' +
+        'so it has not been scored yet. This is not a reflection of your writing. ' +
+        'Tell your teacher.';
+      writingFeedback.nextSteps = '';
+      writingFeedback.strengths = '';
+      writingFeedback.teacherSummary = 'AI SCORING FAILED — essay is NOT scored. ' +
+        'Writing traits show 0 only because no score was returned. Do not read this as a ' +
+        'weak essay or a non-submission. Reason: ' + scoringError;
     }
   }
 
@@ -2730,7 +2765,7 @@ async function submitSimulation() {
   const grandMax = srTotal + 8;
 
   // Achievement level based on combined total, with non-submission gate.
-  const ach = getAchievementLevel(grandTotal, grandMax, essaySubmitted);
+  const ach = getAchievementLevel(grandTotal, grandMax, essaySubmitted, scoringFailed);
 
   // Submit to Google Sheets
   const payload = {
@@ -2746,6 +2781,8 @@ async function submitSimulation() {
     languageScore: domainScores.language + '/' + DOMAIN_MAX.language,
     researchAnalysisScore: domainScores.research + '/' + DOMAIN_MAX.research,
     vocabularyFlags: flaggedItems || 'None',
+    scoringFailed,
+    scoringError,
     essaySubmitted,
     essayWordCount,
     timeOnTask: stamp(),
@@ -2779,8 +2816,12 @@ async function submitSimulation() {
 
   hideLoading();
 
-  // Clear saved progress
-  localStorage.removeItem(SAVE_KEY + studentName);
+  // Clear saved progress, unless scoring failed. In that case actively write
+  // the work back to storage rather than merely declining to delete it: a
+  // student who never pressed Save has nothing stored, and their essay would
+  // otherwise be lost on the one path where they need to resubmit it.
+  if (scoringFailed) saveProgressSilently();
+  else localStorage.removeItem(SAVE_KEY + studentName);
 
   showResults({ totalCorrect, domainScores, ach, writingFeedback, writingScore, grandTotal, grandMax, flaggedItems, srTotal });
 }
@@ -2859,10 +2900,33 @@ Return this exact JSON:
     })
   });
 
-  if (!response.ok) throw new Error('API error ' + response.status);
+  if (!response.ok) {
+    // Carry the real reason forward. A bare status code is not enough to
+    // tell a blocked origin apart from a rejected model or a dead key.
+    let detail = '';
+    try { detail = (await response.text()).slice(0, 300); } catch (e) {}
+    throw new Error('Worker returned HTTP ' + response.status +
+      (detail ? ' — ' + detail : ''));
+  }
+
   const data = await response.json();
+
+  // The proxy can return 200 while relaying an API-level error.
+  if (data.error) {
+    throw new Error('API error: ' + (data.error.message || JSON.stringify(data.error).slice(0, 300)));
+  }
+
   const raw = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-  const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+  if (!raw) {
+    throw new Error('Worker returned no text content. Payload: ' + JSON.stringify(data).slice(0, 300));
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+  } catch (e) {
+    throw new Error('Rater did not return valid JSON. Received: ' + raw.slice(0, 300));
+  }
 
   return {
     trait1: parseInt(parsed.trait1Score) || 0,
@@ -2895,6 +2959,7 @@ function showResults({ totalCorrect, domainScores, ach, writingFeedback, writing
     'Distinguished Learner': 'Exceptional performance. Demonstrates mastery of Lit & Comp II standards at a level that exceeds grade-level expectations.',
     'Proficient Learner': 'Meets grade-level expectations for Lit & Comp II. Demonstrates solid command of key standards.',
     'Developing Learner': 'Approaching proficiency. Shows partial understanding of key standards with consistent areas for growth.',
+    'Not Scored — Retry Needed': 'Your essay was saved but could not be scored because the scoring service was unreachable. Your selected-response answers are shown below. Your teacher will have you resubmit the essay. Nothing here reflects the quality of your writing.',
     'Beginning Learner': 'Below grade-level expectations. Significant gaps in core Lit & Comp II standards need targeted instructional support.'
   };
   document.getElementById('achievementDesc').textContent = achDescs[ach.label] || '';
